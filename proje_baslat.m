@@ -3,8 +3,9 @@
 % Böylece hangi klasörde olursan ol, dosyalar birbirini adıyla bulur.
 
 kok = fileparts(mfilename('fullpath'));
-addpath(genpath(kok));
-rmpath(genpath(fullfile(kok, '.git')));
+klasorler = strsplit(genpath(kok), pathsep);
+klasorler = klasorler(~contains(klasorler, [filesep '.git']) & ~cellfun(@isempty, klasorler));
+addpath(strjoin(klasorler, pathsep));
 
 vehicle_prm;   % veh.*
 eps_prm;       % epsP.*
