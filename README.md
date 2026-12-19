@@ -38,7 +38,7 @@ Hocanın örnek projesinde olduğu gibi **her soru için ayrı dosya**. İsim: `
 Kurallar:
 
 1. Küçük harf, Türkçe karakter yok, boşluk yerine `_`.
-2. Her `.m` dosyası en üstte şunu yapar: `run('../00_parametreler/vehicle_prm.m')` (gerekenleri yükler). Parametre **sadece** `00_parametreler/` içinde tanımlanır, başka yerde sayı elle yazılmaz.
+2. MATLAB'ı açınca önce proje kökündeki `proje_baslat.m`'yi çalıştır: bütün klasörleri yola ekler ve parametreleri (`veh`, `epsP`, `drv`) yükler. Parametre **sadece** `00_parametreler/` içinde tanımlanır, başka yerde sayı elle yazılmaz.
 3. Her script tek başına çalışmalı (Run'a basınca grafikleri çizmeli). Zip teslimi buna göre hazırlanacak.
 4. Grafikler `rapor/sekiller/` altına `A1_step.png` gibi aynı isimle kaydedilir.
 5. Ortak ana model: `main.slx` (proje kökünde, Aşama 2'nin 15. adımında oluşacak).
