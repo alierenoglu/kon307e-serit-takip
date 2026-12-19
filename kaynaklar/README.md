@@ -14,8 +14,11 @@ Aşağıdaki 4 makalenin PDF'i okundu (19.12.2026), künyeler PDF'in kendi başl
 | Çift şerit değiştirme senaryosu (yol denklemi) | Xu 2024 (denk. 33) | ✅ |
 | EPS model yapısı (2. derece, durum uzayı) | Yu 2015 (denk. 1–7) | ✅ Yapı var, **sayı yok** |
 | EPS DC motoru transfer fonksiyonu (ölçülmüş) | Arifin 2024 (denk. 13) | ✅ Kara kutu, fiziksel parametre yok |
-| EPS fiziksel parametreleri (R, L, K_t, J, B, N…) | – | ❌ **Eksik** |
-| Hava direnci (C_d, A), yuvarlanma direnci | – | ❌ **Eksik** |
+| EPS fiziksel parametreleri (R, L, K_t, J, B, N…) | **Marouf 2011, Tablo I** (konferans) | ✅ Tam |
+| Hava direnci (C_d, A), yuvarlanma direnci, teker yarıçapı | MathWorks "Longitudinal Vehicle" dokümantasyonu | ✅ |
+| Hizalama torku izleri (t_p, t_m) | Laws 2005 (IFAC) | ✅ |
+| Direksiyon oranı | Rill & Arrieta Castro 2020 (kitap) | ✅ |
+| Çekiş motoru | – | ⚠️ Kaynak yok, performans hedefinden **türetildi** (`drive_prm.m`) |
 
 ---
 
@@ -125,8 +128,55 @@ $$G(s) = \frac{1.26\,s^2 + 27.86\,s + 52\,734.82}{1.47\,s^3 + 112.27\,s^2 + 38\,
 - R. Rajamani, *Vehicle Dynamics and Control*, 2nd ed., Springer: şeritten sapma hatası ($e_y$, $e_\psi$) denklemleri, boylamsal model.
 - H. B. Pacejka, *Tire and Vehicle Dynamics*: Magic Formula (bonus).
 
-## Hâlâ eksik olanlar
+## Parametre kaynakları (dergi şartına sayılmaz, ama rapordaki kaynakçaya girer)
 
-1. **EPS fiziksel parametreleri** ($R_a$, $L_a$, $K_t$, $K_b$, $J_m$, $B_m$, $N$, $J_c$, $B_c$, $R_p$, $M_r$, $B_r$): Yu 2015 vermiyor, Arifin 2024 kara kutu. Seçenekler: (a) parametre tablosu olan bir EPS makalesi bulmak (Mehrabi et al., Proc. IMechE Part D, henüz doğrulanmadı), (b) tipik değerler seçip Simscape modelinin hız cevabını Arifin 2024'ün ölçülmüş modeline uydurmak ve bunu raporda "parametreler ölçülmüş motor cevabına göre ayarlandı" diye açıkça yazmak.
-2. **Hava direnci ve yuvarlanma direnci** ($C_d$, $A$, $f_r$): boylamsal model (adım 10) için bir kaynak lazım.
-3. **Çekiş motoru parametreleri:** aynı DC motor yapısı, farklı değerler; kaynak lazım.
+Bunlar parametre almak için kullanıldı. Kaynakçaya girdikleri için **PDF'leri de teslim paketine konmalı** (web sayfası için "Yazdır → PDF olarak kaydet").
+
+### 5. Marouf et al. 2011 – EPS parametre tablosu
+
+- **Künye:** A. Marouf, C. Sentouh, M. Djemaï, P. Pudlo, "Control of an Electric Power Assisted Steering System Using Reference Model," *50th IEEE Conference on Decision and Control and European Control Conference (CDC-ECC)*, Orlando, FL, 2011, pp. 6684–6690. PDF: [skoge.folk.ntnu.no](https://skoge.folk.ntnu.no/prost/proceedings/cdc-ecc-2011/data/papers/1678.pdf)
+- **Tablo I** (iki ayrı okumada aynı değerler çıktı; PDF'ten bir kez de siz bakın):
+
+| Sembol | Anlamı | Değer |
+| --- | --- | --- |
+| $J_c$ | kolon ataleti | 0.04 kg·m² |
+| $B_c$ | kolon viskoz sönüm | 0.072 N·m/(rad/s) |
+| $K_c$ | kolon sertliği | 115 N·m/rad |
+| $F_c$ | kolon sürtünmesi | 0.027 N·m |
+| $M_r$ | kremayer kütlesi | 32 kg |
+| $B_r$ | kremayer viskoz sönüm | 3820 N/(m/s) |
+| $R_p$ | pinyon yarıçapı | 0.007 m |
+| $K_r$ | lastik yay katsayısı (kremayerde) | 43 000 N/m |
+| $J_m$ | motor ataleti | 0.0004 kg·m² |
+| $B_m$ | motor viskoz sönüm | 0.0032 N·m/(rad/s) |
+| $F_m$ | motor sürtünmesi | 0.056 N·m |
+| $K_t$ | tork / gerilim sabiti | 0.05 N·m/A |
+| $L$ | motor endüktansı | 0.0015 H |
+| $R$ | motor direnci | 0.37 Ω |
+| $N$ | motor dişli oranı | 13.65 |
+
+- **Tutarlılık kontrolü (bizim hesap):** 12 V'ta ideal boşta hız $V/K_t \approx 240$ rad/s $\approx 2290$ rpm. Arifin 2024'te ölçülen gerçek EPS motoru 12 V'ta 2500 rpm. Aynı mertebe, yani parametreler gerçekçi. Bu cümle raporda "parametrelerin doğrulanması" olarak kullanılabilir.
+- **Yeterlilik kontrolü:** 0.3 g yanal ivmede ön teker hizalama torku ≈ 127 N·m, bu motor tarafında ≈ 0.58 N·m ≈ 11.6 A demek. Motorun 12 V'taki durma akımı ≈ 32 A, yani motor yeterli.
+- **Uyarı:** $K_r$ araç modeline bağlıyken kullanılmamalı (bkz. `eps_prm.m`): yolun geri itmesi zaten hizalama torkuyla geliyor, ikisi birlikte olursa iki kez sayılır.
+
+### 6. Laws et al. 2005 – hizalama torku izleri
+
+- **Künye:** S. Laws, C. Gadda, S. Kohn, P. Yih, J. C. Gerdes, J. C. Milroy, "Steer-by-wire suspension and steering design for controllability and observability," *IFAC World Congress*, 2005. PDF: [skoge.folk.ntnu.no](https://skoge.folk.ntnu.no/prost/proceedings/ifac2005/Fullpapers/04857.pdf). Kongre adını ve yerini PDF'ten kontrol edin.
+- Hizalama torku (denk. 3): $\tau_a = -C_{\alpha f}(t_p + t_m)\,\alpha_f$ (kendi işaret kuralında).
+- Pnömatik iz $t_p$: binek araçta tipik 20–25 mm. Biz 23 mm aldık. Mekanik iz $t_m$: tipik 15–50 mm, Stanford P1 aracında 28 mm (Tablo 1). Biz 28 mm aldık.
+
+### 7. MathWorks – boylamsal model parametreleri
+
+- **Kaynak:** MathWorks, Simscape Driveline dokümantasyonu, "Longitudinal Vehicle" bloğu, hazır set "Typical medium-sized car". [Sayfa](https://de.mathworks.com/help/sdl/ref/longitudinalvehicle.html)
+- $C_d = 0.31$, $A = 0.9 \times 1.75 \times 1.5 = 2.36$ m², $f_r = 0.0136$, teker yarıçapı 0.3 m, $\rho = 1.184$ kg/m³.
+- Not: Bu set 1800 kg'lık bir araç için. Biz kütleyi Xu 2024'ten (1270 kg) alıyoruz, sadece direnç katsayılarını buradan alıyoruz. Raporda belirtin.
+
+### 8. Rill & Arrieta Castro 2020 – direksiyon oranı
+
+- **Kaynak:** G. Rill, A. Arrieta Castro, *Road Vehicle Dynamics*, Taylor & Francis (CRC Press), 2020. Binek araçlarda direksiyon oranı 12:1–20:1, örnek 16:1 (480° direksiyon simidi → 30° teker). Biz $i_s = 16$ aldık.
+
+## Kaynağı olmayan tek kısım: çekiş motoru
+
+Çekiş motoru (DC motor) için güvenilir bir parametre tablosu bulunamadı. Değerler **performans hedeflerinden türetildi**: en yüksek hız ≥ 150 km/h, 0–100 km/h ≈ 10–12 s. Hesap adım adım `00_parametreler/drive_prm.m` içinde.
+
+Sonuç (bizim hesap, Python ile kontrol edildi): en yüksek hız ≈ 152 km/h, 0–100 km/h ≈ 11.6 s, 600 A akım sınırında en büyük çekiş kuvveti 3600 N. Raporda bunu "motor, performans gereksinimlerine göre boyutlandırıldı" diye açıkça yazın. Bu da bir mühendislik adımı, uydurma sayılmaz.
