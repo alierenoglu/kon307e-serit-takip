@@ -10,8 +10,8 @@
 | Yanal araç modeli (bisiklet + şerit hatası) | `A_arac_modeli/A1_bicycle_ss.m`, `A1_bicycle.slx` | Doğrulandı: kutuplar 0, 0, −7.5426 ± 5.1265j |
 | Boyuna model + birleşik araç | `A2_longitudinal.slx`, `A_vehicle.slx` | Doğrulandı |
 | EPS motoru, Simscape (motor, dişli, kolon, kremayer) | `B_simscape_motorlar/B1_eps.slx` | Doğrulandı: yüksüz 12 V'ta ω = 162.9 rad/s, yüklü 1 V'ta δ = 3.135° |
-| EPS + araç birleşik model | `main.slx` | Doğrulandı: 20 m/s'de 1 V → δ = 0.5085°, r = 0.035 rad/s (çekiş motoru henüz yok, F_cekis sabit) |
-| Çekiş motoru, Simscape | `B_simscape_motorlar/B2_drive.slx` | Doğrulandı: duran araca 50 V → v(30 s) = 6.007 m/s, akım tepesi 166.5 A |
+| Tam model: EPS + çekiş motoru + araç | `main.slx` | Doğrulandı: 20 m/s'de (çekiş 146.13 V) EPS'ye 1 V → δ = 0.5085°, r = 0.035 rad/s, hız 20 m/s'de kalıyor. Girişler: `V_komut` (EPS gerilimi, `V_test`), `u_gaz` (çekiş gerilimi) |
+| Çekiş motoru, Simscape (`cekis_motoru` subsystem'i: girişler `u_gaz`, `Vx`; çıkış `F_cekis`) | `B_simscape_motorlar/B2_drive.slx` | Doğrulandı: duran araca 50 V → v(30 s) = 6.007 m/s, akım tepesi 166.5 A |
 | Yol profili ve hız kuralı | `D_hiz_kontrolu/D2_road.m`, `yol_profili.mat`, `D3_speed_rule.m`, `00_parametreler/yol_prm.m` | Doğrulandı: R = 150 m viraj, viraj hızı 17.32 m/s |
 
 Bu dosyaları açıp okumak, kendi scriptinde kullanmak serbest. Değiştirmek gerekiyorsa sahibine söylenir (`CALISMA.md` 3. bölüm).

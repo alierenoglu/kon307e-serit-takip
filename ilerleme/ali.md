@@ -14,6 +14,12 @@ Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
 ---
 
+## 28.12.2026 – Adım 15 (çekiş kısmı) → Adım 15 bitti
+- Yapılan: `B2_drive.slx` içindeki motor `cekis_motoru` subsystem'ine toplandı (girişler `u_gaz`, `Vx`; çıkış `F_cekis`; test sonucu değişmedi, v(30 s) = 6.007). `main.slx`'te sabit `F_cekis` yerine `cekis_motoru` + `u_gaz` sabiti (20 m/s denge gerilimi 146.13 V, parametrelerden hesaplanıyor). Çekiş akımı kaydı `i_drv`.
+- Test (EPS 1 V + çekiş 146.13 V, 20 m/s): v(10 s) 19.9998 m/s (başta akım yükselirken 0.0006 m/s düşüp toparlanıyor), δ 0.5085° / 0.5085°, r 0.03499 / 0.03499, çekiş akımı 87.11 / 87.12 A → PASS.
+- Adım 15 bitti: tek model (`main.slx`) iki motor gerilimiyle çalışıyor.
+- Sıradaki: 24 (tam senaryo, geçici kazançlarla) veya 37 (Kalman).
+
 ## 28.12.2026 – Adım 14
 - Yapılan: `B_simscape_motorlar/B2_drive.slx`: A2_longitudinal kopyası + Foundation DC motor (değerler `drv.*`). Motor mili Ideal Angular Velocity Source ile araç hızından döndürülüyor ($\omega_m = G V_x / r_w$, `v_to_w`), Ideal Torque Sensor torku ölçüyor, `T_to_F` ile $F_{cekis} = G T / r_w$. `W_PS` girişinde 1 ms birinci derece filtre (hız kaynağı türev istediği için).
 - Test (duran araç, 50 V): akım tepesi beklenen 166.5 / çıkan 166.5 A; v(10 s) 4.012 / 4.011, v(30 s) 6.007 / 6.007, v(60 s) 6.291 / 6.291 m/s → PASS.
