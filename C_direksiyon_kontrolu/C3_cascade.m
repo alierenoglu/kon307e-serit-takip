@@ -6,7 +6,7 @@ load_system(fullfile(klasor, 'C3_cascade'));
 out = sim('C3_cascade');
 
 t  = linspace(0, 6, 6001)';
-g  = @(x) interp1(x.Time, x.Data(:), t);
+g  = @(x) ara(x, t);                                   % zaman eksenini 0:0.001:6'ya çevir
 eyG = g(out.ey);  eyI = g(out.ey_ideal);  dG = rad2deg(g(out.delta));  dI = rad2deg(g(out.delta_ideal));  V = g(out.V_eps);
 yer = @(e) t(find(abs(e) > 0.02*ey0, 1, 'last'));      % %2 yerleşme süresi
 alt = @(e) max(0, -min(e))/ey0*100;                     % karşı tarafa geçme (aşım) [%]
@@ -34,3 +34,9 @@ subplot(3,1,2); plot(t, dG, t, dI, '--', 'LineWidth',1.5); grid on; ylabel('\del
 subplot(3,1,3); plot(t, V, 'LineWidth',1.5); grid on; ylabel('V_{eps} (V)'); xlabel('Zaman (s)');
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'C3_cascade.png'));
 save(fullfile(klasor, 'C3_cascade.mat'), 'out');
+
+function y = ara(ts, t)
+% Timeseries'i verilen zamanlara aradeğerler; tekrar eden zaman noktalarını (doyum anları) atar.
+[tt, iu] = unique(ts.Time);  d = ts.Data(:);
+y = interp1(tt, d(iu), t);
+end
