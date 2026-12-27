@@ -1,6 +1,6 @@
 # İlerleme: Ege
 
-Adımlar: 16-20, 25, 26 (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: 16-20, 25 (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 

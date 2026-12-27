@@ -61,7 +61,7 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 23 | Hedef hız kuralı (MATLAB Function) | `D3_*`, `00_parametreler/yol_prm.m` | Ali | – |
 | 24 | Direksiyon + hız tam senaryo | `D4_full.slx` | Ali | Son kazançlar 19 ve 21'i bekler (geçici kazançla kurulur) |
 | 25 | Senaryo 1: kaymış başlama | `E1_*` | Ege | 20 |
-| 26 | Senaryo 2: şerit değiştirme | `E2_*` | Ege | 20 |
+| 26 | Senaryo 2: şerit değiştirme | `E2_*` | Burakhan | 20 (Ege'nin `C3_cascade` modeli) |
 | 27 | Senaryo 3: viraj + otomatik hız | `E3_*` | Ali | 24 |
 | 28 | ±%10 belirsizlik | `E4_*` | Ali | 24 |
 | 29 | Bozucular (a: hız döngüsü, b: direksiyon döngüsü) | `E5_*` | Burakhan | a: 21, b: 20 |
