@@ -1,0 +1,36 @@
+%% C3_cascade.m - Adım 20: iç + dış halka birlikte, ideal iç halkayla karşılaştırma (Ali)
+% Senaryo: araç 20 m/s'de, şerit ortasının 0.5 m solunda, şeride paralel başlıyor (ey0 = 0.5).
+proje_baslat; A1_bicycle_ss; C3_gecici_kazanc; ey0 = 0.5;
+klasor = fileparts(mfilename('fullpath'));
+load_system(fullfile(klasor, 'C3_cascade'));
+out = sim('C3_cascade');
+
+t  = linspace(0, 6, 6001)';
+g  = @(x) interp1(x.Time, x.Data(:), t);
+eyG = g(out.ey);  eyI = g(out.ey_ideal);  dG = rad2deg(g(out.delta));  dI = rad2deg(g(out.delta_ideal));  V = g(out.V_eps);
+yer = @(e) t(find(abs(e) > 0.02*ey0, 1, 'last'));      % %2 yerleşme süresi
+alt = @(e) max(0, -min(e))/ey0*100;                     % karşı tarafa geçme (aşım) [%]
+at  = @(e, x) interp1(t, e, x);
+
+fprintf('            yerleşme   aşım    e_y(1 s)   e_y(2 s)   |delta|max   |V|max\n');
+fprintf('Gerçek iç:  %6.2f s  %5.1f%%  %8.4f  %8.4f   %6.2f°     %5.1f V\n', yer(eyG), alt(eyG), at(eyG,1), at(eyG,2), max(abs(dG)), max(abs(V)));
+fprintf('İdeal iç :  %6.2f s  %5.1f%%  %8.4f  %8.4f   %6.2f°\n',            yer(eyI), alt(eyI), at(eyI,1), at(eyI,2), max(abs(dI)));
+
+if isfield(ctrlS,'gecici') && ctrlS.gecici
+    % Geçici kazançlarla beklenen değerler (Python, doyum ve anti-windup dahil)
+    ok = abs(at(eyG,1)-0.1133)<0.003 && abs(at(eyG,2)+0.0407)<0.003 && abs(at(eyI,1)-0.1087)<0.003 ...
+      && abs(at(eyI,2)+0.0411)<0.003 && abs(max(abs(dG))-1.98)<0.05;
+    fprintf('Geçici kazançlar. Beklenen: gerçek e_y(1)=0.1133, e_y(2)=-0.0407, |delta|max=1.98° | ideal e_y(1)=0.1087, e_y(2)=-0.0411\n');
+else
+    ok = alt(eyG) <= 10 && yer(eyG) <= 2;               % Sheet 19. adım ölçütü (gerçek iç halkayla)
+    fprintf('Ege''nin kazançları. Ölçüt: aşım <= %%10, yerleşme <= 2 s\n');
+end
+if ok, disp('PASS'), else, disp('FAIL'), end
+
+figure;
+subplot(3,1,1); plot(t, eyG, t, eyI, '--', 'LineWidth',1.5); grid on; ylabel('e_y (m)'); legend('gerçek iç halka','ideal iç halka');
+title('C3: iç + dış halka, 0.5 m kaymış başlangıç, 20 m/s');
+subplot(3,1,2); plot(t, dG, t, dI, '--', 'LineWidth',1.5); grid on; ylabel('\delta (derece)');
+subplot(3,1,3); plot(t, V, 'LineWidth',1.5); grid on; ylabel('V_{eps} (V)'); xlabel('Zaman (s)');
+exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'C3_cascade.png'));
+save(fullfile(klasor, 'C3_cascade.mat'), 'out');
