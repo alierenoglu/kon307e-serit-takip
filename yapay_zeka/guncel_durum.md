@@ -11,6 +11,7 @@
 | Boyuna model + birleşik araç | `A2_longitudinal.slx`, `A_vehicle.slx` | Doğrulandı |
 | EPS motoru, Simscape (motor, dişli, kolon, kremayer) | `B_simscape_motorlar/B1_eps.slx` | Doğrulandı: yüksüz 12 V'ta ω = 162.9 rad/s, yüklü 1 V'ta δ = 3.135° |
 | EPS + araç birleşik model | `main.slx` | Doğrulandı: 20 m/s'de 1 V → δ = 0.5085°, r = 0.035 rad/s (çekiş motoru henüz yok, F_cekis sabit) |
+| Çekiş motoru, Simscape | `B_simscape_motorlar/B2_drive.slx` | Doğrulandı: duran araca 50 V → v(30 s) = 6.007 m/s, akım tepesi 166.5 A |
 | Yol profili ve hız kuralı | `D_hiz_kontrolu/D2_road.m`, `yol_profili.mat`, `D3_speed_rule.m`, `00_parametreler/yol_prm.m` | Doğrulandı: R = 150 m viraj, viraj hızı 17.32 m/s |
 
 Bu dosyaları açıp okumak, kendi scriptinde kullanmak serbest. Değiştirmek gerekiyorsa sahibine söylenir (`CALISMA.md` 3. bölüm).
@@ -19,7 +20,7 @@ Bu dosyaları açıp okumak, kendi scriptinde kullanmak serbest. Değiştirmek g
 
 - **Adım 13 (EPS transfer fonksiyonu):** `B1_eps.slx` hazır, sadece çalıştırılıp transfer fonksiyonuyla karşılaştırılacak.
 
-- **Adım 14 (çekiş motoru) artık Ali'de.** Burakhan'ın 21. adımı (hız PI) bunu bekliyor, ama o bitene kadar `A2_longitudinal` ile başlanabilir. Arayüz değişmiyor: giriş `u_gaz` [V] ve `Vx`, çıkış `F_cekis` [N].
+- **Adım 21 (hız PI) için çekiş motoru hazır:** `B2_drive.slx`. Modelde motor gerilimi `V_komut` Step bloğundan geliyor (genliği `V_test`). Hız PI'si tasarlanırken bu modelin bir kopyası alınır (`D1_speed.slx`), `V_komut` yerine PI çıkışı (`u_gaz`, ±`drv.V` sınırlı) bağlanır. `B2_drive.slx`'in kendisi değiştirilmez. Hız kaynağının girişindeki `W_PS` bloğunda 1 ms filtre var, silinmemeli.
 - **Adım 16-19 (direksiyon kontrolü):** İç halka plant'ının formülü `gorev_detaylari.md` "Ortak modeller" bölümünde. Dış halka için `A1_bicycle_ss.m` çalıştırılınca `sys_bike` hazır olur.
 - **Adım 21 (hız PI):** Çekiş motoru bitmeden de `A2_longitudinal` ile başlanabilir.
 - **Adım 29a, 30a:** Hız döngüsü hazır olunca, direksiyon döngüsünü beklemeden yapılabilir.

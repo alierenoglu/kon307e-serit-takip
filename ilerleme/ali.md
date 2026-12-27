@@ -14,6 +14,11 @@ Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
 ---
 
+## 28.12.2026 – Adım 14
+- Yapılan: `B_simscape_motorlar/B2_drive.slx`: A2_longitudinal kopyası + Foundation DC motor (değerler `drv.*`). Motor mili Ideal Angular Velocity Source ile araç hızından döndürülüyor ($\omega_m = G V_x / r_w$, `v_to_w`), Ideal Torque Sensor torku ölçüyor, `T_to_F` ile $F_{cekis} = G T / r_w$. `W_PS` girişinde 1 ms birinci derece filtre (hız kaynağı türev istediği için).
+- Test (duran araç, 50 V): akım tepesi beklenen 166.5 / çıkan 166.5 A; v(10 s) 4.012 / 4.011, v(30 s) 6.007 / 6.007, v(60 s) 6.291 / 6.291 m/s → PASS.
+- Adım 14 bitti. Sıradaki: 15'in çekiş kısmı (motoru `main.slx`'e bağlamak).
+
 ## 28.12.2026 – Adım 22 ve 23
 - Yapılan: `D_hiz_kontrolu/D2_road.m` (200 m düz, 50 m klotoid geçiş, R = 150 m viraj 150 m, 50 m geçiş, 300 m düz → `yol_profili.mat`). `00_parametreler/yol_prm.m` (yolP: v_set 25 m/s, a_max 2 m/s², L_ileri 100 m). `D3_speed_rule.m` (fonksiyon) ve `D3_speed_rule_test.m`.
 - Test: uzunluk 750 m, k_max 1/150, yön değişimi 76.39° → PASS. Hedef hız: 0-124 m 25 m/s, 150-300 m 17.32 m/s, 326 m sonrası 25 m/s → beklenenle aynı, PASS.
