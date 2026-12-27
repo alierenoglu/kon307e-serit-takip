@@ -4,7 +4,9 @@ KON 307E (Programming Techniques in Control) dönem projesi. MATLAB / Simulink /
 
 Araç iki işi aynı anda yapar: şeridin ortasında kalır (direksiyon kontrolü) ve ilerideki virajlara bakarak hızını ayarlar (hız kontrolü).
 
-- **Yapılacaklar listesi ve ilerleme:** ortak Sheet (41 adım, durum sütunu)
+- **Ekip rehberi (önce bunu oku):** [`CALISMA.md`](CALISMA.md): kurulum, günlük Git akışı, dosya sahipliği, arayüzler
+- **Yapay zeka promptları:** [`yapay_zeka/`](yapay_zeka/)
+- **Yapılacaklar listesi ve ilerleme:** ortak Sheet (41 adım, durum ve sorumlu sütunları)
 - **Kaynaklar ve makale notları:** [`kaynaklar/README.md`](kaynaklar/README.md)
 
 ## Klasör yapısı
@@ -59,8 +61,8 @@ git push
 
 ## Gerekli toolbox'lar
 
-Simulink, Simscape, Control System Toolbox. (Bonus MPC için Model Predictive Control Toolbox.) Kontrol: MATLAB'da `ver` komutu.
+Simulink, Simscape (sadece Foundation Library bloklarını kullanıyoruz), Control System Toolbox. (Bonus MPC için Model Predictive Control Toolbox.) Kontrol: MATLAB'da `ver` komutu. MATLAB R2024b veya daha yeni.
 
 ## Yapay zeka kullanımı
 
-Ders yapay zeka kullanımına izin veriyor; raporun sonunda kullanılan araç, model ve amaç yazılacak. Her sonuç simülasyonla doğrulanmadan rapora girmez. Kaynaklar yapay zekadan değil, makalenin kendi sayfasından alınır (uydurma kaynak = rapor 0).
+Ders yapay zeka kullanımına izin veriyor; raporun sonunda kullanılan araç, model ve amaç yazılacak. Kayıt: [`rapor/ai_kullanim.md`](rapor/ai_kullanim.md). Her sonuç simülasyonla doğrulanmadan rapora girmez. Kaynaklar yapay zekadan değil, makalenin kendi sayfasından alınır (uydurma kaynak = rapor 0).

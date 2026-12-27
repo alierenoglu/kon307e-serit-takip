@@ -12,3 +12,6 @@ sccprj/
 # macOS / Windows
 .DS_Store
 Thumbs.db
+
+# Zip teslim paketi repoya girmez (sonda üretilir)
+*.zip

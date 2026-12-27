@@ -12,7 +12,8 @@
 %  2) Dişli oranı G = 9 -> 41.7 m/s'de motor hızı = 41.7/0.3*9 ~ 1250 rad/s
 %  3) Kb = Kt = 0.2 -> boşta hız V/Kb = 1500 rad/s (> 1250, pay var)
 %  4) R = 0.3 Ohm -> 41.7 m/s'de akım (300-250)/0.3 ~ 167 A -> kuvvet ~ 1000 N > 920 N
-%     Sonuç: en yüksek hız ~ 42 m/s (152 km/h)
+%     Sonuç: en yüksek hız ~ 42 m/s (152 km/h), drv.B ihmal edilerek.
+%     drv.B dahil edilince (Python, 27 Ara): 39.9 m/s (143.5 km/h), akım 203 A.
 %  5) Akım sınırı 600 A -> en büyük çekiş kuvveti 0.2*600*9/0.3 = 3600 N
 %  6) Yansıyan araç ataleti m*rw^2/G^2 ~ 1.41 kg*m^2 >> rotor ataleti 0.05:
 %     Jd ve Bd'nin cevaba etkisi küçük (belirsizlik analizinde gösterilebilir).
