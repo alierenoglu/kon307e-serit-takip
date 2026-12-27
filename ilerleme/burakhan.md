@@ -1,6 +1,6 @@
 # İlerleme: Burakhan
 
-Adımlar: 13, 14, 21, 29, 30, 31 (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: 13, 21, 29, 30, 31 (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
