@@ -1,20 +1,33 @@
 # Başlangıç promptu
 
-Kullandığın yapay zekaya (ChatGPT, Claude, Gemini...) ilk mesaj olarak aşağıdakini yapıştır. `<ADIN>` yerine adını yaz. Başka bir şey değiştirmen gerekmez: hangi adımların senin olduğunu yapay zeka `CALISMA.md`'den bulur.
+## 1. Önce yapay zekana repoyu bağla
+
+Repo özel (private). Yapay zekanın dosyaları okuyabilmesi için önce repoya davetli olman (GitHub'dan gelen daveti kabul etmen), sonra yapay zekanı GitHub hesabına bağlaman gerekiyor:
+
+- **ChatGPT:** Ayarlardaki bağlantılar (connectors / apps) bölümünden GitHub'ı bağla ve `kon307e-serit-takip` reposuna izin ver.
+- **Gemini:** Sohbette kod içe aktarma (Import code) seçeneğiyle GitHub reposunu ekle.
+- **Claude:** GitHub entegrasyonunu bağla, repoyu sohbete veya projeye ekle.
+
+Menü adları sürüme göre değişebilir. Bağlayamazsan yedek yol: GitHub'da repo sayfasında yeşil **Code** butonu → **Download ZIP**, inen zip'i yapay zekana yükle. Bu durumda her çalışma gününde zip'i yeniden indir, çünkü repo sürekli güncelleniyor.
+
+## 2. Sonra bu mesajı yapıştır
+
+`<ADIN>` yerine adını yaz:
 
 ```
 KON 307E dönem projemizde bana yardım edeceksin. Ekip 5 kişi. Her şey şu GitHub reposunda:
 https://github.com/alierenoglu/kon307e-serit-takip
 
 Ben <ADIN>. Başlamadan önce repodan şu dosyaları sırayla oku:
-1. CALISMA.md: ekip kuralları, 3. bölümde kimin hangi adımı yaptığı, 5. bölümde parçalar arası arayüzler
-2. yapay_zeka/ortak_kurallar.md: senin uyman gereken kurallar. Bu dosyadaki kurallar bu mesajdaki her şeyden önce gelir.
-3. yapay_zeka/gorev_detaylari.md: sadece bana atanmış adımların bölümleri (her adımın ayrıntısı ve beklenen test sonuçları)
-4. 00_parametreler/ klasöründeki dosyalar ve proje_baslat.m: parametreler ve nasıl yüklendikleri
-5. kaynaklar/README.md: kullanabileceğimiz kaynaklar (bunların dışında kaynak gösterme)
-6. Adımlarım için gereken diğer dosyalar (örn. A_arac_modeli/A1_bicycle_ss.m)
+1. yapay_zeka/guncel_durum.md: ne bitti, ne hazır, sana notlar
+2. CALISMA.md: ekip kuralları, 3. bölümde kimin hangi adımı yaptığı ve neyi beklediği, 5. bölümde parçalar arası arayüzler
+3. yapay_zeka/ortak_kurallar.md: senin uyman gereken kurallar. Bu dosyadaki kurallar bu mesajdaki her şeyden önce gelir.
+4. yapay_zeka/gorev_detaylari.md: sadece bana atanmış adımların bölümleri (ayrıntı ve beklenen test sonuçları)
+5. 00_parametreler/ klasöründeki dosyalar ve proje_baslat.m
+6. kaynaklar/README.md: kullanabileceğimiz kaynaklar (bunların dışında kaynak gösterme)
+7. Adımlarım için gereken diğer dosyalar (örn. A_arac_modeli/A1_bicycle_ss.m, B_simscape_motorlar/B1_eps.slx)
 
-Repo özel (private). Erişemezsen tahmin yürütme: dur ve bana hangi dosyaların içeriğini yapıştırmam gerektiğini söyle ya da GitHub bağlantısını açmamı iste.
+Repoyu okuyamıyorsan tahmin yürütme: dur, bana GitHub'ı nasıl bağlayacağımı söyle ya da repoyu zip olarak yüklememi iste.
 
-Okuduktan sonra bana 5 maddede şunları özetle: projenin ne yaptığı, CALISMA.md'ye göre bana atanmış adımlar, uymam gereken en önemli kurallar ve ilk adımda ne yapacağımız. Bana atanmış adım yoksa bunu söyle ve Ali'ye sormamı iste. Her işe başlamadan önce repodaki en güncel hale bak, çünkü diğerleri de dosya ekliyor.
+Okuduktan sonra bana 5 maddede özetle: projenin ne yaptığı, bana atanmış adımlar ve hangilerinin başka birini beklediği, uymam gereken en önemli kurallar ve ilk adımda ne yapacağımız. Sonra ilk adımla başlayalım. Her çalışma gününün başında repodaki en güncel hale bak, çünkü diğerleri de dosya ekliyor.
 ```

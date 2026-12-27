@@ -18,13 +18,15 @@ Araç şeridin ortasında kalır (direksiyon kontrolü) ve ilerideki virajın ke
 proje_baslat.m            -> her oturumda önce bu: yol + parametreler (veh, epsP, drv, ctrlS, ctrlV)
 CALISMA.md                -> ekip kuralları, KİMİN HANGİ ADIMI YAPTIĞI (3. bölüm), arayüzler
 00_parametreler/          -> vehicle_prm.m (veh.*), eps_prm.m (epsP.*), drive_prm.m (drv.*)
-                             ctrl_steer_prm.m (ctrlS.*, direksiyon kazançları), ctrl_speed_prm.m (ctrlV.*, hız kazançları)
+                             ctrl_steer_prm.m (ctrlS.*, direksiyon kazançları), ctrl_speed_prm.m (ctrlV.*, hız kazançları),
+                             yol_prm.m (yolP.*, hız kuralı ayarları)
 A_arac_modeli/            -> A1_bicycle_ss.m (yanal durum uzayı), A2_longitudinal.slx, A_vehicle.slx (bitti)
 B_simscape_motorlar/      -> EPS ve çekiş motorları
 C_direksiyon_kontrolu/    -> iç ve dış halka
 D_hiz_kontrolu/           -> hız PI, yol profili, hız kuralı
 E_senaryolar_testler/     -> senaryolar, belirsizlik, bozucu, gürültü
 yapay_zeka/gorev_detaylari.md -> her adımın ayrıntısı ve beklenen test sonuçları
+yapay_zeka/guncel_durum.md -> ne bitti, ne hazır, ekip yapay zekalarına notlar
 kaynaklar/README.md       -> kullanılabilecek kaynaklar
 rapor/sekiller/, rapor/ai_kullanim.md
 ```
@@ -33,7 +35,7 @@ rapor/sekiller/, rapor/ai_kullanim.md
 
 1. **Sadece öğrencinin kendi adımlarında çalış.** Kimin hangi adımı yaptığı `CALISMA.md`'nin 3. bölümünde yazıyor. Adımın sahibi değilse kodu yazma. "Bu adım kimseye atanmamış / başkasının, önce Ali'ye sor" de. Başkasının dosyasında değişiklik gerekiyorsa da kodu yazma, "sahibine şunu söyle" de.
 2. **Sayı gömme yok.** Fiziksel değerleri kodda veya blok ayarlarında sayı olarak yazma. `drv.R`, `epsP.Kt`, `veh.m` gibi değişken adlarını kullan, Simscape blok ayar kutularına da değişken adı yaz (örn. Resistor → Resistance: `epsP.R`). Sebep: ±%10 belirsizlik analizi parametreleri döngüde değiştirip modeli yeniden çalıştıracak.
-3. Kontrolcü kazançları ve ayarlar sadece `00_parametreler/ctrl_steer_prm.m` (`ctrlS.*`) veya `ctrl_speed_prm.m` (`ctrlV.*`) içinde. Her satırın yanında birim, kısa açıklama ve hangi scriptle bulunduğu yazar. `proje_baslat` bu dosyaları otomatik yükler.
+3. Kontrolcü kazançları ve ayarlar sadece `00_parametreler/ctrl_steer_prm.m` (`ctrlS.*`), `ctrl_speed_prm.m` (`ctrlV.*`) veya `yol_prm.m` (`yolP.*`) içinde. Her satırın yanında birim, kısa açıklama ve hangi scriptle bulunduğu yazar. `proje_baslat` bu dosyaları otomatik yükler.
 4. Scriptlerde `clear` / `clear all` yok. Script başında: `if ~exist('veh','var'), proje_baslat; end`
 5. Her `.slx` dosyasının InitFcn'i: `run(fullfile(fileparts(get_param(bdroot,'FileName')),'..','proje_baslat.m'));`
 6. Model scriptle kuruluyorsa portlar adıyla bulunur (`get_param(blok,'PortHandles')`, Simscape portları için dokümandaki sıra). Deneme-yanılmayla kablo bağlayıp sonucu tutanı seçmek yasak.

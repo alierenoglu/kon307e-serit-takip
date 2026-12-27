@@ -41,37 +41,38 @@ git push                          # 4) gün bitmeden
 
 ## 3. Kim hangi adımı yapıyor (en önemli kural)
 
-`.slx` dosyaları Git'te birleştirilemez. İki kişi aynı `.slx`'i değiştirirse biri kaybolur. Bu yüzden **her adımın ve dosyalarının tek sahibi var.** Bir adımın dosyalarını sadece sahibi değiştirir. Başkasının dosyasında değişiklik gerekiyorsa sahibine söyle.
+`.slx` dosyaları Git'te birleştirilemez. İki kişi aynı `.slx`'i değiştirirse biri kaybolur. Bu yüzden **her adımın ve dosyalarının tek sahibi var.** Bir adımın dosyalarını sadece sahibi değiştirir. Başkasının dosyasını açıp okumak serbest, değişiklik gerekiyorsa sahibine söyle.
 
-Şimdilik sadece ilk adımlar dağıtıldı. **"Açık"** yazan adımlar henüz kimsenin değil. Elindeki adımları bitiren ya da ekibe yeni katılan biri açık bir adımı almak isterse önce Ali'ye haber verir, Ali bu tabloya adını yazar. Ondan sonra başlanır.
+Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız ilerleyecek şekilde dağıtıldı. "Bekler" sütunu, bir adımın başka birinin işini beklediği yerleri gösteriyor. Ekibe sonradan katılanlar açık adımları alır, gerekirse bazı adımlar bölünür. Tablo değişikliklerini Ali yapar.
 
-| Adım | İş | Dosyalar | Sahibi |
-| --- | --- | --- | --- |
-| 1 | Konuyu hocaya onaylatma | – | Ali |
-| 2 | Toolbox kontrolü (`ver`) | – | Herkes |
-| 3-11 | Hazırlık ve araç modeli (bitti) | `00_parametreler/vehicle_prm.m`, `eps_prm.m`, `drive_prm.m`, `proje_baslat.m`, `A_*` | Ali |
-| 12 | EPS motoru, Simscape | `B1_eps.slx` | Ali |
-| 13 | EPS transfer fonksiyonu, Simscape ile karşılaştırma | `B1_eps_tf.m` | Burakhan |
-| 14 | Çekiş motoru, Simscape | `B2_*` | Burakhan |
-| 15 | İki motoru araca bağlama | `main.slx` | Ali |
-| 16-17 | İç halka (teker açısı) tasarımı, Bode | `C1_*`, `00_parametreler/ctrl_steer_prm.m` | Ege |
-| 18-19 | Dış halka analizi ve PID tasarımı | `C2_*` | Ege |
-| 20 | İç + dış halka birlikte | `C3_*` | Açık |
-| 21 | Hız PI | `D1_*`, `00_parametreler/ctrl_speed_prm.m` | Açık |
-| 22 | Yol profili | `D2_*` | Açık |
-| 23 | Hedef hız kuralı | `D3_*` | Açık |
-| 24 | Direksiyon + hız tam senaryo | `D4_full.slx` | Açık |
-| 25 | Senaryo 1: kaymış başlama | `E1_*` | Açık |
-| 26 | Senaryo 2: şerit değiştirme | `E2_*` | Açık |
-| 27 | Senaryo 3: viraj + otomatik hız | `E3_*` | Açık |
-| 28 | ±%10 belirsizlik | `E4_*` | Açık |
-| 29 | Bozucular | `E5_*` | Açık |
-| 30 | Gürültü + filtre | `E6_*` | Açık |
-| 31 | S ve T analizi | `E7_*` | Açık |
-| 32-36 | Teslim: zip, rapor, kaynaklar ve AI beyanı, sunum, son kontrol | `rapor/` | Açık (rapor ve sunumda herkes kendi bölümünü yazar) |
-| 37-41 | Bonus: Kalman, kazanç programlama, Pacejka, MPC | `F_*` | Açık |
+| Adım | İş | Dosyalar | Sahibi | Bekler |
+| --- | --- | --- | --- | --- |
+| 1 | Konuyu hocaya onaylatma | – | Ali | – |
+| 2 | Toolbox kontrolü (`ver`) | – | Herkes | – |
+| 3-12 | Hazırlık, araç modeli, EPS motoru (bitti) | `00_parametreler/vehicle_prm.m`, `eps_prm.m`, `drive_prm.m`, `proje_baslat.m`, `A_*`, `B1_eps.slx` | Ali | – |
+| 13 | İptal (12. adımda doğrulandı) | – | – | – |
+| 14 | Çekiş motoru, Simscape | `B2_*` | Burakhan | – |
+| 15 | Motorları araca bağlama | `main.slx` | Ali | Çekiş motoru kısmı 14'ü bekler |
+| 16-17 | İç halka (teker açısı) tasarımı, Bode | `C1_*`, `00_parametreler/ctrl_steer_prm.m` | Ege | – |
+| 18-19 | Dış halka analizi ve PID tasarımı | `C2_*` | Ege | – |
+| 20 | İç + dış halka birlikte | `C3_*` | Ege | 16-19 |
+| 21 | Hız PI | `D1_*`, `00_parametreler/ctrl_speed_prm.m` | Burakhan | 14 (önce basit araç modeliyle başlanabilir) |
+| 22 | Yol profili | `D2_*` | Ali | – |
+| 23 | Hedef hız kuralı (MATLAB Function) | `D3_*`, `00_parametreler/yol_prm.m` | Ali | – |
+| 24 | Direksiyon + hız tam senaryo | `D4_full.slx` | Ali | Son kazançlar 19 ve 21'i bekler (geçici kazançla kurulur) |
+| 25 | Senaryo 1: kaymış başlama | `E1_*` | Ege | 20 |
+| 26 | Senaryo 2: şerit değiştirme | `E2_*` | Ege | 20 |
+| 27 | Senaryo 3: viraj + otomatik hız | `E3_*` | Ali | 24 |
+| 28 | ±%10 belirsizlik | `E4_*` | Ali | 24 |
+| 29 | Bozucular (a: hız döngüsü, b: direksiyon döngüsü) | `E5_*` | Burakhan | a: 21, b: 20 |
+| 30 | Gürültü + filtre (a: hız, b: direksiyon) | `E6_*` | Burakhan | a: 21, b: 20 |
+| 31 | S ve T analizi | `E7_*` | Ege | 19 |
+| 32, 34, 36 | Teslim: zip, kaynaklar ve AI beyanı, son kontrol | `rapor/` | Ali | Hepsi |
+| 33, 35 | Rapor ve sunum | `rapor/` | Herkes (kendi bölümü) | – |
+| 37-38 | Bonus: Kalman filtresi | `F1_*`, `F2_*` | Ali | – |
+| 39-41 | Bonus: kazanç programlama, Pacejka, MPC | `F3_*`, `F4_*`, `F5_*` | Açık | – |
 
-Ortak dosyalar: `README.md`, `CALISMA.md` ve bu tablo Ali'nindir. `rapor/ai_kullanim.md` dosyasına herkes kendi satırını ekler.
+Ortak dosyalar (`README.md`, `CALISMA.md`, `proje_baslat.m`, `00_parametreler/vehicle_prm.m`, `eps_prm.m`, `drive_prm.m`) değişecekse önce gruba yazılır. `rapor/ai_kullanim.md` dosyasına herkes kendi satırını ekler.
 
 ## 4. Kodlama kuralları
 
@@ -98,7 +99,7 @@ Herkes kendi parçasını bu girişler/çıkışlarla yapar. Hepsi sonunda `main
 | Direksiyon kontrolcüsü (adım 16-20) | `e_y`, `e_psi`, `delta` (ölçülen), `Vx` | `V_eps` [V] |
 | Çekiş motoru (`B2_drive`, adım 14) | `u_gaz` [V], ±`drv.V`; `Vx` [m/s] | `F_cekis` [N], `i_drv` [A] |
 | Hız kontrolcüsü (adım 21) | `v_hedef` [m/s], `Vx` | `u_gaz` [V] |
-| Hız kuralı (adım 23) | `kappa_ileri` [1/m] | `v_hedef` [m/s] |
+| Hız kuralı (adım 23, `yolP`) | `kappa_ileri` [1/m] | `v_hedef` [m/s] |
 | Yol profili (`D2_road.m`, adım 22) | yol mesafesi `s` [m] | `kappa(s)`; `yol.s`, `yol.kappa` dizileri `D_hiz_kontrolu/yol_profili.mat` içinde |
 
 İşaret: `kappa > 0` sola viraj, `delta > 0` sola direksiyon, `e_y > 0` araç şerit ortasının solunda.
@@ -109,9 +110,8 @@ Herkes kendi parçasını bu girişler/çıkışlarla yapar. Hepsi sonunda `main
 - Ders yapay zekaya izin veriyor ama raporda beyan şart. Her kullanımda `rapor/ai_kullanim.md` dosyasına bir satır ekle.
 - **Kaynak uydurmak raporu 0 yapar.** Sadece `kaynaklar/README.md` içindeki doğrulanmış kaynakları kullan. Yeni kaynak eklemeden önce makalenin kendi sayfasından künyeyi kontrol et, yapay zekanın verdiği künyeye güvenme.
 
-## 7. Şu anki durum (27 Aralık)
+## 7. Şu anki durum (27 Aralık akşam)
 
-- **Bitti:** Hazırlık (adım 3-5), araç modeli A1, A2, A_vehicle (adım 6-11). Hepsi testli: 1° direksiyonda `r = 0.0688 rad/s`, 500 N çekişte `v(300 s) = 27.43 m/s`.
-- **Devam:** Adım 12, EPS Simscape modeli (Ali).
-- **İlk görevler:** Ali adım 12 ve 15, Burakhan adım 13-14, Ege adım 16-19. Hepsine hemen başlanabilir (iç halka modeli `eps_prm.m` sonunda, dış halka için `A1_bicycle_ss` hazır).
-- **Açık adımlar** (20-41) sonra dağıtılacak.
+- **Bitti:** Hazırlık (3-5), araç modeli (6-11), EPS motoru Simscape (12). Hepsi testli: 1° direksiyonda `r = 0.0688 rad/s`; EPS yüksüz 12 V'ta `ω = 162.9 rad/s`, yüklü 1 V'ta `δ = 3.135°`.
+- **Hemen başlanabilir:** Burakhan 14, Ege 16-19, Ali 15, 22, 23.
+- Güncel not ve ipuçları: [`yapay_zeka/guncel_durum.md`](yapay_zeka/guncel_durum.md).

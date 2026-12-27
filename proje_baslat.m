@@ -13,7 +13,7 @@ eps_prm;       % epsP.*  (veh'e ihtiyaç duyar)
 drive_prm;     % drv.*
 
 % 2) 00_parametreler/ içindeki diğer bütün *_prm.m dosyaları (kontrolcü kazançları vb.)
-%    Örn. ctrl_steer_prm.m (Ege, ctrlS.*), ctrl_speed_prm.m (Burakhan, ctrlV.*)
+%    Örn. ctrl_steer_prm.m (ctrlS.*), ctrl_speed_prm.m (ctrlV.*), yol_prm.m (yolP.*)
 %    Yeni dosya ekleyince burayı değiştirmen GEREKMEZ, otomatik yüklenir.
 ekler = dir(fullfile(kok, '00_parametreler', '*_prm.m'));
 for k = 1:numel(ekler)
@@ -26,4 +26,5 @@ end
 fprintf('Proje yolu eklendi, parametreler yüklendi: veh, epsP, drv');
 if exist('ctrlS','var'), fprintf(', ctrlS'); end
 if exist('ctrlV','var'), fprintf(', ctrlV'); end
+if exist('yolP','var'),  fprintf(', yolP');  end
 fprintf('\n');

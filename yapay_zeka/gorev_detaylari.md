@@ -22,22 +22,14 @@ Değişkenler: `epsP.Kt`, `epsP.g`, `epsP.L`, `epsP.R`, `epsP.Jeq`, `epsP.Beq`. 
 
 ## 2 · Simscape motorlar
 
-### Adım 12: `B_simscape_motorlar/B1_eps.slx`. EPS motoru (Simscape)
+### Adım 12: `B_simscape_motorlar/B1_eps.slx`. EPS motoru (Simscape) ✔ BİTTİ
 - Foundation bloklarıyla, ayrı fiziksel parçalar halinde: Controlled Voltage Source, Resistor (`epsP.R`), Inductor (`epsP.L`), Rotational Electromechanical Converter (`epsP.Kt`), motor Inertia/Rotational Damper (`epsP.Jm`, `epsP.Bm`), Gear Box (`epsP.N`), kolon Inertia/Rotational Damper (`epsP.Jc`, `epsP.Bc`), Wheel and Axle (pinyon, `epsP.Rp`), kremayer Mass/Translational Damper (`epsP.Mr`, `epsP.Br`), araçsız testte Translational Spring (`epsP.Kr`), sensörler.
 - Arayüz: giriş Step bloğu `V_komut` (genliği `V_test`), çıkışlar To Workspace (Timeseries) `delta_out` [rad], `i_out` [A], `w_out` [rad/s].
-- Beklenen: motor yüksüz 12 V'ta $\omega_{ss} = 162.9$ rad/s, akım tepesi ≈ 28.2 A (t ≈ 0.012 s), sürekli akım 10.42 A. Yükle 1 V'ta son teker açısı 3.135° (13. adımın sayılarıyla aynı).
+- Beklenen: motor yüksüz 12 V'ta $\omega_{ss} = 162.9$ rad/s, akım tepesi ≈ 28.2 A (t ≈ 0.012 s), sürekli akım 10.42 A. Yükle 1 V'ta son teker açısı 3.135°.
+- **Durum:** Bitti, iki test de Python sonucuyla %0.1 içinde tuttu. Model repoda, başkaları açıp kullanabilir (sadece değiştirmesin). Basamak zamanı `V_komut` bloğunda 0.1 s.
 
-### Adım 13: `B_simscape_motorlar/B1_eps_tf.m`. EPS transfer fonksiyonu
-Burakhan'ın ilk taslağı var (`B1_build.m`, repoda değil). Matematiği doğru, şu düzeltmelerle yeniden yazılacak:
-- Model **kurma, kaydetme**. `B1_eps.slx` 12. adımda kuruluyor. Bu script sadece transfer fonksiyonunu `epsP` değişkenlerinden kurar, basamak cevabını çizer. `B1_eps.slx` dosyası varsa onu da çalıştırıp iki eğriyi üst üste koyar, yoksa "B1_eps.slx henüz yok, sadece teori çizildi" yazar.
-- Transfer fonksiyonu (motor gerilimi → ön teker açısı):
-  $$\frac{\delta(s)}{V(s)}=\frac{K_t\,g}{(Ls+R)(J_{eq}s^2+B_{eq}s+K_s)+K_t^2 s}$$
-  İki durum için hesapla: `Ks = epsP.Ks_rack` (araçsız test) ve `Ks = epsP.Ks_sa` (araçlı, 16. adımda iç halka tasarımında kullanılacak). Elle türetmeyi yorum satırlarında adım adım yaz (raporda kullanılacak).
-- `B1_eps.slx` arayüzü (12. adımda böyle kuruluyor): giriş Step bloğu `V_komut`, genliği workspace'teki `V_test` değişkeni (scriptte `V_test = 1;` yap); çıkışlar To Workspace (Timeseries) `delta_out` [rad], `i_out` [A], `w_out` [rad/s]. Sim sonucu `out.delta_out` olarak okunur.
-- **Beklenen değerler (1 V basamak, t = 0.1 s'de):**
-  - `Ks_rack`: kutuplar −234.92, −18.06, −1.055. Son açı **3.135°**. %63'e basamaktan ~1.01 s sonra, %98'e ~3.77 s sonra ulaşır.
-  - `Ks_sa`: kutuplar −234.94, −9.55 ± 5.54j. DC kazancı **0.490 °/V** (12 V'ta bile en fazla 5.9°).
-  - PASS ölçütü: kutuplar ±%0.5, son açı ±%0.5. Model varsa Simscape ile TF arasındaki en büyük fark < 1e-4 rad.
+### Adım 13: İPTAL
+Ayrı bir karşılaştırma scriptine gerek kalmadı: Simscape modeli (adım 12) elle indirgenmiş modelle zaten %0.1 içinde tutuyor. EPS transfer fonksiyonu yine de raporda ve 16. adımda gerekli, formülü yukarıda "Ortak modeller" bölümünde. Burakhan'ın eski `B1_build.m` taslağı kenara kondu, repoya girmeyecek. İşe yarayan kısmı (indirgenmiş $J_{eq}$, $B_{eq}$, $K_s$ ve transfer fonksiyonu hesabı) 16. adımda iç halka plant'ını kurarken kullanılabilir, ama parametreler `epsP.*` değişkenlerinden okunmalı.
 
 ### Adım 14: `B_simscape_motorlar/B2_drive.slx`. Çekiş motoru
 - Aynı DC motor yapısı, Foundation bloklarıyla: Controlled Voltage Source (girişi Simulink-PS Converter'dan `u_gaz`), Resistor (`drv.R`), Inductor (`drv.L`), Rotational Electromechanical Converter (`drv.Kt`), Inertia (`drv.J`), Rotational Damper (`drv.B`), Electrical Reference, Mechanical Rotational Reference, Solver Configuration, Current Sensor.
@@ -79,8 +71,8 @@ Bu bant genişliği, dış halkanın en az 5 kat daha yavaş tasarlanması için
 ## 4 · Hız kontrolü
 
 ### Adım 21: `D_hiz_kontrolu/D1_speed.m` (+ gerekiyorsa `D1_speed.slx`). Hız PI
-- Plant: `B2_drive` + araç boyuna modeli. Giriş `v_hedef`, çıkış `u_gaz` (PI + **anti-windup**, çıkış ±`drv.V`).
-- Tasarımı 20 m/s etrafında doğrusallaştırarak yap ve gerekçesini yaz (kutup yerleşimi veya root locus). Kazançlar `ctrlV.Kp`, `ctrlV.Ki`.
+- Plant: `B2_drive` + araç boyuna modeli. `B2_drive` bitmeden başlamak istersen önce `A2_longitudinal` modeliyle (girişi doğrudan kuvvet) tasarla, sonra motoru ekleyip tekrar kontrol et. Giriş `v_hedef`, çıkış `u_gaz` (PI + **anti-windup**, çıkış ±`drv.V`).
+- Tasarımı 20 m/s etrafında doğrusallaştırarak yap ve gerekçesini yaz (kutup yerleşimi veya root locus). Kazançlar `ctrlV.Kp`, `ctrlV.Ki` (`00_parametreler/ctrl_speed_prm.m`).
 - Ölçüt: 20 → 25 m/s basamakta aşım ≤ %5, yerleşme ≤ 10 s, kalıcı hata 0, akım 600 A'yı aşmıyor (aşıyorsa göster ve yorumla).
 
 ### Adım 22: `D_hiz_kontrolu/D2_road.m`. Yol profili
@@ -90,13 +82,13 @@ Bu bant genişliği, dış halkanın en az 5 kat daha yavaş tasarlanması için
 
 ### Adım 23: hedef hız kuralı (MATLAB Function bloğu, `D3_speed_rule.slx` veya fonksiyon dosyası `D3_speed_rule.m`)
 $$v_{hedef}=\min\!\left(v_{set},\ \sqrt{\frac{a_{max}}{\max(|\kappa_{ileri}|,\ 10^{-6})}}\right)$$
-- `kappa_ileri` = aracın `ctrlV.L_ileri` metre önündeki yol eğriliği (`yol` tablosundan, `s + L_ileri` noktasında).
-- `ctrlV.v_set`, `ctrlV.a_max`, `ctrlV.L_ileri` değerlerini seç ve gerekçesini yaz (konfor için tipik yanal ivme sınırı ve frenleme mesafesinden).
+- `kappa_ileri` = aracın `yolP.L_ileri` metre önündeki yol eğriliği (`yol` tablosundan, `s + L_ileri` noktasında).
+- `yolP.v_set`, `yolP.a_max`, `yolP.L_ileri` değerleri `00_parametreler/yol_prm.m` içinde. Seçimin gerekçesini yaz (konfor için tipik yanal ivme sınırı ve frenleme mesafesinden).
 - Hedef hızdaki ani sıçramaları yumuşatmak için ivme sınırı (Rate Limiter) ekle.
 - Örnek kontrol: κ = 1/150, a_max = 2 m/s² → √300 = **17.3 m/s**.
 
 ### Adım 24: `D4_full.slx`. Direksiyon ve hız kontrolü birlikte
-`main.slx` + direksiyon kontrolcüsü (`ctrlS`) + hız kontrolcüsü ve hız kuralı (`ctrlV`) + yol profili. Grafik: $e_y$, $\delta$, $v$, $v_{hedef}$, `u_gaz` aynı figürde.
+`main.slx` + direksiyon kontrolcüsü (`ctrlS`) + hız kontrolcüsü (`ctrlV`) + hız kuralı ve yol profili (`yolP`, `yol`). Kazançlar hazır olmadan geçici kazançlarla kurulur, `ctrlS`/`ctrlV` dolunca kendiliğinden güncellenir. Grafik: $e_y$, $\delta$, $v$, $v_{hedef}$, `u_gaz` aynı figürde.
 
 ## 5 · Senaryolar ve testler
 
@@ -106,10 +98,16 @@ $$v_{hedef}=\min\!\left(v_{set},\ \sqrt{\frac{a_{max}}{\max(|\kappa_{ileri}|,\ 1
 ### Adım 26: `E2_lanechange.m`. Senaryo 2
 3.5 m şerit değiştirme: yumuşak bir yanal referans $y_{ref}(t)$ (5. dereceden polinom veya Xu 2024'teki çift şerit değiştirme, denk. 33), kontrolcüye $e_y - y_{ref}$ girer. Grafikler + en büyük $a_y$ (konfor: ≤ 0.3g).
 
-### Adım 27, 29, 30 (`D4_full.slx` / `main.slx` hazır olunca)
-- **Adım 27** `E3_curve.m`: virajlı yol + otomatik hız senaryosu. Grafikler: v, v_hedef, e_y, δ, a_y.
-- **Adım 29** `E5_disturbance.m`: yan rüzgar (F_d basamağı), yol eğimi ($F_d = m g \sin\phi$), e_y ölçümünde ani 0.2 m sıçrama. Her biri için grafik + yorum.
-- **Adım 30** `E6_noise.m`: e_y ve e_ψ ölçümüne beyaz gürültü (Band-Limited White Noise) + birinci dereceden alçak geçiren filtre. Filtreli ve filtresiz karşılaştırma, filtre kesim frekansının gerekçesi.
+### Adım 27: `E3_curve.m`. Senaryo 3 (`D4_full.slx` hazır olunca)
+Virajlı yol + otomatik hız. Grafikler: $v$, $v_{hedef}$, $e_y$, $\delta$, $a_y$.
+
+### Adım 29: `E5_disturbance.m`. Bozucular (iki parça)
+- **29a, hemen yapılabilir (hız döngüsü, `D1_speed` modeli):** yokuş ($F = m g \sin\theta$, %5 eğim basamağı) ve karşı rüzgar (hava direncinde $v \to v + v_w$). Hız düşüşü ve toparlanma süresi.
+- **29b, 20. adım bitince (direksiyon döngüsü, `C3_cascade` modeli):** yan rüzgar ($F_d$ basamağı), yanal yol eğimi ($F_d = m g \sin\phi$), $e_y$ ölçümünde ani 0.2 m sıçrama. Her biri için grafik + yorum.
+
+### Adım 30: `E6_noise.m`. Gürültü + filtre (iki parça)
+- **30a, hemen yapılabilir:** hız ölçümüne beyaz gürültü (Band-Limited White Noise), `u_gaz` üzerindeki etkisi.
+- **30b, 20. adım bitince:** $e_y$ ve $e_\psi$ ölçümüne beyaz gürültü + birinci dereceden alçak geçiren filtre. Filtreli/filtresiz karşılaştırma, kesim frekansının gerekçesi.
 
 ### Adım 28: `E4_uncertainty.m`. ±%10 parametre belirsizliği
 `veh.m`, `veh.Iz`, `veh.Cf`, `veh.Cr`, `epsP.R`, `epsP.Kt`, `epsP.Jeq` için ±%10 (köşe noktaları veya Monte Carlo). Senaryo 1 ve 3'ü her kombinasyonla tekrar çalıştır. Zarf grafiği + aşım ve yerleşme süresi tablosu. Parametreler sayı gömülmeden değişkenlerle kullanıldıysa bu döngü kendiliğinden çalışır.
@@ -118,4 +116,4 @@ $$v_{hedef}=\min\!\left(v_{set},\ \sqrt{\frac{a_{max}}{\max(|\kappa_{ileri}|,\ 1
 Dış halka için $S = 1/(1+L)$ ve $T = L/(1+L)$ Bode'ları. Düşük frekansta bozucu bastırma, yüksek frekansta gürültü bastırma yorumu, $\|S\|_\infty$ (tepe değeri).
 
 ## 7 · Bonus (zaman kalırsa)
-37-38 Kalman filtresi, 39 hıza göre kazanç programlama, 40 Pacejka lastik / ıslak yol, 41 MPC. Ayrıntılar atanınca eklenecek.
+37-38 Kalman filtresi (yanal durumları gürültülü ölçümden kestirme, MATLAB Function), 39 hıza göre kazanç programlama, 40 Pacejka lastik / ıslak yol, 41 MPC. Ayrıntılar başlanınca eklenecek.
