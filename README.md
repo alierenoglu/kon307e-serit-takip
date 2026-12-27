@@ -6,7 +6,8 @@ Araç iki işi aynı anda yapar: şeridin ortasında kalır (direksiyon kontrol�
 
 - **Ekip rehberi (önce bunu oku):** [`CALISMA.md`](CALISMA.md): kurulum, günlük Git akışı, dosya sahipliği, arayüzler
 - **Yapay zeka:** [`yapay_zeka/baslangic_promptu.md`](yapay_zeka/baslangic_promptu.md) (herkes kendi yapay zekasına yapıştırır)
-- **Yapılacaklar listesi ve ilerleme:** ortak Sheet (41 adım, durum ve sorumlu sütunları)
+- **Kim ne yapıyor:** [`CALISMA.md`](CALISMA.md) 3. bölüm
+- **İlerleme:** [`ilerleme/`](ilerleme/) klasöründe herkesin kendi dosyası (her oturum sonunda güncellenir)
 - **Kaynaklar ve makale notları:** [`kaynaklar/README.md`](kaynaklar/README.md)
 
 ## Klasör yapısı

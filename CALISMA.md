@@ -2,7 +2,7 @@
 
 Ekip 5 kişi. Şu an Ali, Burakhan ve Ege çalışıyor, iki kişi daha sonra katılacak. Bu dosya herkesin aynı repoda birbirinin işini bozmadan çalışması için. Yeni gelen herkes önce bunu okusun.
 
-- **Görev tablosu (Sheet):** Ali'nin paylaştığı link. Kim neyi yapıyor, ne bitti, orada.
+- **Kim neyi yapıyor:** bu dosyanın 3. bölümü. **Ne bitti:** `ilerleme/<ad>.md` dosyaları. Ali'nin paylaştığı tablo da var, onu Ali bu iki kaynağa göre günceller.
 - **Yapay zeka:** [`yapay_zeka/baslangic_promptu.md`](yapay_zeka/baslangic_promptu.md) içindeki mesajı adını yazarak kullandığın yapay zekaya yapıştır. Kurallar [`ortak_kurallar.md`](yapay_zeka/ortak_kurallar.md), her adımın ayrıntısı ve beklenen sonuçları [`gorev_detaylari.md`](yapay_zeka/gorev_detaylari.md) içinde.
 
 ## 1. Kurulum (bir kez)
@@ -35,7 +35,7 @@ git push                          # 4) gün bitmeden
 ```
 
 - `git add -A` yerine dosyaları **tek tek** ekle. Başkasının dosyasını yanlışlıkla göndermezsin.
-- Commit mesajı aşama harfi + Sheet'teki adım numarasıyla başlar: `B13: ...`, `C16: ...`, `D23: ...`
+- Commit mesajı aşama harfi + adım numarasıyla başlar (3. bölümdeki numaralar): `B13: ...`, `C16: ...`, `D23: ...`
 - `git push` "rejected" derse: önce `git pull`, sonra tekrar `git push`.
 - Proje klasörünün içine başka bir proje kopyası, ZIP veya ikinci bir `git clone` koyma.
 
@@ -104,11 +104,11 @@ Herkes kendi parçasını bu girişler/çıkışlarla yapar. Hepsi sonunda `main
 
 İşaret: `kappa > 0` sola viraj, `delta > 0` sola direksiyon, `e_y > 0` araç şerit ortasının solunda.
 
-## 6. İlerleme kaydı, Sheet ve yapay zeka beyanı
+## 6. İlerleme kaydı ve yapay zeka beyanı
 
 - **Her oturumun sonunda** kendi ilerleme dosyanı (`ilerleme/<adın>.md`) güncelle ve GitHub'a gönder. Yapay zekan repoya yazamıyorsa sana terminal komutlarını verecek (`yapay_zeka/ortak_kurallar.md`, "İlerlemeyi kaydetme"). Bitmeyen iş GitHub'da görünmez, görünmeyen iş de birleştirmede kullanılamaz.
 
-- Bir adımı bitirince Sheet'te **Durum**'u "Bitti" yap (erişimin yoksa Ali'ye yaz). "Dosya" sütununa dosya adını yaz.
+- Bir adımı bitirince ilerleme dosyana "Adım N bitti" yaz, test sonucunu ve dosya adlarını ekle. Ortak tabloyu Ali buradan günceller.
 - Ders yapay zekaya izin veriyor ama raporda beyan şart. Her kullanımda `rapor/ai_kullanim.md` dosyasına bir satır ekle.
 - **Kaynak uydurmak raporu 0 yapar.** Sadece `kaynaklar/README.md` içindeki doğrulanmış kaynakları kullan. Yeni kaynak eklemeden önce makalenin kendi sayfasından künyeyi kontrol et, yapay zekanın verdiği künyeye güvenme.
 

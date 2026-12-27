@@ -179,4 +179,4 @@ Bunlar parametre almak için kullanıldı. Kaynakçaya girdikleri için **PDF'le
 
 Çekiş motoru (DC motor) için güvenilir bir parametre tablosu bulunamadı. Değerler **performans hedeflerinden türetildi**: en yüksek hız ≥ 150 km/h, 0–100 km/h ≈ 10–12 s. Hesap adım adım `00_parametreler/drive_prm.m` içinde.
 
-Sonuç (bizim hesap, Python ile kontrol edildi): en yüksek hız ≈ 152 km/h, 0–100 km/h ≈ 11.6 s, 600 A akım sınırında en büyük çekiş kuvveti 3600 N. Raporda bunu "motor, performans gereksinimlerine göre boyutlandırıldı" diye açıkça yazın. Bu da bir mühendislik adımı, uydurma sayılmaz.
+Sonuç (bizim hesap, Python ile kontrol edildi): en yüksek hız ≈ 152 km/h (motor sönümü `drv.B` ihmal edilerek; dahil edilince ≈ 143.5 km/h, 27 Ara düzeltmesi), 0–100 km/h ≈ 11.6 s, 600 A akım sınırında en büyük çekiş kuvveti 3600 N. Raporda bunu "motor, performans gereksinimlerine göre boyutlandırıldı" diye açıkça yazın. Bu da bir mühendislik adımı, uydurma sayılmaz.
