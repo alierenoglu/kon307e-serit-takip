@@ -28,8 +28,16 @@ Değişkenler: `epsP.Kt`, `epsP.g`, `epsP.L`, `epsP.R`, `epsP.Jeq`, `epsP.Beq`. 
 - Beklenen: motor yüksüz 12 V'ta $\omega_{ss} = 162.9$ rad/s, akım tepesi ≈ 28.2 A (t ≈ 0.012 s), sürekli akım 10.42 A. Yükle 1 V'ta son teker açısı 3.135°.
 - **Durum:** Bitti, iki test de Python sonucuyla %0.1 içinde tuttu. Model repoda, başkaları açıp kullanabilir (sadece değiştirmesin). Basamak zamanı `V_komut` bloğunda 0.1 s.
 
-### Adım 13: İPTAL
-Ayrı bir karşılaştırma scriptine gerek kalmadı: Simscape modeli (adım 12) elle indirgenmiş modelle zaten %0.1 içinde tutuyor. EPS transfer fonksiyonu yine de raporda ve 16. adımda gerekli, formülü yukarıda "Ortak modeller" bölümünde. Burakhan'ın eski `B1_build.m` taslağı kenara kondu, repoya girmeyecek. İşe yarayan kısmı (indirgenmiş $J_{eq}$, $B_{eq}$, $K_s$ ve transfer fonksiyonu hesabı) 16. adımda iç halka plant'ını kurarken kullanılabilir, ama parametreler `epsP.*` değişkenlerinden okunmalı.
+### Adım 13: `B_simscape_motorlar/B1_eps_tf.m`. EPS transfer fonksiyonu ve model doğrulama
+Eski `B1_build.m` taslağı kullanılmıyor, bu adım sıfırdan ve kısa bir script olarak yapılır. `B1_eps.slx` hazır ve doğrulanmış, **değiştirilmez, sadece çalıştırılır.**
+- Transfer fonksiyonunu (motor gerilimi → ön teker açısı) elle türet ve adımları yorum satırlarında yaz, raporda kullanılacak:
+  $$\frac{\delta(s)}{V(s)}=\frac{K_t\,g}{(Ls+R)(J_{eq}s^2+B_{eq}s+K_s)+K_t^2 s}$$
+  Parametreler `epsP.Kt`, `epsP.g`, `epsP.L`, `epsP.R`, `epsP.Jeq`, `epsP.Beq` değişkenlerinden okunur. İki durum: `Ks = epsP.Ks_rack` (araçsız) ve `Ks = epsP.Ks_sa` (araçlı, 16. adımda kullanılıyor).
+- `V_test = 1;` yap, `out = sim('B1_eps');` ile modeli çalıştır (basamak 0.1 s'de, çıkış `out.delta_out`, rad). Aynı basamağı transfer fonksiyonuna da ver (`Ks_rack` ile) ve iki eğriyi aynı grafikte çiz: `rapor/sekiller/B1_eps_tf.png`.
+- **Beklenen değerler:**
+  - `Ks_rack`: kutuplar −234.92, −18.06, −1.055; son açı **3.135°**. Simscape modeli t = 0.6 / 1.1 / 2.1 / 4.1 / 9.0 s'de 1.1605 / 1.9687 / 2.7293 / 3.0862 / 3.1347° veriyor.
+  - `Ks_sa`: kutuplar −234.94, −9.55 ± 5.54j, DC kazancı **0.490 °/V**.
+  - PASS: kutuplar ±%0.5, Simscape ile transfer fonksiyonu arasındaki en büyük fark < 0.01°.
 
 ### Adım 14: `B_simscape_motorlar/B2_drive.slx`. Çekiş motoru
 - Aynı DC motor yapısı, Foundation bloklarıyla: Controlled Voltage Source (girişi Simulink-PS Converter'dan `u_gaz`), Resistor (`drv.R`), Inductor (`drv.L`), Rotational Electromechanical Converter (`drv.Kt`), Inertia (`drv.J`), Rotational Damper (`drv.B`), Electrical Reference, Mechanical Rotational Reference, Solver Configuration, Current Sensor.

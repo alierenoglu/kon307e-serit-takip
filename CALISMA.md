@@ -50,7 +50,7 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 1 | Konuyu hocaya onaylatma | – | Ali | – |
 | 2 | Toolbox kontrolü (`ver`) | – | Herkes | – |
 | 3-12 | Hazırlık, araç modeli, EPS motoru (bitti) | `00_parametreler/vehicle_prm.m`, `eps_prm.m`, `drive_prm.m`, `proje_baslat.m`, `A_*`, `B1_eps.slx` | Ali | – |
-| 13 | İptal (12. adımda doğrulandı) | – | – | – |
+| 13 | EPS transfer fonksiyonu türetme + `B1_eps` ile doğrulama grafiği | `B1_eps_tf.m` | Burakhan | – (`B1_eps.slx` hazır) |
 | 14 | Çekiş motoru, Simscape | `B2_*` | Burakhan | – |
 | 15 | Motorları araca bağlama | `main.slx` | Ali | Çekiş motoru kısmı 14'ü bekler |
 | 16-17 | İç halka (teker açısı) tasarımı, Bode | `C1_*`, `00_parametreler/ctrl_steer_prm.m` | Ege | – |
@@ -113,5 +113,5 @@ Herkes kendi parçasını bu girişler/çıkışlarla yapar. Hepsi sonunda `main
 ## 7. Şu anki durum (27 Aralık akşam)
 
 - **Bitti:** Hazırlık (3-5), araç modeli (6-11), EPS motoru Simscape (12). Hepsi testli: 1° direksiyonda `r = 0.0688 rad/s`; EPS yüksüz 12 V'ta `ω = 162.9 rad/s`, yüklü 1 V'ta `δ = 3.135°`.
-- **Hemen başlanabilir:** Burakhan 14, Ege 16-19, Ali 15, 22, 23.
+- **Hemen başlanabilir:** Burakhan 13-14, Ege 16-19, Ali 15, 22, 23, 37.
 - Güncel not ve ipuçları: [`yapay_zeka/guncel_durum.md`](yapay_zeka/guncel_durum.md).
