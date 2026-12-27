@@ -5,7 +5,7 @@ KON 307E (Programming Techniques in Control) dönem projesi. MATLAB / Simulink /
 Araç iki işi aynı anda yapar: şeridin ortasında kalır (direksiyon kontrolü) ve ilerideki virajlara bakarak hızını ayarlar (hız kontrolü).
 
 - **Ekip rehberi (önce bunu oku):** [`CALISMA.md`](CALISMA.md): kurulum, günlük Git akışı, dosya sahipliği, arayüzler
-- **Yapay zeka promptları:** [`yapay_zeka/`](yapay_zeka/)
+- **Yapay zeka:** [`yapay_zeka/baslangic_promptu.md`](yapay_zeka/baslangic_promptu.md) (herkes kendi yapay zekasına yapıştırır)
 - **Yapılacaklar listesi ve ilerleme:** ortak Sheet (41 adım, durum ve sorumlu sütunları)
 - **Kaynaklar ve makale notları:** [`kaynaklar/README.md`](kaynaklar/README.md)
 
