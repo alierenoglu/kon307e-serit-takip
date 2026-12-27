@@ -104,7 +104,9 @@ Herkes kendi parçasını bu girişler/çıkışlarla yapar. Hepsi sonunda `main
 
 İşaret: `kappa > 0` sola viraj, `delta > 0` sola direksiyon, `e_y > 0` araç şerit ortasının solunda.
 
-## 6. Sheet ve yapay zeka beyanı
+## 6. İlerleme kaydı, Sheet ve yapay zeka beyanı
+
+- **Her oturumun sonunda** kendi ilerleme dosyanı (`ilerleme/<adın>.md`) güncelle ve GitHub'a gönder. Yapay zekan repoya yazamıyorsa sana terminal komutlarını verecek (`yapay_zeka/ortak_kurallar.md`, "İlerlemeyi kaydetme"). Bitmeyen iş GitHub'da görünmez, görünmeyen iş de birleştirmede kullanılamaz.
 
 - Bir adımı bitirince Sheet'te **Durum**'u "Bitti" yap (erişimin yoksa Ali'ye yaz). "Dosya" sütununa dosya adını yaz.
 - Ders yapay zekaya izin veriyor ama raporda beyan şart. Her kullanımda `rapor/ai_kullanim.md` dosyasına bir satır ekle.

@@ -10,7 +10,16 @@ Repo özel (private). Yapay zekanın dosyaları okuyabilmesi için önce repoya 
 
 Menü adları sürüme göre değişebilir. Bağlayamazsan yedek yol: GitHub'da repo sayfasında yeşil **Code** butonu → **Download ZIP**, inen zip'i yapay zekana yükle. Bu durumda her çalışma gününde zip'i yeniden indir, çünkü repo sürekli güncelleniyor.
 
-## 2. Sonra bu mesajı yapıştır
+## 2. Bilgisayarında repo bir git klonu olsun
+
+Terminalde (Mac: Terminal, Windows: Git Bash) bir kez:
+```bash
+cd ~/Desktop
+git clone https://github.com/alierenoglu/kon307e-serit-takip.git
+```
+Zip sadece yapay zekaya okutmak için. Çalıştığın klasör bu klon olmalı, yoksa işini GitHub'a gönderemezsin.
+
+## 3. Sonra bu mesajı yapıştır
 
 `<ADIN>` yerine adını yaz:
 
@@ -28,6 +37,8 @@ Ben <ADIN>. Başlamadan önce repodan şu dosyaları sırayla oku:
 7. Adımlarım için gereken diğer dosyalar (örn. A_arac_modeli/A1_bicycle_ss.m, B_simscape_motorlar/B1_eps.slx)
 
 Repoyu okuyamıyorsan tahmin yürütme: dur, bana GitHub'ı nasıl bağlayacağımı söyle ya da repoyu zip olarak yüklememi iste.
+
+Her oturumun sonunda ilerleme/<ADIN>.md dosyamı güncelle ve işimi GitHub'a gönder: repoya yazamıyorsan bana terminalde çalıştıracağım git komutlarını ver ve çıktıyı bekle (ortak_kurallar.md, "İlerlemeyi kaydetme").
 
 Okuduktan sonra bana 5 maddede özetle: projenin ne yaptığı, bana atanmış adımlar ve hangilerinin başka birini beklediği, uymam gereken en önemli kurallar ve ilk adımda ne yapacağımız. Sonra ilk adımla başlayalım. Her çalışma gününün başında repodaki en güncel hale bak, çünkü diğerleri de dosya ekliyor.
 ```

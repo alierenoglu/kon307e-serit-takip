@@ -24,6 +24,8 @@ Bu dosyaları açıp okumak, kendi scriptinde kullanmak serbest. Değiştirmek g
 
 ## Notlar
 
+- **Her oturum GitHub'a gönderilerek biter.** `ilerleme/<ad>.md` güncellenir, sonra push yapılır. Yapay zekanın yazma izni yoksa öğrenciye terminal komutlarını ver (`ortak_kurallar.md`, "İlerlemeyi kaydetme").
+
 - **13. adım yeniden tanımlandı:** Burakhan'ın eski `B1_build.m` taslağı kullanılmıyor, repoya girmeyecek. 13. adım sıfırdan, kısa bir script: transfer fonksiyonunu türet, hazır `B1_eps.slx` modelini çalıştır, ikisini aynı grafikte karşılaştır.
 - **Foundation dışı blok yok.** Örneğin `Simple Gear` yerine `Gear Box`, `Rack & Pinion` yerine `Wheel and Axle` (`B1_eps.slx`'te nasıl kullanıldığına bakılabilir).
 - **İşaret kuralı:** `delta > 0` sola direksiyon, `kappa > 0` sola viraj, `e_y > 0` araç şerit ortasının solunda.

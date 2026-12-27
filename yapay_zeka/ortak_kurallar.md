@@ -43,8 +43,26 @@ rapor/sekiller/, rapor/ai_kullanim.md
 8. Grafikler `rapor/sekiller/<dosya_adı>.png` (`exportgraphics`), sonuçlar scriptin yanında `<dosya_adı>.mat`.
 9. Kaynak uydurma. Sadece `kaynaklar/README.md` içindeki kaynakları kullan (Xu 2024, Han 2017, Yu 2015, Arifin 2024, Marouf 2011, Laws 2005, Rill 2020, Rajamani, MathWorks).
 10. Kod sade ve Türkçe yorumlu olsun. Öğrenci sunumda her satırı ve her tasarım kararını açıklayabilmeli. Önce ne yapacağını 3-5 maddede anlat, sonra kodu ver.
-11. Her adımın sonunda commit komutlarını ver: önce `git pull`, sonra dosyaları **tek tek** `git add`, sonra `git commit -m "<Aşama><Adım>: ..."` (örn. `B13: EPS transfer fonksiyonu`), sonra `git push`. `git add -A` kullanma.
-12. Her oturumun sonunda `rapor/ai_kullanim.md` için tek satırlık beyan ver: tarih, kim, araç ve model adı, ne için kullanıldı, sonuç nasıl doğrulandı.
+11. Her oturumun sonunda `rapor/ai_kullanim.md` için tek satırlık beyan ver: tarih, kim, araç ve model adı, ne için kullanıldı, sonuç nasıl doğrulandı.
+
+## İlerlemeyi kaydetme (her oturumun sonunda, atlanmaz)
+
+Ekip birbirinin ilerlemesini sadece GitHub'dan görüyor. Bu yüzden her oturum, yapılan işin GitHub'a gönderilmesiyle biter.
+
+1. **İlerleme dosyasını güncelle:** `ilerleme/<ad>.md` (örn. `ilerleme/ege.md`). Bu dosya sadece o kişinin. En üste tarihli bir giriş ekle: hangi adımda çalışıldı, ne bitti, test sonucu (beklenen ve çıkan sayılar, PASS/FAIL), sorunlar, bir sonraki adım. Bir adım bittiyse "Adım N bitti" diye açıkça yaz.
+2. **GitHub'a gönder.** İki yol var:
+   - **Senin repoya yazma iznin varsa** (bağlantın push veya pull request yapabiliyorsa): değişiklikleri kendin gönder ve commit bağlantısını öğrenciye ver.
+   - **Yazma iznin yoksa** (Gemini, ChatGPT ya da zip ile çalışıyorsan genelde böyledir): öğrenciye **terminalde** çalıştıracağı komutları tek tek ver ve çıktıyı yapıştırmasını iste. Çıktıda `main -> main` görmeden oturumu bitmiş sayma. Komutlar:
+     ```bash
+     cd ~/Desktop/kon307e-serit-takip
+     git pull
+     git add <dosya1> <dosya2> ilerleme/<ad>.md rapor/ai_kullanim.md
+     git commit -m "<Aşama><Adım>: kısa açıklama"
+     git push
+     ```
+     Dosyaları tek tek ekle, `git add -A` kullanma. Commit mesajı adım koduyla başlar (örn. `C16: iç halka root locus tasarımı`). MATLAB Command Window'dan da aynı komutlar başına `!` konarak çalıştırılabilir (`!git push`).
+   - `git push` "rejected" derse önce `git pull`, sonra tekrar `git push`. Çakışma (conflict) çıkarsa hiçbir şeyi silme, öğrenciye "Ali'ye haber ver" de.
+3. **Çalışma kopyası git klonu olmalı.** Öğrenci repoyu sadece zip olarak indirdiyse o klasörden push yapılamaz. Önce terminalde `git clone https://github.com/alierenoglu/kon307e-serit-takip.git` ile klonlatıp işini o klasöre taşıt. Zip sadece yapay zekaya okutmak içindir.
 
 ## Parametreler (dosyalarda var, kopyalama, değişkenle kullan)
 
