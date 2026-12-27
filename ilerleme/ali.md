@@ -1,6 +1,6 @@
 # İlerleme: Ali
 
-Adımlar: 1, 20, 24, 25, 27, 28, 32, 34, 36, 37-38 (biten: 3-12, 14, 15, 22, 23) (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: 1, 24, 25, 27, 28, 32, 34, 36, 37-38 (biten: 3-12, 14, 15, 20, 22, 23) (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
@@ -14,10 +14,10 @@ Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
 ---
 
-## 28.12.2026 – Adım 20 (iskelet, geçici kazançlarla)
+## 28.12.2026 – Adım 20 (bitti, geçici kazançlarla)
 - Yapılan: `C3_cascade.slx`, `C3_build.m` ile komutla kuruldu. İki kol var: gerçek iç halka (2DOF PID, ±12 V doyum + anti-windup, EPS transfer fonksiyonu `Ks_sa` ile) ve ideal iç halka (δ = δ_ref). Dış halka: $e_L = e_y + L_a e_\psi$ → PID → δ_ref. Kazançlar `ctrlS.*`'dan okunuyor. Ege'nin `ctrl_steer_prm.m`'si gelene kadar `C3_gecici_kazanc.m` eksik alanları dolduruyor.
 - Test (20 m/s, 0.5 m kaymış başlangıç), `C3_cascade_test.m`: gerçek e_y(1 s) beklenen 0.1133 / çıkan 0.1135 m, e_y(2 s) −0.0407 / −0.0407, |δ|max 1.98 / 1.98°. İdeal e_y(1 s) 0.1087 / 0.1087, e_y(2 s) −0.0411 / −0.0411 → PASS. Yerleşme 2.72 s (ölçüt 2 s, geçici kazançlar sağlamıyor; Ege'nin kazançlarıyla tekrar bakılacak), aşım %8.5, |V|max 12 V (başta kısa süre doyumda).
-- Kalan: Ege'nin kazançları gelince `C3_cascade_test` tekrar çalıştırılacak (ölçüt: aşım ≤ %10, yerleşme ≤ 2 s). Model değişmez.
+- Not: Ege'nin kazançları gelince `C3_cascade_test` tekrar çalıştırılacak (ölçüt: aşım ≤ %10, yerleşme ≤ 2 s). Model değişmez.
 - Sıradaki: 24'ün iskeleti (D4_full, geçici kazançlarla).
 
 ## 28.12.2026 – Adım 15 (çekiş kısmı) → Adım 15 bitti

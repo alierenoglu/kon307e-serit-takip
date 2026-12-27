@@ -55,7 +55,7 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 15 | Motorları araca bağlama | `main.slx` | Ali | – |
 | 16-17 | İç halka (teker açısı) tasarımı, Bode | `C1_*`, `00_parametreler/ctrl_steer_prm.m` | Ege | – |
 | 18-19 | Dış halka analizi ve PID tasarımı | `C2_*` | Ege | – |
-| 20 | İç + dış halka birlikte | `C3_*` | Ali | 16-19 (Ege'nin kazançları; model önce geçici kazançlarla kurulur) |
+| 20 | İç + dış halka birlikte | `C3_*` | Ali | Bitti (geçici kazançlarla). Ege'nin kazançları gelince `C3_cascade_test` tekrar çalıştırılır |
 | 21 | Hız PI | `D1_*`, `00_parametreler/ctrl_speed_prm.m` | Burakhan | 14 (Ali; o bitene kadar `A2_longitudinal` ile başlanabilir) |
 | 22 | Yol profili | `D2_*` | Ali | – |
 | 23 | Hedef hız kuralı (MATLAB Function) | `D3_*`, `00_parametreler/yol_prm.m` | Ali | – |
