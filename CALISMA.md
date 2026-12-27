@@ -66,7 +66,7 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 28 | ±%10 belirsizlik | `E4_*` | Ali | 24 |
 | 29 | Bozucular (a: hız döngüsü, b: direksiyon döngüsü) | `E5_*` | Burakhan | a: 21, b: 20 |
 | 30 | Gürültü + filtre (a: hız, b: direksiyon) | `E6_*` | Burakhan | a: 21, b: 20 |
-| 31 | S ve T analizi | `E7_*` | Ege | 19 |
+| 31 | S ve T analizi | `E7_*` | Burakhan | 19 (Ege'nin dış halka kazançları) |
 | 32, 34, 36 | Teslim: zip, kaynaklar ve AI beyanı, son kontrol | `rapor/` | Ali | Hepsi |
 | 33, 35 | Rapor ve sunum | `rapor/` | Herkes (kendi bölümü) | – |
 | 37-38 | Bonus: Kalman filtresi | `F1_*`, `F2_*` | Ali | – |
