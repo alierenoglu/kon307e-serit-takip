@@ -1,4 +1,4 @@
-%% C3_cascade.m - Adım 20: iç + dış halka birlikte, ideal iç halkayla karşılaştırma (Ali)
+%% C3_cascade_test.m - Adım 20: iç + dış halka birlikte, ideal iç halkayla karşılaştırma (Ali)
 % Senaryo: araç 20 m/s'de, şerit ortasının 0.5 m solunda, şeride paralel başlıyor (ey0 = 0.5).
 proje_baslat; A1_bicycle_ss; C3_gecici_kazanc; ey0 = 0.5;
 klasor = fileparts(mfilename('fullpath'));

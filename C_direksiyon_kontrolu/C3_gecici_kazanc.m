@@ -7,7 +7,7 @@
 % dış halka kazanç payı ~11 dB, faz payı ~66°. Ölçütleri tam sağlamaz, sadece modeli kurmak için.
 
 if ~exist('ctrlS','var'), ctrlS = struct(); end
-if ~isfield(ctrlS,'Kp_o'), ctrlS.gecici = true; end      % C3_cascade.m hangi kontrolü yapacağını buradan anlar
+if ~isfield(ctrlS,'Kp_o'), ctrlS.gecici = true; end      % C3_cascade_test.m hangi kontrolü yapacağını buradan anlar
 
 gecici_k = struct( ...
     'Kp_i', 400,  'Ki_i', 2000, 'Kd_i', 10,   'N_i', 200, ...   % iç halka: V_eps = PID(delta_ref - delta) [V/rad]
