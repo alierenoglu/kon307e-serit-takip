@@ -71,7 +71,7 @@ Bu bant genişliği, dış halkanın en az 5 kat daha yavaş tasarlanması için
 - **Ölçüt:** 0.5 m kaymış başlangıçta aşım ≤ %10, yerleşme ≤ 2 s, kazanç payı ≥ 6 dB, faz payı ≥ 45°.
 - İşareti simülasyonla kontrol et: araç solda başlıyorsa ($e_y=+0.5$) sağa dönüp ($\delta<0$) şeride gelmeli.
 
-### Adım 20: `C3_cascade.slx` + `C3_cascade.m`. İç + dış halka birlikte
+### Adım 20: `C3_cascade.slx` + `C3_build.m` (kurulum) + `C3_cascade_test.m` (test). İç + dış halka birlikte
 - Kendi Simulink modelin: State-Space bloğu (A1_bicycle_ss'in A, B, C, D'si), Transfer Fcn bloğu ($G_{eps}$, `Ks = epsP.Ks_sa`), iki kontrolcün, ±12 V Saturation.
 - Aynı grafikte: ideal iç halka ve gerçek iç halka cevapları. Fark yorumlanır.
 - Simscape EPS modeli (`B1_eps.slx`) hazır olunca Transfer Fcn yerine onu kullanıp tekrar karşılaştırma ileride yapılacak, şimdi gerek yok.
