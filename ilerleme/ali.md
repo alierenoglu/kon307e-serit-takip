@@ -14,6 +14,12 @@ Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
 ---
 
+## 28.12.2026 – Adım 22 ve 23
+- Yapılan: `D_hiz_kontrolu/D2_road.m` (200 m düz, 50 m klotoid geçiş, R = 150 m viraj 150 m, 50 m geçiş, 300 m düz → `yol_profili.mat`). `00_parametreler/yol_prm.m` (yolP: v_set 25 m/s, a_max 2 m/s², L_ileri 100 m). `D3_speed_rule.m` (fonksiyon) ve `D3_speed_rule_test.m`.
+- Test: uzunluk 750 m, k_max 1/150, yön değişimi 76.39° → PASS. Hedef hız: 0-124 m 25 m/s, 150-300 m 17.32 m/s, 326 m sonrası 25 m/s → beklenenle aynı, PASS.
+- Adım 22 ve 23 bitti. Rate Limiter (ivme sınırı) 24. adımda Simulink'te eklenecek.
+- Sıradaki: 37 (Kalman) veya 24'ün iskeleti (geçici kazançlarla).
+
 ## 28.12.2026 – Adım 15 (EPS kısmı)
 - Yapılan: `main.slx` oluşturuldu (B1_eps kopyası + A_vehicle blokları). Kremayer yayı çıkarıldı; yerine lastik hizalama kuvveti: MATLAB Function `hizalama`, $F_{kremayer} = -(t_p+t_m)F_{yf}/N_L$, Ideal Force Source ile kremayere. Teker açısı (`NL_ters`) araca direksiyon girişi olarak bağlandı, elle verilen `delta` Step bloğu kaldırıldı. Araç 20 m/s'de sabit (F_cekis = 20 m/s'deki toplam direnç).
 - Test (1 V, 20 m/s): δ_ss beklenen 0.5085° / çıkan 0.5085°, r_ss 0.03499 / 0.03499 rad/s, i_ss 2.7027 / 2.7027 A, tepe δ(0.6 s) 0.5754 / 0.5754° → PASS.
