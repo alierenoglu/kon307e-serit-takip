@@ -55,13 +55,13 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 15 | Motorları araca bağlama | `main.slx` | Ali | – |
 | 16-17 | İç halka (teker açısı) tasarımı, Bode | `C1_*`, `00_parametreler/ctrl_steer_prm.m` | Ege | – |
 | 18-19 | Dış halka analizi ve PID tasarımı | `C2_*` | Ege | – |
-| 20 | İç + dış halka birlikte | `C3_*` | Ege | 16-19 |
+| 20 | İç + dış halka birlikte | `C3_*` | Ali | 16-19 (Ege'nin kazançları; model önce geçici kazançlarla kurulur) |
 | 21 | Hız PI | `D1_*`, `00_parametreler/ctrl_speed_prm.m` | Burakhan | 14 (Ali; o bitene kadar `A2_longitudinal` ile başlanabilir) |
 | 22 | Yol profili | `D2_*` | Ali | – |
 | 23 | Hedef hız kuralı (MATLAB Function) | `D3_*`, `00_parametreler/yol_prm.m` | Ali | – |
 | 24 | Direksiyon + hız tam senaryo | `D4_full.slx` | Ali | Son kazançlar 19 ve 21'i bekler (geçici kazançla kurulur) |
-| 25 | Senaryo 1: kaymış başlama | `E1_*` | Ege | 20 |
-| 26 | Senaryo 2: şerit değiştirme | `E2_*` | Burakhan | 20 (Ege'nin `C3_cascade` modeli) |
+| 25 | Senaryo 1: kaymış başlama | `E1_*` | Ali | 20 |
+| 26 | Senaryo 2: şerit değiştirme | `E2_*` | Burakhan | 20 (`C3_cascade` modeli) |
 | 27 | Senaryo 3: viraj + otomatik hız | `E3_*` | Ali | 24 |
 | 28 | ±%10 belirsizlik | `E4_*` | Ali | 24 |
 | 29 | Bozucular (a: hız döngüsü, b: direksiyon döngüsü) | `E5_*` | Burakhan | a: 21, b: 20 |
@@ -115,5 +115,6 @@ Herkes kendi parçasını bu girişler/çıkışlarla yapar. Hepsi sonunda `main
 ## 7. Şu anki durum (27 Aralık akşam)
 
 - **Bitti:** Hazırlık (3-5), araç modeli (6-11), EPS motoru Simscape (12). Hepsi testli: 1° direksiyonda `r = 0.0688 rad/s`; EPS yüksüz 12 V'ta `ω = 162.9 rad/s`, yüklü 1 V'ta `δ = 3.135°`.
-- **Hemen başlanabilir:** Burakhan 13 ve 21 (21'e `A2_longitudinal` ile), Ege 16-19, Ali 14, 37. Ali 15'in EPS kısmını, 22 ve 23'ü bitirdi.
+- **Bitti (28 Aralık):** 12, 14, 15, 22, 23. `main.slx` tam model (iki motor + araç) çalışıyor.
+- **Hemen başlanabilir:** Burakhan 13 ve 21, Ege 16-19, Ali 37 ve 20/24'ün iskeletleri (geçici kazançlarla).
 - Güncel not ve ipuçları: [`yapay_zeka/guncel_durum.md`](yapay_zeka/guncel_durum.md).

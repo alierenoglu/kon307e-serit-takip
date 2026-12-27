@@ -1,6 +1,6 @@
 # İlerleme: Ali
 
-Adımlar: 1, 14, 15, 22, 23, 24, 27, 28, 32, 34, 36, 37-38 (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: 1, 20, 24, 25, 27, 28, 32, 34, 36, 37-38 (biten: 3-12, 14, 15, 22, 23) (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
