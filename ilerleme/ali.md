@@ -14,6 +14,12 @@ Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
 ---
 
+## 28.12.2026 – Adım 20 (iskelet, geçici kazançlarla)
+- Yapılan: `C3_cascade.slx`, `C3_build.m` ile komutla kuruldu. İki kol var: gerçek iç halka (2DOF PID, ±12 V doyum + anti-windup, EPS transfer fonksiyonu `Ks_sa` ile) ve ideal iç halka (δ = δ_ref). Dış halka: $e_L = e_y + L_a e_\psi$ → PID → δ_ref. Kazançlar `ctrlS.*`'dan okunuyor. Ege'nin `ctrl_steer_prm.m`'si gelene kadar `C3_gecici_kazanc.m` eksik alanları dolduruyor.
+- Test (20 m/s, 0.5 m kaymış başlangıç), `C3_cascade_test.m`: gerçek e_y(1 s) beklenen 0.1133 / çıkan 0.1135 m, e_y(2 s) −0.0407 / −0.0407, |δ|max 1.98 / 1.98°. İdeal e_y(1 s) 0.1087 / 0.1087, e_y(2 s) −0.0411 / −0.0411 → PASS. Yerleşme 2.72 s (ölçüt 2 s, geçici kazançlar sağlamıyor; Ege'nin kazançlarıyla tekrar bakılacak), aşım %8.5, |V|max 12 V (başta kısa süre doyumda).
+- Kalan: Ege'nin kazançları gelince `C3_cascade_test` tekrar çalıştırılacak (ölçüt: aşım ≤ %10, yerleşme ≤ 2 s). Model değişmez.
+- Sıradaki: 24'ün iskeleti (D4_full, geçici kazançlarla).
+
 ## 28.12.2026 – Adım 15 (çekiş kısmı) → Adım 15 bitti
 - Yapılan: `B2_drive.slx` içindeki motor `cekis_motoru` subsystem'ine toplandı (girişler `u_gaz`, `Vx`; çıkış `F_cekis`; test sonucu değişmedi, v(30 s) = 6.007). `main.slx`'te sabit `F_cekis` yerine `cekis_motoru` + `u_gaz` sabiti (20 m/s denge gerilimi 146.13 V, parametrelerden hesaplanıyor). Çekiş akımı kaydı `i_drv`.
 - Test (EPS 1 V + çekiş 146.13 V, 20 m/s): v(10 s) 19.9998 m/s (başta akım yükselirken 0.0006 m/s düşüp toparlanıyor), δ 0.5085° / 0.5085°, r 0.03499 / 0.03499, çekiş akımı 87.11 / 87.12 A → PASS.
