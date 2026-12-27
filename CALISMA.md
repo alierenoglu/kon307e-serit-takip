@@ -2,8 +2,7 @@
 
 Ekip 5 kişi. Şu an Ali, Burakhan ve Ege çalışıyor, iki kişi daha sonra katılacak. Bu dosya herkesin aynı repoda birbirinin işini bozmadan çalışması için. Yeni gelen herkes önce bunu okusun.
 
-- **Kim neyi yapıyor:** bu dosyanın 3. bölümü. **Ne bitti:** `ilerleme/<ad>.md` dosyaları. Bu ikisi esastır.
-- **Görev tablosu (canlı):** [Google Sheets](https://docs.google.com/spreadsheets/d/1T-PGsuhBa-eph8A9AawQslAtqQHL92N8xhPYUcl6EQ0/edit) (41 adım, durum, sorumlu, bitiş ölçütü). Erişim için Ali'den paylaşım iste. Repodaki [`gorev_tablosu.csv`](gorev_tablosu.csv) aynı tablonun kopyası, yapay zekalar onu okuyabilir. İkisini de Ali günceller; çelişki olursa yukarıdaki iki kaynak geçerlidir.
+- **Kim neyi yapıyor:** bu dosyanın 3. bölümü. **Ne bitti:** `ilerleme/<ad>.md` dosyaları ve commit geçmişi.
 - **Yapay zeka:** [`yapay_zeka/baslangic_promptu.md`](yapay_zeka/baslangic_promptu.md) içindeki mesajı adını yazarak kullandığın yapay zekaya yapıştır. Kurallar [`ortak_kurallar.md`](yapay_zeka/ortak_kurallar.md), her adımın ayrıntısı ve beklenen sonuçları [`gorev_detaylari.md`](yapay_zeka/gorev_detaylari.md) içinde.
 
 ## 1. Kurulum (bir kez)

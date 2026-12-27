@@ -7,7 +7,6 @@ Araç iki işi aynı anda yapar: şeridin ortasında kalır (direksiyon kontrol�
 - **Ekip rehberi (önce bunu oku):** [`CALISMA.md`](CALISMA.md): kurulum, günlük Git akışı, dosya sahipliği, arayüzler
 - **Yapay zeka:** [`yapay_zeka/baslangic_promptu.md`](yapay_zeka/baslangic_promptu.md) (herkes kendi yapay zekasına yapıştırır)
 - **Kim ne yapıyor:** [`CALISMA.md`](CALISMA.md) 3. bölüm
-- **Görev tablosu (canlı):** [Google Sheets](https://docs.google.com/spreadsheets/d/1T-PGsuhBa-eph8A9AawQslAtqQHL92N8xhPYUcl6EQ0/edit), kopyası [`gorev_tablosu.csv`](gorev_tablosu.csv)
 - **İlerleme:** [`ilerleme/`](ilerleme/) klasöründe herkesin kendi dosyası (her oturum sonunda güncellenir)
 - **Kaynaklar ve makale notları:** [`kaynaklar/README.md`](kaynaklar/README.md)
 
