@@ -10,3 +10,4 @@ Kaynak (makale, kitap) künyelerini yapay zekadan alma: yayıncının sayfasınd
 | 28.12.2026 | ChatGPT Codex (GPT-6) | EPS transfer fonksiyonu ve karşılaştırma betiği | Kayıtlı 118 örnekle analitik kontrol, maksimum fark 0.001608°. Yeni Simscape koşusu bekleniyor. |
 | 28.12.2026 | ChatGPT Codex (GPT-6) | B13 için tf bağımlılığının kaldırılması | mlint kontrolü geçti, simülasyon bekleniyor. |
 | 28.12.2026 | ChatGPT Codex (GPT-6) | B13 sonuç kontrolü | MATLAB ve Simscape çalıştırıldı. 1 V basamakta en büyük fark 0.001608°, kutup hatası %0.0305. PASS. |
+| 28.12.2026 | ChatGPT Codex (GPT-6) | D21 hız PI tasarımı, model kurulumu ve test | Doğrusal model ile Simscape karşılaştırıldı. 8.9194 s, %0 aşım, 578.16 A. PASS. |
