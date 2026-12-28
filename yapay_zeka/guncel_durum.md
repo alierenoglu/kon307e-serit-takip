@@ -12,7 +12,7 @@
 | EPS motoru, Simscape (motor, dişli, kolon, kremayer) | `B_simscape_motorlar/B1_eps.slx` | Doğrulandı: yüksüz 12 V'ta ω = 162.9 rad/s, yüklü 1 V'ta δ = 3.135° |
 | Tam model: EPS + çekiş motoru + araç | `main.slx` | Doğrulandı: 20 m/s'de (çekiş 146.13 V) EPS'ye 1 V → δ = 0.5085°, r = 0.035 rad/s, hız 20 m/s'de kalıyor. Girişler: `V_komut` (EPS gerilimi, `V_test`), `u_gaz` (çekiş gerilimi) |
 | Çekiş motoru, Simscape (`cekis_motoru` subsystem'i: girişler `u_gaz`, `Vx`; çıkış `F_cekis`) | `B_simscape_motorlar/B2_drive.slx` | Doğrulandı: duran araca 50 V → v(30 s) = 6.007 m/s, akım tepesi 166.5 A |
-| Direksiyon kontrolü, iç + dış halka (gerçek ve ideal iç halka yan yana) | `C_direksiyon_kontrolu/C3_cascade.slx` (kurulum `C3_build.m`, test `C3_cascade_test.m`) | Geçici kazançlarla doğrulandı: 0.5 m kaymadan e_y(1 s) = 0.1135 m, \|δ\|max = 1.98°, yerleşme 2.72 s. 16-19'daki kazançlar `ctrl_steer_prm.m`'ye gelince otomatik onları kullanır |
+| Direksiyon kontrolü, iç + dış halka (gerçek ve ideal iç halka yan yana) | `C_direksiyon_kontrolu/C3_cascade.slx` (kurulum `C3_build.m`, test `C3_cascade_test.m`); tasarım `C1_inner.m`, `C1_inner_bode.m`, `C2_outer_analysis.m`, `C2_outer.m` | Doğrulandı (16-19 bitti): iç halka 2DOF PID Kp_i 578 / Ki_i 2040 / Kd_i 17 / N_i 100 (1° basamak aşım %3, yerleşme 0.19 s, BW 28.7 rad/s); dış halka PD La 13 m, Kp_o 0.09, Kd_o 0.006 (PM 59.8°, GM 13.1 dB). 0.5 m kaymadan yerleşme 1.68 s, aşım %1.3 |
 | Yol profili ve hız kuralı | `D_hiz_kontrolu/D2_road.m`, `yol_profili.mat`, `D3_speed_rule.m`, `00_parametreler/yol_prm.m` | Doğrulandı: R = 150 m viraj, viraj hızı 17.32 m/s |
 
 Bu dosyaları açıp okumak, kendi scriptinde kullanmak serbest. Değiştirmek gerekiyorsa sahibine söylenir (`CALISMA.md` 3. bölüm).

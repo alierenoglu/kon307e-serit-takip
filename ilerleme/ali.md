@@ -1,6 +1,6 @@
 # İlerleme: Ali
 
-Adımlar: 18-19, 24, 25, 27, 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14-17, 20, 22, 23) (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: 24, 25, 27, 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14-20, 22, 23) (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
@@ -13,6 +13,13 @@ Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 ```
 
 ---
+
+## 28.12.2026 – Adım 18, 19 bitti; 20 gerçek kazançlarla tekrarlandı
+- 18 (`C2_outer_analysis.m`): ideal iç halka, P kontrol, kesim 5 rad/s. La = 0'da faz payı −21.6°, kapalı çevrim kararsız (çift integratör). La arttıkça faz payı artıyor (5 m 39.5°, 10 m 54.6°, 13 m 58.5°, 20 m 63.1°). Seçilen La = 13 m (ileri bakma 0.65 s); K = 0.09 ile PM 58.6°, GM sonsuz → PASS. Not: `margin` çift integratör yüzünden Gm = 0 (−Inf dB) veriyordu; `allmargin` ile sadece w > 0 kesişimlerine bakılıyor.
+- 19 (`C2_outer.m`): PD, Kp_o 0.09, Ki_o 0, Kd_o 0.006, N_o 100. Kd_o = 0'da PM 42.5° (ölçüt altı), 0.009'da kesim 5.80 > 5.73 rad/s; 0.006 seçildi. Gerçek iç halkayla PM 59.8° (ideal 77.2°), GM 13.1 dB, kesim 5.29 rad/s < wb/5 → PASS. Ki_o > 0 yerleşmeyi 2 s'nin üstüne çıkarıyor; virajdaki kalıcı hata 24'te eğrilik ileri beslemesiyle.
+- La 12'den 13'e çıkarıldı: La = 12'de ideal kolda e_y(2 s) = −0.0097 m, ±0.01 m bandının sınırındaydı.
+- 20 (`C3_cascade_test`, Simulink, ±12 V doyum): gerçek iç halka yerleşme beklenen ≈1.68 / çıkan 1.68 s, aşım 1.3 / 1.3 %, e_y(1 s) 0.138 / 0.1383; ideal 1.62 / 1.62 s. İşaret doğru (önce sağa), PASS.
+- Sıradaki: 25 (senaryo 1), 24 (tam senaryo, hız PI Burakhan'dan; yoksa geçici).
 
 ## 28.12.2026 – Adım 17 bitti
 - Yapılan: `C1_inner_bode.m`, iç halka kapalı çevrim Bode'u ($\delta/\delta_{ref}$) ve açık çevrim $L = G\,C_{fb}$ payları.

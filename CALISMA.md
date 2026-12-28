@@ -54,8 +54,8 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 14 | Çekiş motoru, Simscape | `B2_*` | Ali | – |
 | 15 | Motorları araca bağlama | `main.slx` | Ali | – |
 | 16-17 | İç halka (teker açısı) tasarımı, Bode | `C1_*`, `00_parametreler/ctrl_steer_prm.m` | Ali | Bitti |
-| 18-19 | Dış halka analizi ve PID tasarımı | `C2_*` | Ali | – |
-| 20 | İç + dış halka birlikte | `C3_*` | Ali | Bitti (geçici kazançlarla). 19'daki kazançlar gelince `C3_cascade_test` tekrar çalıştırılır |
+| 18-19 | Dış halka analizi ve PID tasarımı | `C2_*` | Ali | Bitti |
+| 20 | İç + dış halka birlikte | `C3_*` | Ali | Bitti (16-19 kazançlarıyla PASS, yerleşme 1.68 s) |
 | 21 | Hız PI | `D1_*`, `00_parametreler/ctrl_speed_prm.m` | Burakhan | 14 (Ali; o bitene kadar `A2_longitudinal` ile başlanabilir) |
 | 22 | Yol profili | `D2_*` | Ali | – |
 | 23 | Hedef hız kuralı (MATLAB Function) | `D3_*`, `00_parametreler/yol_prm.m` | Ali | – |
@@ -66,7 +66,7 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 28 | ±%10 belirsizlik | `E4_*` | Ali | 24 |
 | 29 | Bozucular (a: hız döngüsü, b: direksiyon döngüsü) | `E5_*` | Burakhan | a: 21, b: 20 |
 | 30 | Gürültü + filtre (a: hız, b: direksiyon) | `E6_*` | Burakhan | a: 21, b: 20 |
-| 31 | S ve T analizi | `E7_*` | Burakhan | 19 (dış halka kazançları) |
+| 31 | S ve T analizi | `E7_*` | Burakhan | – (19 bitti) |
 | 32, 34, 36 | Teslim: zip, kaynaklar ve AI beyanı, son kontrol | `rapor/` | Ali | Hepsi |
 | 33, 35 | Rapor ve sunum | `rapor/` | Herkes (kendi bölümü) | – |
 | 37-38 | Bonus: Kalman filtresi | `F1_*`, `F2_*` | Ali | – |
