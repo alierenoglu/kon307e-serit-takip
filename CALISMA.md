@@ -47,7 +47,7 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 
 | Adım | İş | Dosyalar | Sahibi | Bekler |
 | --- | --- | --- | --- | --- |
-| 1 | Konuyu hocaya onaylatma | – | Ali | – |
+| 1 | Konuyu hocaya onaylatma | – | Ali | Bitti (hoca onayladı) |
 | 2 | Toolbox kontrolü (`ver`) | – | Herkes | – |
 | 3-12 | Hazırlık, araç modeli, EPS motoru (bitti) | `00_parametreler/vehicle_prm.m`, `eps_prm.m`, `drive_prm.m`, `proje_baslat.m`, `A_*`, `B1_eps.slx` | Ali | – |
 | 13 | EPS transfer fonksiyonu türetme + `B1_eps` ile doğrulama grafiği | `B1_eps_tf.m` | Burakhan | – (`B1_eps.slx` hazır) |
