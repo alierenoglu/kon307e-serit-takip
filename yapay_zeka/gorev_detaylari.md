@@ -121,7 +121,7 @@ Virajlı yol + otomatik hız. Grafikler: $v$, $v_{hedef}$, $e_y$, $\delta$, $a_y
 `veh.m`, `veh.Iz`, `veh.Cf`, `veh.Cr`, `epsP.R`, `epsP.Kt`, `epsP.Jeq` için ±%10 (köşe noktaları veya Monte Carlo). Senaryo 1 ve 3'ü her kombinasyonla tekrar çalıştır. Zarf grafiği + aşım ve yerleşme süresi tablosu. Parametreler sayı gömülmeden değişkenlerle kullanıldıysa bu döngü kendiliğinden çalışır.
 
 ### Adım 31: `E7_ST.m`. Duyarlılık analizi
-Dış halka için (Ege'nin 19. adımdaki kazançlarıyla, `ctrlS`) $S = 1/(1+L)$ ve $T = L/(1+L)$ Bode'ları. Düşük frekansta bozucu bastırma, yüksek frekansta gürültü bastırma yorumu, $\|S\|_\infty$ (tepe değeri).
+Dış halka için (19. adımdaki kazançlarla, `ctrlS`) $S = 1/(1+L)$ ve $T = L/(1+L)$ Bode'ları. Düşük frekansta bozucu bastırma, yüksek frekansta gürültü bastırma yorumu, $\|S\|_\infty$ (tepe değeri).
 
 ## 7 · Bonus (zaman kalırsa)
 37-38 Kalman filtresi (yanal durumları gürültülü ölçümden kestirme, MATLAB Function), 39 hıza göre kazanç programlama, 40 Pacejka lastik / ıslak yol, 41 MPC. Ayrıntılar başlanınca eklenecek.

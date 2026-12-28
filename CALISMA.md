@@ -53,9 +53,9 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 13 | EPS transfer fonksiyonu türetme + `B1_eps` ile doğrulama grafiği | `B1_eps_tf.m` | Burakhan | – (`B1_eps.slx` hazır) |
 | 14 | Çekiş motoru, Simscape | `B2_*` | Ali | – |
 | 15 | Motorları araca bağlama | `main.slx` | Ali | – |
-| 16-17 | İç halka (teker açısı) tasarımı, Bode | `C1_*`, `00_parametreler/ctrl_steer_prm.m` | Ege | – |
-| 18-19 | Dış halka analizi ve PID tasarımı | `C2_*` | Ege | – |
-| 20 | İç + dış halka birlikte | `C3_*` | Ali | Bitti (geçici kazançlarla). Ege'nin kazançları gelince `C3_cascade_test` tekrar çalıştırılır |
+| 16-17 | İç halka (teker açısı) tasarımı, Bode | `C1_*`, `00_parametreler/ctrl_steer_prm.m` | Ali | – |
+| 18-19 | Dış halka analizi ve PID tasarımı | `C2_*` | Ali | – |
+| 20 | İç + dış halka birlikte | `C3_*` | Ali | Bitti (geçici kazançlarla). 19'daki kazançlar gelince `C3_cascade_test` tekrar çalıştırılır |
 | 21 | Hız PI | `D1_*`, `00_parametreler/ctrl_speed_prm.m` | Burakhan | 14 (Ali; o bitene kadar `A2_longitudinal` ile başlanabilir) |
 | 22 | Yol profili | `D2_*` | Ali | – |
 | 23 | Hedef hız kuralı (MATLAB Function) | `D3_*`, `00_parametreler/yol_prm.m` | Ali | – |
@@ -66,7 +66,7 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 28 | ±%10 belirsizlik | `E4_*` | Ali | 24 |
 | 29 | Bozucular (a: hız döngüsü, b: direksiyon döngüsü) | `E5_*` | Burakhan | a: 21, b: 20 |
 | 30 | Gürültü + filtre (a: hız, b: direksiyon) | `E6_*` | Burakhan | a: 21, b: 20 |
-| 31 | S ve T analizi | `E7_*` | Burakhan | 19 (Ege'nin dış halka kazançları) |
+| 31 | S ve T analizi | `E7_*` | Burakhan | 19 (dış halka kazançları) |
 | 32, 34, 36 | Teslim: zip, kaynaklar ve AI beyanı, son kontrol | `rapor/` | Ali | Hepsi |
 | 33, 35 | Rapor ve sunum | `rapor/` | Herkes (kendi bölümü) | – |
 | 37-38 | Bonus: Kalman filtresi | `F1_*`, `F2_*` | Ali | – |
@@ -116,5 +116,5 @@ Herkes kendi parçasını bu girişler/çıkışlarla yapar. Hepsi sonunda `main
 
 - **Bitti:** Hazırlık (3-5), araç modeli (6-11), EPS motoru Simscape (12). Hepsi testli: 1° direksiyonda `r = 0.0688 rad/s`; EPS yüksüz 12 V'ta `ω = 162.9 rad/s`, yüklü 1 V'ta `δ = 3.135°`.
 - **Bitti (28 Aralık):** 12, 14, 15, 22, 23. `main.slx` tam model (iki motor + araç) çalışıyor.
-- **Hemen başlanabilir:** Burakhan 13 ve 21, Ege 16-19, Ali 37 ve 20/24'ün iskeletleri (geçici kazançlarla).
+- **Hemen başlanabilir:** Burakhan 13 ve 21, Ali 16-19 ve 24. Ege çarşamba (30 Aralık) akşamı başlıyor.
 - Güncel not ve ipuçları: [`yapay_zeka/guncel_durum.md`](yapay_zeka/guncel_durum.md).

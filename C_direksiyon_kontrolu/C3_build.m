@@ -2,7 +2,7 @@
 % Gerçek kol : dış halka (e_L -> delta_ref) + iç halka (delta_ref -> V_eps, ±12 V) + EPS (Ks_sa) + araç
 % İdeal kol  : aynı dış halka, ama delta = delta_ref (iç halka mükemmel kabul edilir)
 % Araç: A1_bicycle_ss.m'deki durum uzayı, çıkış olarak sadece e_y ve e_psi (doğrudan geçiş yok).
-% Kazançlar ctrlS.* değişkenlerinden okunur (C3_gecici_kazanc.m veya Ege'nin ctrl_steer_prm.m'si).
+% Kazançlar ctrlS.* değişkenlerinden okunur (C3_gecici_kazanc.m veya 16-19. adımın ctrl_steer_prm.m'si).
 
 proje_baslat; A1_bicycle_ss; C3_gecici_kazanc;
 mdl   = 'C3_cascade';

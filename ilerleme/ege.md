@@ -1,6 +1,6 @@
 # İlerleme: Ege
 
-Adımlar: 16-19 (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: henüz yok, çarşamba (30 Aralık) akşamı başlıyor. 16-19 Ali'ye geçti (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 

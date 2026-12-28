@@ -23,7 +23,7 @@ if isfield(ctrlS,'gecici') && ctrlS.gecici
     fprintf('Geçici kazançlar. Beklenen: gerçek e_y(1)=0.1133, e_y(2)=-0.0407, |delta|max=1.98° | ideal e_y(1)=0.1087, e_y(2)=-0.0411\n');
 else
     ok = alt(eyG) <= 10 && yer(eyG) <= 2;               % Sheet 19. adım ölçütü (gerçek iç halkayla)
-    fprintf('Ege''nin kazançları. Ölçüt: aşım <= %%10, yerleşme <= 2 s\n');
+    fprintf('16-19. adım kazançları. Ölçüt: aşım <= %%10, yerleşme <= 2 s\n');
 end
 if ok, disp('PASS'), else, disp('FAIL'), end
 

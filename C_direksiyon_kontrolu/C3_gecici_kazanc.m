@@ -1,7 +1,7 @@
 %% C3_gecici_kazanc.m - Geçici direksiyon kazançları (adım 20, Ali)
-% Ege'nin 16-19. adımlardaki kazançları 00_parametreler/ctrl_steer_prm.m'ye gelene kadar
+% 16-19. adımlardaki kazançlar 00_parametreler/ctrl_steer_prm.m'ye gelene kadar
 % C3_cascade ve main modelleri bu değerlerle çalışır. ctrlS'de zaten olan alanlara DOKUNMAZ,
-% sadece eksik olanları doldurur. Ege'nin dosyası gelince bu değerler kendiliğinden devre dışı kalır.
+% sadece eksik olanları doldurur. O dosya gelince bu değerler kendiliğinden devre dışı kalır.
 %
 % Değerler Python ön hesabından (27-28 Ara): iç halka 1° basamakta aşım ~%10, yerleşme ~0.29 s;
 % dış halka kazanç payı ~11 dB, faz payı ~66°. Ölçütleri tam sağlamaz, sadece modeli kurmak için.
