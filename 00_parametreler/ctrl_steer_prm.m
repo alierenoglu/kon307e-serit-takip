@@ -14,4 +14,9 @@ ctrlS.Kp_i = ctrlS.Kd_i*(4 + 30);  % [V/rad]      = 578
 ctrlS.Ki_i = ctrlS.Kd_i*4*30;      % [V/(rad*s)]  = 2040
 ctrlS.N_i  = 100;                  % [rad/s] türev filtresi
 
-%% Dış halka (adım 18-19): henüz yok. O gelene kadar C3_gecici_kazanc.m geçici değerleri doldurur.
+%% Dış halka (adım 18-19, C2_outer_analysis.m ve C2_outer.m)
+% İleri bakma hatası e_L = e_y + La*e_psi. La = 0'da P kontrolle kapalı çevrim kararsız (faz payı -21.6°);
+% La büyüdükçe e_L'ye bir sıfır çifti eklenir ve faz payı artar. La = 12 m: ileri bakma süresi La/Vx = 0.6 s,
+% P kontrolle (wc = 5 rad/s) faz payı 57.4°.
+ctrlS.La = 12;                     % [m]
+% Kp_o, Ki_o, Kd_o, N_o (adım 19): henüz yok, C3_gecici_kazanc.m geçici değerleri doldurur.
