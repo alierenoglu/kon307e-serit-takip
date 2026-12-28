@@ -1,6 +1,6 @@
 # İlerleme: Ali
 
-Adımlar: 17-19, 24, 25, 27, 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14, 15, 16, 20, 22, 23) (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: 18-19, 24, 25, 27, 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14-17, 20, 22, 23) (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
@@ -13,6 +13,12 @@ Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 ```
 
 ---
+
+## 28.12.2026 – Adım 17 bitti
+- Yapılan: `C1_inner_bode.m`, iç halka kapalı çevrim Bode'u ($\delta/\delta_{ref}$) ve açık çevrim $L = G\,C_{fb}$ payları.
+- Test: bant genişliği beklenen 28.66 / çıkan 28.7 rad/s (4.56 Hz), GM 22.0 / 22.0 dB (145 rad/s), PM 60.5 / 60.5° (27.2 rad/s), rezonans tepesi yok → PASS.
+- Not: dış halka bant genişliği en fazla 28.66/5 = 5.73 rad/s olmalı (iç halka ideal sayılabilsin).
+- Sıradaki: 18 (dış halka açık çevrim analizi).
 
 ## 28.12.2026 – Adım 16 bitti
 - Yapılan: `C1_inner.m`, iç halka root locus tasarımı. 2DOF PID (b = 1, c = 0, türev ölçümden). PID sıfırları -4, -30 (N = 100 ile gerçekte -4.03, -22.2), Kd root locus'ta ζ ≈ 0.7 bölgesinden seçildi. Kd = 14 ile 17 arası ζ 0.70-0.715; 17 seçildi çünkü ±%10 Kt, R, J, Ks'de en kötü yerleşme 0.466 s (14'te 0.631 s). Kazançlar `ctrl_steer_prm.m`: Kp_i 578, Ki_i 2040, Kd_i 17, N_i 100.
