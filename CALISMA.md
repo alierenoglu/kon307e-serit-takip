@@ -56,7 +56,7 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 16-17 | İç halka (teker açısı) tasarımı, Bode | `C1_*`, `00_parametreler/ctrl_steer_prm.m` | Ali | Bitti |
 | 18-19 | Dış halka analizi ve PID tasarımı | `C2_*` | Ali | Bitti |
 | 20 | İç + dış halka birlikte | `C3_*` | Ali | Bitti (16-19 kazançlarıyla PASS, yerleşme 1.68 s) |
-| 21 | Hız PI | `D1_*`, `00_parametreler/ctrl_speed_prm.m` | Burakhan | 14 (Ali; o bitene kadar `A2_longitudinal` ile başlanabilir) |
+| 21 | Hız PI | `D1_*`, `00_parametreler/ctrl_speed_prm.m` | Burakhan | Bitti (28 Aralık, PASS: Ts 8.92 s, aşım %0, akım 578 A) |
 | 22 | Yol profili | `D2_*` | Ali | – |
 | 23 | Hedef hız kuralı (MATLAB Function) | `D3_*`, `00_parametreler/yol_prm.m` | Ali | – |
 | 24 | Direksiyon + hız tam senaryo | `D4_full.slx` | Ali | Son kazançlar 19 ve 21'i bekler (geçici kazançla kurulur) |

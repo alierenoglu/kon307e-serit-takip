@@ -1,4 +1,4 @@
-% D1_speed | Adım 21. Aynı adlı SLX nedeniyle proje_baslat; D1_test ile çalıştır.
+% D1_speed_test | Adım 21 (Burakhan). Çalıştırma: D1_speed_test  (model D1_speed.slx ile aynı adı taşımasın diye yeniden adlandırıldı)
 d1dir=fileparts(which('D1_build'));
 if ~exist('veh','var') || ~exist('ctrlV','var'), proje_baslat; end
 if ~isfile(fullfile(d1dir,'D1_speed.slx')), D1_build; end
