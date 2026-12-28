@@ -53,7 +53,7 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 13 | EPS transfer fonksiyonu türetme + `B1_eps` ile doğrulama grafiği | `B1_eps_tf.m` | Burakhan | Bitti (28 Aralık, PASS) |
 | 14 | Çekiş motoru, Simscape | `B2_*` | Ali | – |
 | 15 | Motorları araca bağlama | `main.slx` | Ali | – |
-| 16-17 | İç halka (teker açısı) tasarımı, Bode | `C1_*`, `00_parametreler/ctrl_steer_prm.m` | Ali | – |
+| 16-17 | İç halka (teker açısı) tasarımı, Bode | `C1_*`, `00_parametreler/ctrl_steer_prm.m` | Ali | 16 bitti |
 | 18-19 | Dış halka analizi ve PID tasarımı | `C2_*` | Ali | – |
 | 20 | İç + dış halka birlikte | `C3_*` | Ali | Bitti (geçici kazançlarla). 19'daki kazançlar gelince `C3_cascade_test` tekrar çalıştırılır |
 | 21 | Hız PI | `D1_*`, `00_parametreler/ctrl_speed_prm.m` | Burakhan | 14 (Ali; o bitene kadar `A2_longitudinal` ile başlanabilir) |

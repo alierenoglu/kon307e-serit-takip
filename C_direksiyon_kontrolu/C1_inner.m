@@ -5,6 +5,7 @@
 %   V = Kp*(dref - d) + Ki/s*(dref - d) - Kd*N*s/(s+N)*d     (türev sadece ölçümden)
 % Root locus: PID'nin şekli sabit (sıfırlar -z1, -z2), değişen tek şey Kd:
 %   Kp + Ki/s + Kd N s/(s+N) = Kd * [ (z1+z2) + z1 z2/s + N s/(s+N) ]
+% Filtresiz PID'de sıfırlar tam -z1, -z2 olurdu; N = 100 filtresiyle gerçek sıfırlar -4.03 ve -22.2.
 % Ölçüt (1° basamak): aşım <= %10, yerleşme (%2) <= 0.5 s, kalıcı hata 0, |V| <= 12 V (doyumsuz).
 
 proje_baslat;
@@ -68,6 +69,7 @@ axis([-80 5 -60 60]); xlabel('Reel eksen (1/s)'); ylabel('Sanal eksen (1/s)');
 title(sprintf('İç halka root locus (değişen: K_d), seçilen K_d = %g', Kd));
 legend([hl(1) hp(1) hz(1) hd(1) hk(1)], {'kök yer eğrisi', 'açık çevrim kutbu', 'açık çevrim sıfırı', ...
        '\zeta = 0.7', 'seçilen kutuplar'}, 'Location', 'southwest');
+araccubugu_kapat(gcf);
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'C1_rlocus.png'));
 
 figure('Position', [820 100 700 520]);
@@ -75,6 +77,7 @@ subplot(2,1,1); plot(t, rad2deg(y), 'LineWidth', 1.5); hold on; grid on;
 yline([0.98 1.02], 'k:'); ylabel('\delta (derece)');
 title(sprintf('İç halka, 1° basamak: aşım %.1f %%, yerleşme %.2f s', os, ts));
 subplot(2,1,2); plot(t, u, 'LineWidth', 1.5); grid on; ylabel('V_{eps} (V)'); xlabel('Zaman (s)');
+araccubugu_kapat(gcf);
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'C1_inner.png'));
 save(fullfile(klasor, 'C1_inner.mat'), 'G', 'Kp', 'Ki', 'Kd', 'Nf', 'pk', 't', 'y', 'u');
 
@@ -96,6 +99,13 @@ os = max(0, (max(y) - ref)/ref*100);
 dis = find(abs(y - ref) > 0.02*ref, 1, 'last');
 if isempty(dis), ts = 0; else, ts = t(dis); end
 um = max(abs(u));
+end
+
+function araccubugu_kapat(f)
+% Kaydedilen resimde eksen araç çubuğu (yakınlaştırma simgeleri) görünmesin.
+for ax = findall(f, 'Type', 'axes')'
+    ax.Toolbar.Visible = 'off';
+end
 end
 
 function [zt, wn] = baskin(p)

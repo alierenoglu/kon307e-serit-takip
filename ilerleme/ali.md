@@ -1,6 +1,6 @@
 # İlerleme: Ali
 
-Adımlar: 16-19, 24, 25, 27, 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14, 15, 20, 22, 23) (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: 17-19, 24, 25, 27, 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14, 15, 16, 20, 22, 23) (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
@@ -13,6 +13,12 @@ Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 ```
 
 ---
+
+## 28.12.2026 – Adım 16 bitti
+- Yapılan: `C1_inner.m`, iç halka root locus tasarımı. 2DOF PID (b = 1, c = 0, türev ölçümden). PID sıfırları -4, -30 (N = 100 ile gerçekte -4.03, -22.2), Kd root locus'ta ζ ≈ 0.7 bölgesinden seçildi. Kd = 14 ile 17 arası ζ 0.70-0.715; 17 seçildi çünkü ±%10 Kt, R, J, Ks'de en kötü yerleşme 0.466 s (14'te 0.631 s). Kazançlar `ctrl_steer_prm.m`: Kp_i 578, Ki_i 2040, Kd_i 17, N_i 100.
+- Test (1° basamak): aşım beklenen 3.05 / çıkan 3.05 %, yerleşme 0.192 / 0.192 s, |V|max 10.19 / 10.19 V, son değer 1.000° → PASS. Kapalı çevrim kutupları -249.4, -55.1, -22.97 ± 22.45j, -3.52.
+- Not: 5° basamak 12 V ile doyumsuz yapılamaz (DC kazanç 0.49 °/V, en fazla 5.88°); dış halka büyük açı isterse doyum + anti-windup devreye girer.
+- Sıradaki: 17 (iç halka Bode, bant genişliği).
 
 ## 28.12.2026 – Adım 20 (bitti, geçici kazançlarla)
 - Yapılan: `C3_cascade.slx`, `C3_build.m` ile komutla kuruldu. İki kol var: gerçek iç halka (2DOF PID, ±12 V doyum + anti-windup, EPS transfer fonksiyonu `Ks_sa` ile) ve ideal iç halka (δ = δ_ref). Dış halka: $e_L = e_y + L_a e_\psi$ → PID → δ_ref. Kazançlar `ctrlS.*`'dan okunuyor. Ege'nin `ctrl_steer_prm.m`'si gelene kadar `C3_gecici_kazanc.m` eksik alanları dolduruyor.

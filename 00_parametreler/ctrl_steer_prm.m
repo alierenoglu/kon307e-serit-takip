@@ -6,7 +6,7 @@ ctrlS = struct();   % eski / geçici değerler kalmasın diye sıfırdan kurulur
 
 %% İç halka: teker açısı kontrolü (adım 16, C_direksiyon_kontrolu/C1_inner.m)
 % 2DOF PID, b = 1, c = 0 (türev sadece ölçülen açıdan alınır), çıkış ±epsP.Vmax, anti-windup clamping.
-% Root locus: PID sıfırları s = -4 ve s = -30, kazanç Kd root locus'ta dominant kutuplar zeta ~ 0.7 olacak
+% Root locus: PID sıfırları s = -4 ve s = -30 (N = 100 filtresiyle gerçekte -4.03 ve -22.2), kazanç Kd root locus'ta dominant kutuplar zeta ~ 0.7 olacak
 % ve ±%10 parametre değişiminde de yerleşme <= 0.5 s kalacak şekilde seçildi.
 %   Kp = Kd*(4 + 30),  Ki = Kd*4*30
 ctrlS.Kd_i = 17;                   % [V*s/rad]
