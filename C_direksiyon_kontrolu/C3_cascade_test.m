@@ -23,8 +23,11 @@ if isfield(ctrlS,'gecici') && ctrlS.gecici
     fprintf('Geçici kazançlar. Beklenen: gerçek e_y(1)=0.1133, e_y(2)=-0.0407, |delta|max=1.98° | ideal e_y(1)=0.1087, e_y(2)=-0.0411\n');
 else
     ok = alt(eyG) <= 10 && yer(eyG) <= 2;               % Sheet 19. adım ölçütü (gerçek iç halkayla)
-    fprintf('16-19. adım kazançları. Ölçüt: aşım <= %%10, yerleşme <= 2 s\n');
+    fprintf('16-19. adım kazançları. Ölçüt (gerçek iç halka): aşım <= %%10, yerleşme <= 2 s\n');
 end
+isaret = dG(find(abs(dG) > 0.01, 1)) < 0;          % solda başlayan araç önce sağa (delta < 0) dönmeli
+fprintf('İşaret kontrolü (ilk direksiyon hareketi sağa): %s\n', ternary(isaret, 'doğru', 'YANLIŞ'));
+ok = ok && isaret;
 if ok, disp('PASS'), else, disp('FAIL'), end
 
 figure;
@@ -39,4 +42,8 @@ function y = ara(ts, t)
 % Timeseries'i verilen zamanlara aradeğerler; tekrar eden zaman noktalarını (doyum anları) atar.
 [tt, iu] = unique(ts.Time);  d = ts.Data(:);
 y = interp1(tt, d(iu), t);
+end
+
+function c = ternary(kosul, a, b)
+if kosul, c = a; else, c = b; end
 end

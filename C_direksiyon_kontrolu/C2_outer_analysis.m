@@ -12,7 +12,7 @@ P = @(La) ss(A, B(:,1), [0 0 1 La], 0);      % delta -> e_L
 wc0 = 5;
 fprintf('\n1) La etkisi (P kontrol, kesim frekansı %g rad/s, ideal iç halka)\n', wc0);
 fprintf('   La(m)   sıfırlar                       K        faz payı   kapalı çevrim\n');
-La_list = [0 5 10 12 15 20];
+La_list = [0 5 10 13 15 20];
 pm_list = zeros(size(La_list));
 for n = 1:numel(La_list)
     Pn = P(La_list(n));
@@ -25,17 +25,18 @@ end
 fprintf('   Plant kutupları: %s (orijinde çift integratör)\n', mat2str(round(eig(A).', 4)));
 
 %% 2) Seçilen La ile analiz
-La = ctrlS.La; K = 0.10;      % K: 19. adımdaki PD'nin P kazancı
+La = ctrlS.La; K = ctrlS.Kp_o;      % K: 19. adımdaki PD'nin P kazancı
 L = K*P(La);
-[Gm, Pm, Wcg, Wcp] = margin(L);
+[~, Pm, ~, Wcp] = margin(L);
+[Gm_dB, Wcg] = kazanc_payi(L);
 fprintf('\n2) La = %g m (ileri bakma süresi %.2f s), K = %g\n', La, La/Vx, K);
 fprintf('   Faz payı %.1f° (%.2f rad/s), kazanç payı %s\n', Pm, Wcp, ...
-        ternary(isinf(Gm), 'sonsuz (faz -180°''yi kesmiyor)', sprintf('%.1f dB', 20*log10(Gm))));
+        ternary(isinf(Gm_dB), 'sonsuz (w > 0''da faz -180°''yi kesmiyor)', sprintf('%.1f dB', Gm_dB)));
 fprintf('   Kapalı çevrim kutupları: %s\n', mat2str(round(pole(feedback(L, 1)).', 3)));
 ok = pm_list(1) < 0 && Pm >= 45;
-if ok, disp('   PASS (La = 0 ile P kontrol yetmiyor, La = 12 ile faz payı >= 45°)'), else, disp('   FAIL'), end
+if ok, fprintf('   PASS (La = 0 ile P kontrol yetmiyor, La = %g ile faz payı >= 45°)\n', La), else, disp('   FAIL'), end
 
-%% 3) Grafikler: root locus (La = 0 ve La = 12), Bode ve Nyquist (La = 12, K = 0.10)
+%% 3) Grafikler: root locus (La = 0 ve seçilen La), Bode ve Nyquist (seçilen La ve K)
 k = logspace(-3, 1, 3000);
 figure('Position', [100 100 1000 450]);
 for n = 1:2
@@ -68,7 +69,19 @@ axis equal; axis([-3 1 -2.5 2.5]); xlabel('Re L(j\omega)'); ylabel('Im L(j\omega
 title('Nyquist (yakın görünüm), -1 noktası kırmızı');
 for ax = findall(gcf, 'Type', 'axes')', ax.Toolbar.Visible = 'off'; end
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'C2_outer_analysis.png'));
-save(fullfile(klasor, 'C2_outer_analysis.mat'), 'La_list', 'pm_list', 'La', 'K', 'Gm', 'Pm', 'Wcp');
+save(fullfile(klasor, 'C2_outer_analysis.mat'), 'La_list', 'pm_list', 'La', 'K', 'Gm_dB', 'Pm', 'Wcp');
+
+function [gm_dB, wg] = kazanc_payi(L)
+% Yukarı yönlü kazanç payı, sadece w > 0 kesişimleri. (margin() orijindeki çift integratörü
+% w = 0'da faz kesişimi sayıp Gm = 0 döndürüyor; o anlamlı değil.)
+S = allmargin(L);
+k = S.GMFrequency > 1e-3 & S.GainMargin > 1;
+if any(k)
+    g = S.GainMargin(k); w = S.GMFrequency(k); [gm, i] = min(g); gm_dB = 20*log10(gm); wg = w(i);
+else
+    gm_dB = Inf; wg = NaN;
+end
+end
 
 function c = ternary(kosul, a, b)
 if kosul, c = a; else, c = b; end

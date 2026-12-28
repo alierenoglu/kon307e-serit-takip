@@ -16,7 +16,13 @@ ctrlS.N_i  = 100;                  % [rad/s] türev filtresi
 
 %% Dış halka (adım 18-19, C2_outer_analysis.m ve C2_outer.m)
 % İleri bakma hatası e_L = e_y + La*e_psi. La = 0'da P kontrolle kapalı çevrim kararsız (faz payı -21.6°);
-% La büyüdükçe e_L'ye bir sıfır çifti eklenir ve faz payı artar. La = 12 m: ileri bakma süresi La/Vx = 0.6 s,
-% P kontrolle (wc = 5 rad/s) faz payı 57.4°.
-ctrlS.La = 12;                     % [m]
-% Kp_o, Ki_o, Kd_o, N_o (adım 19): henüz yok, C3_gecici_kazanc.m geçici değerleri doldurur.
+% La büyüdükçe e_L'ye bir sıfır çifti eklenir ve faz payı artar. La = 13 m: ileri bakma süresi La/Vx = 0.65 s,
+% P kontrolle (wc = 5 rad/s) faz payı 58.5°.
+ctrlS.La = 13;                     % [m]
+% Dış halka PD (adım 19, C2_outer.m): delta_ref = Kp_o*(-e_L) + Kd_o*N_o*s/(s+N_o)*(-e_L).
+% Ki_o = 0: plant'ta çift integratör var, düz yolda kalıcı hata zaten 0; Ki_o > 0 yerleşmeyi 2 s'nin üstüne çıkarıyor.
+% Virajdaki kalıcı hata adım 24'te eğrilik ileri beslemesiyle ele alınacak.
+ctrlS.Kp_o = 0.09;                 % [rad/m]
+ctrlS.Ki_o = 0;                    % [rad/(m*s)]
+ctrlS.Kd_o = 0.006;                % [rad*s/m]
+ctrlS.N_o  = 100;                  % [rad/s] türev filtresi
