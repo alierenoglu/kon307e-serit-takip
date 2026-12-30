@@ -4,12 +4,13 @@ klasor = fileparts(mfilename('fullpath'));
 sonuc = struct();
 for ff_acik = [1 0]
     out = sim('D4_full');
+    sk = struct();                                     % bu koşunun sonuçları
     t = (0:0.01:36)';
     g = @(x, k) interp1(tek(x), veri(x, k), t);
-    r.v = g(out.Vx_out, 1);  r.vh = g(out.v_hedef, 1);  r.ey = g(out.x_out, 3);  r.rr = g(out.x_out, 2);
-    r.d = rad2deg(g(out.delta_out, 1));  r.V = g(out.V_eps, 1);  r.i = g(out.i_drv, 1);  r.u = g(out.u_gaz, 1);
-    r.ay = r.v .* r.rr;                                  % yanal ivme yaklaşık v*r (sürekli halde tam)
-    if ff_acik, sonuc.ff = r; else, sonuc.yok = r; end
+    sk.v = g(out.Vx_out, 1);  sk.vh = g(out.v_hedef, 1);  sk.ey = g(out.x_out, 3);  sk.rr = g(out.x_out, 2);
+    sk.d = rad2deg(g(out.delta_out, 1));  sk.V = g(out.V_eps, 1);  sk.i = g(out.i_drv, 1);  sk.u = g(out.u_gaz, 1);
+    sk.ay = sk.v .* sk.rr;                                  % yanal ivme yaklaşık v*r (sürekli halde tam)
+    if ff_acik, sonuc.ff = sk; else, sonuc.yok = sk; end
 end
 f = sonuc.ff;  n = sonuc.yok;
 fprintf('\n                       ileri beslemeli   beslemesiz   (beklenen: %.4f / %.3f)\n', 0.0101, 0.359);
