@@ -46,7 +46,7 @@ title('Scenario 2: 3.5 m lane change at 20 m/s (full model)');
 subplot(3,1,2); plot(A1.s, A1.ey, A0.s, A0.ey, '--', 'LineWidth', 1.4); grid on; ylabel('e_y (m)');
 legend('with curvature feedforward', 'without feedforward', 'Location', 'southwest');
 subplot(3,1,3); plot(A1.s, A1.ay/veh.g, 'LineWidth', 1.4); grid on; hold on; yline([-0.3 0.3], 'r--');
-ylabel('a_y = \dot{v}_y + v r (g)'); xlabel('Distance (m)');
+ylabel('a_y = dv_y/dt + v r (g)'); xlabel('Distance (m)');
 for ax = findall(gcf, 'Type', 'axes')', ax.Toolbar.Visible = 'off'; end
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'E2_lanechange.png'));
 save(fullfile(klasor, 'E2_lanechange.mat'), 'A1', 'A0', 't', 'yolLC');
