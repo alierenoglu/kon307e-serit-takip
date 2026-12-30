@@ -1,6 +1,6 @@
 # İlerleme: Ali
 
-Adımlar: 24, 25, 27, 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14-20, 22, 23) (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: 25, 27, 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14-20, 22-24) (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
@@ -13,6 +13,13 @@ Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 ```
 
 ---
+
+## 30.12.2026 – Adım 24 bitti
+- Yapılan: `D_hiz_kontrolu/D4_full.slx` (`main.slx` kopyası: Simscape EPS + çekiş motoru + araç). Yol blokları elle (s = ∫v dt, kappa_yol, s_ileri, kappa_ileri, |.|, kappa_eff = max(|κ(s)|, |κ(s+100)|)); hız ve direksiyon `D4_build.m` ile: hiz_kurali (MATLAB Function) → hiz_sinirlayici (Rate Limiter, +yolP.a_hiz = 1.5 m/s²) → hiz_PI (ctrlV, ±drv.V) → cekis_motoru; e_L → dis_PD (ctrlS) + ileri_besleme (eğrilik ileri beslemesi, sürekli hal bisiklet modeli) → delta_ref → ic_PID (2DOF, ±12 V) → V_PS.
+- Tasarım değişiklikleri (Python ön hesabıyla bulundu): hız kuralı tek ileri nokta yerine kappa_eff kullanıyor (yoksa viraj içinde hızlanıp a_y 3.7 m/s²); viraj çıkışında hedef hız sıçramasın diye Rate Limiter (yoksa çekiş akımı 624 A > 600 A).
+- Test (`D4_full_test.m`, 750 m yol, R = 150 m): |e_y|max ileri beslemeli beklenen 0.0101 / çıkan 0.0103 m, beslemesiz 0.359 / 0.360 m; v_min 17.33 / 17.331 m/s; |δ|max 1.83 / 1.837°; |V_eps|max 3.26 / 3.26 V; a_y (v·r) 2.19 m/s² → PASS.
+- Not: Rate Limiter'ın başlangıç değeri (veh.Vx0) etkili olmadı, v_hedef t = 0'da 25 m/s; bu yüzden başta 20 → 25 m/s basamağı oluyor ve tepe akım 578 A (Python 392 A, Burakhan'ın 21. adım testiyle aynı durum), sınırın altında. Viraj girişinde a_y 2.19 m/s², a_max'ın %10 üstü (hız döngüsünün gecikmesi).
+- Sıradaki: 25 (senaryo 1, 0.5 m kayma, tam modelde), 27 (senaryo 3 = bu test), 28.
 
 ## 28.12.2026 – Adım 18, 19 bitti; 20 gerçek kazançlarla tekrarlandı
 - 18 (`C2_outer_analysis.m`): ideal iç halka, P kontrol, kesim 5 rad/s. La = 0'da faz payı −21.6°, kapalı çevrim kararsız (çift integratör). La arttıkça faz payı artıyor (5 m 39.5°, 10 m 54.6°, 13 m 58.5°, 20 m 63.1°). Seçilen La = 13 m (ileri bakma 0.65 s); K = 0.09 ile PM 58.6°, GM sonsuz → PASS. Not: `margin` çift integratör yüzünden Gm = 0 (−Inf dB) veriyordu; `allmargin` ile sadece w > 0 kesişimlerine bakılıyor.

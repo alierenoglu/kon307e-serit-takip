@@ -59,11 +59,11 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 21 | Hız PI | `D1_*`, `00_parametreler/ctrl_speed_prm.m` | Burakhan | Bitti (28 Aralık, PASS: Ts 8.92 s, aşım %0, akım 578 A) |
 | 22 | Yol profili | `D2_*` | Ali | – |
 | 23 | Hedef hız kuralı (MATLAB Function) | `D3_*`, `00_parametreler/yol_prm.m` | Ali | – |
-| 24 | Direksiyon + hız tam senaryo | `D4_full.slx` | Ali | Hazır (19 ve 21 bitti) |
+| 24 | Direksiyon + hız tam senaryo | `D4_full.slx` | Ali | Bitti (PASS, |e_y|max 0.010 m) |
 | 25 | Senaryo 1: kaymış başlama | `E1_*` | Ali | Hazır |
 | 26 | Senaryo 2: şerit değiştirme | `E2_*` | Burakhan | Hazır (`C3_cascade` modeli, gerçek kazançlarla) |
-| 27 | Senaryo 3: viraj + otomatik hız | `E3_*` | Ali | 24 |
-| 28 | ±%10 belirsizlik | `E4_*` | Ali | 24 |
+| 27 | Senaryo 3: viraj + otomatik hız | `E3_*` | Ali | Hazır (24 bitti) |
+| 28 | ±%10 belirsizlik | `E4_*` | Ali | Hazır (24 bitti) |
 | 29 | Bozucular (a: hız döngüsü, b: direksiyon döngüsü) | `E5_*` | Burakhan | Hazır (a: `D1_speed`, b: `C3_cascade`) |
 | 30 | Gürültü + filtre (a: hız, b: direksiyon) | `E6_*` | Burakhan | Hazır (a: `D1_speed`, b: `C3_cascade`) |
 | 31 | S ve T analizi | `E7_*` | Burakhan | Hazır (19 bitti) |
