@@ -1,6 +1,6 @@
 # İlerleme: Ali
 
-Adımlar: 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14-20, 22-25, 27) (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: 32, 34, 36, 37-38 (biten: 1, 3-12, 14-20, 22-31) (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
@@ -13,6 +13,17 @@ Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 ```
 
 ---
+
+## 30.12.2026 – Adım 26, 28, 29, 30, 31 bitti (bütün senaryo ve testler tamam)
+- **28 (`E4_uncertainty.m`):** 17 durum (nominal, 7 parametre ±%10, iki birleşik durum); ileri besleme nominal değerlerle (`p_ff`, `vehN`). Nominal 1.68 s / %1.4 / 0.0103 m. En kötü m +%10, Cf −%10: senaryo 1'de 2.69 s, %3.1; senaryo 3'te \|e_y\| 0.068 m. m +%10 tek başına 2.41 s, Cf −%10 tek başına 2.41 s. I_z, C_r, R, K_t, J etkisi küçük (1.66-1.74 s, ≤ 0.012 m). Python'la birebir → PASS (her durumda kararlı, aşım ≤ %10, \|e_y\| < 0.1 m).
+  - Yorum: m ↑ veya Cf ↓ olunca aracın yanal tepkisi yavaşlıyor, ileri besleme de artık tam doğru değil; aşım %2 bandını geçtiği için yerleşme 2 s ölçütünü aşıyor (3 durum). Aşım hep küçük.
+- **31 (`E7_ST.m`):** \|\|S\|\|∞ 1.49 (3.46 dB, 12.0 rad/s), \|\|T\|\|∞ 1.24 (1.89 dB, 2.2 rad/s), T bant genişliği 11.2 rad/s; S(0.1) −57 dB, T(50) −32 dB → PASS (\|\|S\|\|∞ < 2).
+- **26 (`E2_lanechange.m`):** 3.5 m, 60 m'de 5. derece polinom şerit değiştirme yol eğriliği olarak verildi (κ_max 0.00559 1/m). İleri beslemeli \|e_y\| 0.0416 m, a_y 2.44 m/s² (0.25 g), \|δ\| 1.89°, Y(12 s) 3.500 m; beslemesiz 0.284 m → PASS. Python 0.0419 m / 2.44 m/s².
+  - Not: a_y ilk sürümde v·r ile hesaplanıyordu (0.28 g); geçişte bu yanlış, doğrusu a_y = dv_y/dt + v r. Script düzeltildi.
+- **29 (`E5_disturbance.m`, modele `D4_olcum_bozucu.m` ile bozucu girişleri eklendi, varsayılanlar 0):** yokuş %5 v_min 19.336 m/s (t 4.1 s), 0.1 m/s içine 23.7 s, u_gaz en fazla 177 V; karşı rüzgar 5 m/s v_min 19.896; yan rüzgar 1000 N e_y en fazla 0.120, son 0.117 m; yanal eğim 3° son −0.076 m; e_y ölçüm sıçraması 0.2 m → araç gerçekten −0.20 m'ye gidiyor → PASS.
+  - Yorum: dış halkada integral yok, sabit yan kuvvet kalıcı e_y bırakıyor (19'da integral 0.5 m testinde yerleşmeyi 2 s üstüne çıkardığı için eklenmedi: ödünleşim). Ölçüm sıçraması gerçek hataya dönüşüyor: kontrolcü sensöre inanıyor.
+- **30 (`E6_noise.m`):** hız gürültüsü 0.1 m/s → u_gaz RMS 2.98 V. e_y (0.02 m) ve e_psi (0.002 rad) gürültüsü: filtresiz V_eps RMS 7.32 V (sık sık ±12 V doyum), δ RMS 0.126°, e_y RMS 10.2 mm; τ_f = 0.04 s filtreyle V_eps RMS 2.11 V, δ 0.072°, e_y 1.7 mm → PASS. Filtre faz payını 59.8° → 48.3° düşürüyor (≥ 45°).
+- Sıradaki: 36 (bütün şekiller İngilizce tek scriptle), rapor, 32, 34; bonus 37-38.
 
 ## 30.12.2026 – Adım 27 bitti
 - Yapılan: `E_senaryolar_testler/E3_curve.m`, D4_full_test sonuçları yol mesafesine göre (κ, v ve v_hedef, a_y ≈ v·r, e_y ileri beslemeli/beslemesiz).

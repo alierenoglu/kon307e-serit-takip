@@ -61,12 +61,12 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 23 | Hedef hız kuralı (MATLAB Function) | `D3_*`, `00_parametreler/yol_prm.m` | Ali | – |
 | 24 | Direksiyon + hız tam senaryo | `D4_full.slx` | Ali | Bitti (PASS, |e_y|max 0.010 m) |
 | 25 | Senaryo 1: kaymış başlama | `E1_*` | Ali | Bitti (PASS, 1.68 s) |
-| 26 | Senaryo 2: şerit değiştirme | `E2_*` | Ali | Hazır (30 Aralık'ta Burakhan'dan alındı) |
+| 26 | Senaryo 2: şerit değiştirme | `E2_*` | Ali | Bitti (30 Aralık, PASS: \|e_y\| 0.042 m, a_y 0.25 g) |
 | 27 | Senaryo 3: viraj + otomatik hız | `E3_*` | Ali | Bitti (PASS) |
-| 28 | ±%10 belirsizlik | `E4_*` | Ali | Hazır (24 bitti) |
-| 29 | Bozucular (a: hız döngüsü, b: direksiyon döngüsü) | `E5_*` | Ali | Hazır (30 Aralık'ta Burakhan'dan alındı) |
-| 30 | Gürültü + filtre (a: hız, b: direksiyon) | `E6_*` | Ali | Hazır (30 Aralık'ta Burakhan'dan alındı) |
-| 31 | S ve T analizi | `E7_*` | Ali | Hazır (30 Aralık'ta Burakhan'dan alındı) |
+| 28 | ±%10 belirsizlik | `E4_*` | Ali | Bitti (30 Aralık, PASS: 17 durumda kararlı, en kötü m+10%/Cf−10% 2.69 s) |
+| 29 | Bozucular (a: hız döngüsü, b: direksiyon döngüsü) | `E5_*` | Ali | Bitti (30 Aralık, PASS) |
+| 30 | Gürültü + filtre (a: hız, b: direksiyon) | `E6_*` | Ali | Bitti (30 Aralık, PASS: V_eps RMS 7.3 → 2.1 V) |
+| 31 | S ve T analizi | `E7_*` | Ali | Bitti (30 Aralık, PASS: \|\|S\|\|∞ 1.49) |
 | 32, 34, 36 | Teslim: zip, kaynaklar ve AI beyanı, son kontrol | `rapor/` | Ali | Hepsi |
 | 33, 35 | Rapor ve sunum | `rapor/` | Herkes (kendi bölümü) | – |
 | 37-38 | Bonus: Kalman filtresi | `F1_*`, `F2_*` | Ali | – |
@@ -117,4 +117,5 @@ Herkes kendi parçasını bu girişler/çıkışlarla yapar. Hepsi sonunda `main
 - **Bitti:** Hazırlık (3-5), araç modeli (6-11), EPS motoru Simscape (12). Hepsi testli: 1° direksiyonda `r = 0.0688 rad/s`; EPS yüksüz 12 V'ta `ω = 162.9 rad/s`, yüklü 1 V'ta `δ = 3.135°`.
 - **Bitti (28 Aralık):** 12, 14, 15, 22, 23. `main.slx` tam model (iki motor + araç) çalışıyor.
 - **Hemen başlanabilir:** Burakhan 13 ve 21, Ali 16-19 ve 24. Ege çarşamba (30 Aralık) akşamı başlıyor.
+- **30 Aralık:** 16-21 ve 24-31 bitti, bütün senaryo ve testler tamam. Kalan: rapor (32-36) ve bonus (37-38).
 - Güncel not ve ipuçları: [`yapay_zeka/guncel_durum.md`](yapay_zeka/guncel_durum.md).

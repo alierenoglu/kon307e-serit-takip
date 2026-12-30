@@ -1,6 +1,6 @@
 # Güncel durum ve ekip yapay zekalarına not
 
-> Bu dosya ekipteki herkesin kullandığı yapay zekalar (ChatGPT, Gemini, Claude...) için. Her oturumun başında okunur. Son güncelleme: 28 Aralık 2026.
+> Bu dosya ekipteki herkesin kullandığı yapay zekalar (ChatGPT, Gemini, Claude...) için. Her oturumun başında okunur. Son güncelleme: 30 Aralık 2026.
 
 ## Ne bitti, ne hazır
 
@@ -14,6 +14,7 @@
 | Çekiş motoru, Simscape (`cekis_motoru` subsystem'i: girişler `u_gaz`, `Vx`; çıkış `F_cekis`) | `B_simscape_motorlar/B2_drive.slx` | Doğrulandı: duran araca 50 V → v(30 s) = 6.007 m/s, akım tepesi 166.5 A |
 | Direksiyon kontrolü, iç + dış halka (gerçek ve ideal iç halka yan yana) | `C_direksiyon_kontrolu/C3_cascade.slx` (kurulum `C3_build.m`, test `C3_cascade_test.m`); tasarım `C1_inner.m`, `C1_inner_bode.m`, `C2_outer_analysis.m`, `C2_outer.m` | Doğrulandı (16-19 bitti): iç halka 2DOF PID Kp_i 578 / Ki_i 2040 / Kd_i 17 / N_i 100 (1° basamak aşım %3, yerleşme 0.19 s, BW 28.7 rad/s); dış halka PD La 13 m, Kp_o 0.09, Kd_o 0.006 (PM 59.8°, GM 13.1 dB). 0.5 m kaymadan yerleşme 1.68 s, aşım %1.3 |
 | Tam senaryo: yol + hız kuralı + hız PI + direksiyon (dış PD + eğrilik ileri beslemesi + iç 2DOF PID), Simscape EPS ve çekiş motoru | `D_hiz_kontrolu/D4_full.slx` (kurulum: yol blokları elle, kalanı `D4_build.m`; test `D4_full_test.m`) | Doğrulandı: 750 m yol, R = 150 m; ileri beslemeyle \|e_y\|max 0.010 m (beslemesiz 0.36 m), v_min 17.33 m/s, \|δ\|max 1.84°. İleri besleme `ff_acik` (0/1) değişkeniyle kapatılabilir |
+| Senaryolar ve testler (25-31) | `E_senaryolar_testler/E1_offset.m` … `E7_ST.m`; bozucu/gürültü girişleri `D_hiz_kontrolu/D4_olcum_bozucu.m` (değişkenler: `egim`, `v_ruzgar`, `sicrama_t`, `sicrama_m`, `sig_ey`, `sig_epsi`, `sig_v`, `tau_f`; varsayılanları InitFcn'de 0) | Hepsi PASS (30 Aralık). Sonuçlar `.mat`, şekiller `rapor/sekiller/E*.png`. Bulgular: dış halkada integral yok → sabit yan kuvvette kalıcı e_y (1000 N → 0.12 m); m +%10 / Cf −%10'da yerleşme 2.4-2.7 s |
 | Yol profili ve hız kuralı | `D_hiz_kontrolu/D2_road.m`, `yol_profili.mat`, `D3_speed_rule.m`, `00_parametreler/yol_prm.m` | Doğrulandı: R = 150 m viraj, viraj hızı 17.32 m/s |
 
 Bu dosyaları açıp okumak, kendi scriptinde kullanmak serbest. Değiştirmek gerekiyorsa sahibine söylenir (`CALISMA.md` 3. bölüm).
