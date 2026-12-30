@@ -1,6 +1,6 @@
 # İlerleme: Ali
 
-Adımlar: 25, 27, 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14-20, 22-24) (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: 27, 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14-20, 22-25) (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
@@ -13,6 +13,11 @@ Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 ```
 
 ---
+
+## 30.12.2026 – Adım 25 bitti
+- Yapılan: `E_senaryolar_testler/E1_offset.m`. Tam model (D4_full, Simscape EPS + çekiş + bütün kontrolcüler), 0.5 m sol kayma, sabit 20 m/s. Model değiştirilmeden `Simulink.SimulationInput` ile başlangıç koşulu, dış PD filtre başlangıcı, StopTime 4 s ve yolP.v_set = 20 verildi.
+- Test: yerleşme beklenen 1.67 / çıkan 1.68 s, aşım 1.35 / 1.4 %, delta en az −2.12°, V_eps başta −12 V doyumda → PASS. Basit modelle (C3_cascade, EPS transfer fonksiyonu) 1.68 s / %1.3 idi: tasarım tam fiziksel modelde de aynı çalışıyor.
+- Sıradaki: 27 (senaryo 3 yorumu, D4_full_test sonucu), 28 (±%10 belirsizlik).
 
 ## 30.12.2026 – Adım 24 bitti
 - Yapılan: `D_hiz_kontrolu/D4_full.slx` (`main.slx` kopyası: Simscape EPS + çekiş motoru + araç). Yol blokları elle (s = ∫v dt, kappa_yol, s_ileri, kappa_ileri, |.|, kappa_eff = max(|κ(s)|, |κ(s+100)|)); hız ve direksiyon `D4_build.m` ile: hiz_kurali (MATLAB Function) → hiz_sinirlayici (Rate Limiter, +yolP.a_hiz = 1.5 m/s²) → hiz_PI (ctrlV, ±drv.V) → cekis_motoru; e_L → dis_PD (ctrlS) + ileri_besleme (eğrilik ileri beslemesi, sürekli hal bisiklet modeli) → delta_ref → ic_PID (2DOF, ±12 V) → V_PS.

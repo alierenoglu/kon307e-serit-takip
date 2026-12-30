@@ -60,7 +60,7 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 22 | Yol profili | `D2_*` | Ali | – |
 | 23 | Hedef hız kuralı (MATLAB Function) | `D3_*`, `00_parametreler/yol_prm.m` | Ali | – |
 | 24 | Direksiyon + hız tam senaryo | `D4_full.slx` | Ali | Bitti (PASS, |e_y|max 0.010 m) |
-| 25 | Senaryo 1: kaymış başlama | `E1_*` | Ali | Hazır |
+| 25 | Senaryo 1: kaymış başlama | `E1_*` | Ali | Bitti (PASS, 1.68 s) |
 | 26 | Senaryo 2: şerit değiştirme | `E2_*` | Burakhan | Hazır (`C3_cascade` modeli, gerçek kazançlarla) |
 | 27 | Senaryo 3: viraj + otomatik hız | `E3_*` | Ali | Hazır (24 bitti) |
 | 28 | ±%10 belirsizlik | `E4_*` | Ali | Hazır (24 bitti) |
