@@ -1,6 +1,6 @@
 # İlerleme: Burakhan
 
-Adımlar: 13, 21, 26, 29, 30, 31 (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: 13, 21 (bitti). 26, 29, 30, 31 30 Aralık'ta Ali'ye geçti; rapor bölümlerinden iş verilecek (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 

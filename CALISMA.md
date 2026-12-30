@@ -61,12 +61,12 @@ Adımlar şu an çalışan üç kişiye, olabildiğince birbirinden bağımsız 
 | 23 | Hedef hız kuralı (MATLAB Function) | `D3_*`, `00_parametreler/yol_prm.m` | Ali | – |
 | 24 | Direksiyon + hız tam senaryo | `D4_full.slx` | Ali | Bitti (PASS, |e_y|max 0.010 m) |
 | 25 | Senaryo 1: kaymış başlama | `E1_*` | Ali | Bitti (PASS, 1.68 s) |
-| 26 | Senaryo 2: şerit değiştirme | `E2_*` | Burakhan | Hazır (`C3_cascade` modeli, gerçek kazançlarla) |
+| 26 | Senaryo 2: şerit değiştirme | `E2_*` | Ali | Hazır (30 Aralık'ta Burakhan'dan alındı) |
 | 27 | Senaryo 3: viraj + otomatik hız | `E3_*` | Ali | Bitti (PASS) |
 | 28 | ±%10 belirsizlik | `E4_*` | Ali | Hazır (24 bitti) |
-| 29 | Bozucular (a: hız döngüsü, b: direksiyon döngüsü) | `E5_*` | Burakhan | Hazır (a: `D1_speed`, b: `C3_cascade`) |
-| 30 | Gürültü + filtre (a: hız, b: direksiyon) | `E6_*` | Burakhan | Hazır (a: `D1_speed`, b: `C3_cascade`) |
-| 31 | S ve T analizi | `E7_*` | Burakhan | Hazır (19 bitti) |
+| 29 | Bozucular (a: hız döngüsü, b: direksiyon döngüsü) | `E5_*` | Ali | Hazır (30 Aralık'ta Burakhan'dan alındı) |
+| 30 | Gürültü + filtre (a: hız, b: direksiyon) | `E6_*` | Ali | Hazır (30 Aralık'ta Burakhan'dan alındı) |
+| 31 | S ve T analizi | `E7_*` | Ali | Hazır (30 Aralık'ta Burakhan'dan alındı) |
 | 32, 34, 36 | Teslim: zip, kaynaklar ve AI beyanı, son kontrol | `rapor/` | Ali | Hepsi |
 | 33, 35 | Rapor ve sunum | `rapor/` | Herkes (kendi bölümü) | – |
 | 37-38 | Bonus: Kalman filtresi | `F1_*`, `F2_*` | Ali | – |
