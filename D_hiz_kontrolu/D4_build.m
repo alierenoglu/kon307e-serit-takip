@@ -5,6 +5,7 @@
 mdl = 'D4_full';
 load_system(fullfile(fileparts(mfilename('fullpath')), [mdl '.slx']));
 proje_baslat;
+set_param([mdl '/kappa_ileri'], 'ExtrapMethod', 'Clip');   % 24.2'de Linear kalmıştı
 
 % Daha önce eklenmiş olabilecek blokları temizle (script iki kez çalışırsa da sorun olmasın)
 yeni = {'hiz_kurali','q_hiz','hiz_sinirlayici','hiz_hatasi','hiz_PI','v_hedef_out','u_gaz_out', ...
