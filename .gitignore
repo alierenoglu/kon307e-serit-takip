@@ -15,3 +15,10 @@ Thumbs.db
 
 # Zip teslim paketi repoya girmez (sonda üretilir)
 *.zip
+rapor/latex/sekiller/
+rapor/latex/*.aux
+rapor/latex/*.log
+rapor/latex/*.out
+rapor/latex/*.toc
+rapor/latex/*.fls
+rapor/latex/*.fdb_latexmk

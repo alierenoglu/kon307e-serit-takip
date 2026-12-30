@@ -1,0 +1,756 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\graphicspath{{sekiller/}}  % copy of ../sekiller, made before each build
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+
+% A figure that is not exported yet shows a framed placeholder instead of stopping the build
+\newcommand{\fig}[2][0.9\textwidth]{%
+  \IfFileExists{sekiller/#2}{\includegraphics[width=#1]{#2}}%
+  {\fbox{\parbox[c][4cm][c]{#1}{\centering\small\texttt{\detokenize{#2}} (to be exported)}}}}
+
+\begin{document}
+
+%======================================================================
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\large Istanbul Technical University\\ Faculty of Electrical and Electronics Engineering\\ Department of Control and Automation Engineering\par}
+\vspace{1.5cm}
+{\Large \textbf{KON 307E -- Programming Techniques in Control}\par}
+\vspace{0.4cm}
+{\large Final (Term) Project Report\par}
+\vspace{1.5cm}
+{\LARGE \textbf{Integrated Lane Keeping and Curvature-Based Speed Control of an Autonomous Electric Vehicle}\par}
+\vspace{2cm}
+\begin{tabular}{ll}
+\toprule
+Name & Student ID \\
+\midrule
+Kerem Atat & 040230639 \\
+Kerem Akbaba & 040220524 \\
+Ege \.{I}dac\i t\"urk & 040230544 \\
+Ali Zahid Ereno\u{g}lu & 040230538 \\
+A. Burakhan Ko\c{c}er & 040230511 \\
+\bottomrule
+\end{tabular}
+\vfill
+{\large January 2027\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{Introduction and System Description}
+
+Lane keeping is one of the basic functions of an autonomous road vehicle: the car has to stay at the centre of its lane while it drives along straight and curved road segments. A lane-keeping controller alone is usually designed for one fixed speed. On a real road the same speed is not safe everywhere: a speed that is comfortable on a straight road may give a large lateral acceleration in a curve. Xu et al.~\cite{xu2024} show that coordinating the lateral and longitudinal controllers reduces the lateral tracking error considerably compared with lateral control alone.
+
+In this project we model and control an autonomous \emph{electric} passenger car with two electric actuators:
+\begin{itemize}
+  \item an \textbf{electric power steering (EPS)} motor that turns the front wheels through a gear, the steering column and the rack, and
+  \item a \textbf{traction motor} that drives the car through a fixed reduction gear.
+\end{itemize}
+The control system has two tasks that work together:
+\begin{enumerate}
+  \item \textbf{Lane keeping:} the steering controller keeps the lateral deviation from the lane centre $e_y$ and the heading error $e_\psi$ small. It is a cascade structure: an inner loop controls the front-wheel angle through the EPS motor voltage, and an outer loop computes the wheel-angle reference from a look-ahead lateral error. A curvature feedforward term supplies the steady wheel angle that a curve needs.
+  \item \textbf{Curvature-based speed control:} the car looks $100$~m ahead on the road, computes a target speed that keeps the lateral acceleration below a comfort limit, and a PI controller makes the traction motor follow this target. The car therefore slows down \emph{before} a curve and speeds up again on straight road.
+\end{enumerate}
+
+The vehicle model is a linear bicycle model with lane-error states, with parameters of a C-class passenger car from \cite{xu2024}. The EPS model structure follows Yu et al.~\cite{yu2015}, with physical parameters from Marouf et al.~\cite{marouf2011}. Both electric motors and the steering mechanics are modelled with physical elements of the Simscape Foundation library. All analyses and simulations are done in MATLAB/Simulink R2024b.
+
+%======================================================================
+\section{Inputs, Outputs and Performance Specifications}
+
+\begin{table}[H]
+\centering
+\caption{Inputs and outputs of the controlled system.}
+\label{tab:io}
+\begin{tabular}{lll}
+\toprule
+& Signal & Description \\
+\midrule
+Control inputs & $V_{eps}$ [V] & EPS motor voltage, limited to $\pm 12$~V (vehicle battery) \\
+ & $u_{drive}$ [V] & traction motor voltage, limited to $\pm 300$~V (DC bus) \\
+Exogenous inputs & $\kappa(s)$ [1/m] & road curvature along the road (reference) \\
+ & $F_d$, wind, grade & lateral force, headwind, road grade (disturbances) \\
+ & $n_{e_y}, n_{e_\psi}, n_v$ & measurement noise on $e_y$, $e_\psi$ and $v$ \\
+Measured outputs & $e_y$ [m], $e_\psi$ [rad] & lateral deviation and heading error w.r.t.\ the lane \\
+ & $\delta$ [rad] & front-wheel angle (EPS angle sensor) \\
+ & $V_x$ [m/s] & vehicle speed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The performance specifications in Table~\ref{tab:spec} were chosen before the controller design. They are checked automatically by the test scripts; every script prints PASS or FAIL.
+
+\begin{table}[H]
+\centering
+\caption{Performance specifications. Settling times use a 2\% band ($\pm 0.01$~m for the 0.5~m lateral test).}
+\label{tab:spec}
+\begin{tabular}{p{3.6cm}p{5.6cm}p{5.2cm}}
+\toprule
+Loop / test & Transient specification & Steady-state / other \\
+\midrule
+Inner loop (wheel angle), $1^\circ$ step & overshoot $\le 10\%$, settling $\le 0.5$~s & zero steady-state error, $|V_{eps}| \le 12$~V \\
+Outer loop (lateral), $0.5$~m initial offset at 20~m/s & overshoot $\le 10\%$, settling $\le 2$~s & GM $\ge 6$~dB, PM $\ge 45^\circ$, $e_y \to 0$ on a straight road \\
+Curved road (R = 150~m) & --- & $|e_y| < 0.1$~m, $a_y \approx a_{max} = 2$~m/s$^2$ \\
+Lane change (3.5~m) & $a_y \le 0.3\,g$ & lane change completed, $|e_y| < 0.1$~m \\
+Speed loop & small overshoot & zero steady-state speed error, traction current $\le 600$~A \\
+Robustness & stable for $\pm 10\%$ parameter changes & $\|S\|_\infty < 2$ (6~dB) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Mathematical Model}
+
+\subsection{Lateral vehicle dynamics and lane errors}
+
+The lateral dynamics are described by the single-track (bicycle) model with linear tyres~\cite{xu2024,han2017}. With longitudinal speed $V_x$, lateral velocity $v_y$, yaw rate $r$ and front-wheel angle $\delta$:
+\begin{align}
+m(\dot v_y + V_x r) &= F_{yf} + F_{yr} + F_d, \qquad
+I_z \dot r = l_f F_{yf} - l_r F_{yr}, \\
+F_{yf} &= C_f\left(\delta - \frac{v_y + l_f r}{V_x}\right), \qquad
+F_{yr} = C_r\left(-\frac{v_y - l_r r}{V_x}\right).
+\end{align}
+Here $F_d$ is an external lateral force (side wind, road bank). Xu et al.\ give the cornering stiffnesses as negative numbers because of their sign convention; with our convention $F_y = C\alpha$ the same values are used as positive numbers. The errors with respect to the lane centre line, whose curvature is $\kappa$, are
+\begin{equation}
+\dot e_y = v_y + V_x e_\psi, \qquad \dot e_\psi = r - V_x \kappa .
+\end{equation}
+With the state $x = [v_y\; r\; e_y\; e_\psi]^T$ the model is $\dot x = A x + B_\delta \delta + B_\kappa \kappa + B_d F_d$ with
+\begin{equation}
+A = \begin{bmatrix}
+-\frac{C_f+C_r}{m V_x} & -V_x - \frac{l_f C_f - l_r C_r}{m V_x} & 0 & 0\\
+-\frac{l_f C_f - l_r C_r}{I_z V_x} & -\frac{l_f^2 C_f + l_r^2 C_r}{I_z V_x} & 0 & 0\\
+1 & 0 & 0 & V_x\\
+0 & 1 & 0 & 0
+\end{bmatrix},\quad
+B_\delta = \begin{bmatrix} C_f/m \\ l_f C_f/I_z \\ 0 \\ 0\end{bmatrix},\quad
+B_\kappa = \begin{bmatrix} 0\\0\\0\\-V_x\end{bmatrix},\quad
+B_d = \begin{bmatrix} 1/m\\0\\0\\0\end{bmatrix}.
+\end{equation}
+The lateral acceleration is $a_y = \dot v_y + V_x r$. Table~\ref{tab:veh} lists the parameters.
+
+\begin{table}[H]
+\centering
+\caption{Vehicle parameters.}
+\label{tab:veh}
+\small
+\begin{tabular}{llll}
+\toprule
+Symbol & Meaning & Value & Source \\
+\midrule
+$m$ & vehicle mass & 1270 kg & \cite{xu2024}, Table 1 \\
+$I_z$ & yaw moment of inertia & 1536.7 kg\,m$^2$ & \cite{xu2024} \\
+$l_f$, $l_r$ & CG to front / rear axle & 1.015 m, 1.895 m & \cite{xu2024} \\
+$C_f$, $C_r$ & front / rear axle cornering stiffness & 67\,656, 65\,000 N/rad & \cite{xu2024} \\
+$C_d$, $A$ & drag coefficient, frontal area & 0.31, 2.36 m$^2$ & \cite{mathworks} \\
+$f_r$ & rolling resistance coefficient & 0.0136 & \cite{mathworks} \\
+$r_w$, $\rho$ & wheel radius, air density & 0.3 m, 1.184 kg/m$^3$ & \cite{mathworks} \\
+$t_p$, $t_m$ & pneumatic / mechanical trail & 23 mm, 28 mm & \cite{laws2005} \\
+$i_s$ & steering ratio (wheel to steering wheel) & 16 & assumed (typical passenger car) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Longitudinal dynamics}
+
+The speed of the car follows from Newton's law in the driving direction:
+\begin{equation}
+m \dot V_x = F_t - \tfrac{1}{2}\rho C_d A (V_x + v_w)|V_x + v_w| - f_r m g \tanh(10 V_x) - m g \sin\theta ,
+\end{equation}
+where $F_t$ is the traction force, $v_w$ a headwind speed and $\theta$ the road grade angle. The $\tanh$ function makes the rolling resistance change sign smoothly at standstill. The drag coefficients come from the ``typical medium-sized car'' set of the MathWorks documentation~\cite{mathworks}; the mass is taken from \cite{xu2024}. The resistance forces are computed in a MATLAB Function block.
+
+\subsection{Electric power steering (EPS)}
+
+The column-type EPS model of Yu et al.~\cite{yu2015} consists of the steering column, the assist motor with gear ratio $N$ and the rack. In an autonomous car there is no driver torque, and with a stiff torsion bar the column, the pinion and the motor move together. The armature equation of the DC motor and the mechanics reduced to the motor shaft are
+\begin{align}
+L\frac{di}{dt} &= V_{eps} - R i - K_t \dot\theta_m, \\
+J_{eq}\ddot\theta_m + B_{eq}\dot\theta_m &= K_t i - \tau_{al}, \\
+J_{eq} = J_m + \frac{J_c + M_r R_p^2}{N^2},\qquad B_{eq} &= B_m + \frac{B_c + B_r R_p^2}{N^2},
+\end{align}
+and the front-wheel angle is $\delta = g\,\theta_m$ with $g = 1/(N i_s) = 1/218.4$. The parameters are taken from Table~I of \cite{marouf2011}: $R = 0.37\,\Omega$, $L = 1.5$~mH, $K_t = 0.05$~N\,m/A, $J_m = 4\times10^{-4}$~kg\,m$^2$, $B_m = 3.2\times10^{-3}$, $N = 13.65$, $J_c = 0.04$, $B_c = 0.072$, $M_r = 32$~kg, $B_r = 3820$~N\,s/m, $R_p = 7$~mm. This gives $J_{eq} = 6.23\times10^{-4}$~kg\,m$^2$ and $B_{eq} = 4.59\times10^{-3}$~N\,m\,s/rad. With 12~V the ideal no-load motor speed is $V/K_t \approx 240$~rad/s ($\approx 2290$~rpm), close to the 2500~rpm measured on a real EPS motor by Arifin et al.~\cite{arifin2024}, so the parameter set is realistic.
+
+\paragraph{Self-aligning torque.} The road acts on the steering through the self-aligning moment of the front tyres~\cite{laws2005}. It is converted to a rack force
+\begin{equation}
+F_{rack} = -\frac{(t_p + t_m)\,F_{yf}}{N_L}, \qquad N_L = i_s R_p ,
+\end{equation}
+which is computed in a MATLAB Function block from the vehicle states and applied to the Simscape rack through an ideal force source. For the controller design this effect is linearised: for a slowly turning wheel $F_{yf} \approx C_f\delta$, so the aligning moment acts like a torsional spring on the motor shaft,
+\begin{equation}
+K_{s} = \frac{(t_p + t_m)\,C_f}{i_s^2 N^2} = 0.0723 \text{ N\,m/rad}.
+\end{equation}
+
+\subsection{Traction motor}
+
+No suitable published parameter set was found for the traction motor, so a DC machine was sized from performance targets (top speed above 140~km/h, 0--100~km/h in about 12~s): $V = 300$~V, $R = 0.3\,\Omega$, $L = 0.5$~mH, $K_t = 0.2$~N\,m/A, $J = 0.05$~kg\,m$^2$, $B = 0.01$~N\,m\,s/rad, reduction ratio $G = 9$, current limit 600~A. The calculation is documented in the parameter file \texttt{drive\_prm.m}. The motor shaft speed is tied to the vehicle speed by $\omega_m = G V_x / r_w$ and the traction force is $F_t = G\,T_m/r_w$.
+
+\subsection{Road and target speed}
+
+The test road is 750~m long: 200~m straight, a 50~m clothoid transition, a 150~m arc with $R = 150$~m, a 50~m transition and 300~m straight (Fig.~\ref{fig:road}). The target speed uses the largest curvature seen between the car and a point 100~m ahead,
+\begin{equation}
+\kappa_{eff}(s) = \max\big(|\kappa(s)|, |\kappa(s + 100\,\text{m})|\big), \qquad
+v_{target} = \min\left(v_{set}, \sqrt{\frac{a_{max}}{\kappa_{eff}}}\right),
+\end{equation}
+with $v_{set} = 25$~m/s and $a_{max} = 2$~m/s$^2$ (about $0.2\,g$). In the curve this gives $\sqrt{2\cdot150} = 17.32$~m/s. A rate limiter allows the target speed to increase by at most 1.5~m/s$^2$; decreases are not limited.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering\fig[\textwidth]{D2_road.png}\caption{Road curvature.}\label{fig:road}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\centering\fig[\textwidth]{D3_speed_rule.png}\caption{Target speed from the speed rule.}\end{subfigure}
+\caption{Road profile and curvature-based target speed.}
+\end{figure}
+
+%======================================================================
+\section{Transfer Functions and Open-Loop Analysis}
+
+\subsection{Vehicle}
+
+At $V_x = 20$~m/s the transfer functions from the wheel angle are
+\begin{align}
+G_r(s) = \frac{r(s)}{\delta(s)} &= \frac{44.69\,s + 327.9}{s^2 + 15.09\,s + 83.17}, \\
+G_{e_y}(s) = \frac{e_y(s)}{\delta(s)} &= \frac{53.27\,s^2 + 621.3\,s + 6557}{s^2\,(s^2 + 15.09\,s + 83.17)}, \qquad
+G_{e_\psi}(s) = \frac{e_\psi(s)}{\delta(s)} = \frac{44.69\,s + 327.9}{s\,(s^2 + 15.09\,s + 83.17)} .
+\end{align}
+The yaw dynamics have the poles $-7.54 \pm 5.13j$ (natural frequency 9.12~rad/s, damping 0.83) and a zero at $-7.34$. The steady-state yaw-rate gain is $r_{ss}/\delta = 3.94$~1/s, which agrees with the formula $V_x/(L + K_{us}V_x^2)$ for the understeer gradient $K_{us} = \frac{m}{L}\left(\frac{l_r}{C_f} - \frac{l_f}{C_r}\right) = 5.41\times10^{-3}$~rad/(m/s$^2$). The car is understeering with a characteristic speed of $\sqrt{L/K_{us}} = 23.2$~m/s.
+
+The lateral error has a \textbf{double integrator}: a constant wheel angle gives a constant yaw rate, the heading error grows linearly and the lateral deviation quadratically. The open-loop plant from $\delta$ to $e_y$ is therefore not stable (two poles at the origin), and a pure proportional feedback of $e_y$ cannot stabilise it with a good margin (Section~\ref{sec:outer}).
+
+Figure~\ref{fig:a1} shows the response to a $1^\circ$ step of the wheel angle and the Bode diagram of $G_r$ at three speeds. At higher speed the yaw response becomes less damped and the steady gain changes, which is why all designs in this report are done at the operating speed of 20~m/s and then checked on the full nonlinear-speed model.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering\fig[\textwidth]{A1_step.png}\caption{$1^\circ$ steering step, 20 m/s.}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\centering\fig[\textwidth]{A1_bode.png}\caption{Bode of $G_r(s)$ at 10, 20, 30 m/s.}\end{subfigure}
+\caption{Open-loop vehicle analysis. The simulated steady yaw rate (0.0688 rad/s for $1^\circ$) matches the formula.}
+\label{fig:a1}
+\end{figure}
+
+\subsection{EPS actuator}
+
+Eliminating the current from the EPS equations gives the transfer function from motor voltage to wheel angle:
+\begin{equation}
+G_{eps}(s) = \frac{\delta(s)}{V_{eps}(s)} = \frac{g K_t}{(Ls + R)(J_{eq}s^2 + B_{eq}s + K_s) + K_t^2 s}
+= \frac{244.9}{s^3 + 254.0\,s^2 + 4608\,s + 28\,637}\ \text{[rad/V]}.
+\end{equation}
+Its poles are $-234.9$ (electrical) and $-9.55 \pm 5.54j$ (mechanical with the aligning spring). The DC gain is $0.490^\circ$/V, so even the full 12~V can hold at most $5.9^\circ$ against the aligning torque. Figure~\ref{fig:eps} compares the derived transfer function with the Simscape model for a 1~V step: the largest difference is $0.0016^\circ$, so the hand derivation and the physical model agree.
+
+\begin{figure}[H]
+\centering
+\fig[0.6\textwidth]{B1_eps_tf.png}
+\caption{EPS: Simscape model and derived transfer function for a 1~V step.}
+\label{fig:eps}
+\end{figure}
+
+%======================================================================
+\section{Simulink and Simscape Implementation}
+
+The models are built step by step and each part is tested alone before it is connected:
+\begin{itemize}
+  \item \texttt{A1\_bicycle.slx}, \texttt{A2\_longitudinal.slx}, \texttt{A\_vehicle.slx}: lateral, longitudinal and combined vehicle model.
+  \item \texttt{B1\_eps.slx}: EPS in Simscape Foundation library: Controlled Voltage Source, Resistor, Inductor, Rotational Electromechanical Converter, Inertia, Rotational Damper, Gear Box (motor gear), steering column inertia, Wheel and Axle (pinion and rack), Translational Damper and Mass (rack), current and angle sensors.
+  \item \texttt{B2\_drive.slx}: traction motor in Simscape (same electrical elements, an Ideal Angular Velocity Source driven by the vehicle speed and an Ideal Torque Sensor that gives the traction torque). Fig.~\ref{fig:b2}.
+  \item \texttt{main.slx}: complete plant: EPS + traction motor + vehicle. The aligning torque closes the physical loop between the vehicle and the steering. Fig.~\ref{fig:main}.
+  \item \texttt{C3\_cascade.slx}: steering cascade, compared with an ideal inner loop.
+  \item \texttt{D4\_full.slx}: complete closed-loop system used for all scenario tests.
+\end{itemize}
+
+\paragraph{MATLAB Function blocks.} Following the project rules, all equations that are more than a gain or a sum are written in MATLAB Function blocks:
+(1) \texttt{direnc}: aerodynamic, rolling and grade resistance;
+(2) \texttt{hizalama}: self-aligning rack force from the tyre force;
+(3) \texttt{hiz\_kurali}: curvature-based target speed;
+(4) \texttt{ileri\_besleme}: curvature feedforward wheel angle (Section~\ref{sec:ff}).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering\fig[\textwidth]{B2_drive_50V.png}\caption{Traction motor, 50 V from standstill.}\label{fig:b2}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\centering\fig[\textwidth]{main_open_loop.png}\caption{Full plant, 1 V EPS step at 20 m/s.}\label{fig:main}\end{subfigure}
+\caption{Open-loop tests of the Simscape actuators. Speed after 30 s: 6.007 m/s; wheel angle at 20 m/s: $0.5085^\circ$, both equal to the independently computed values.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fig[\textwidth]{model_B1_eps.png}
+\caption{Simscape model of the EPS actuator (\texttt{B1\_eps.slx}): DC motor, motor gear, steering column, pinion--rack and sensors.}
+\label{fig:modeleps}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fig[0.8\textwidth]{model_cekis_motoru.png}
+\caption{Simscape traction motor subsystem (\texttt{cekis\_motoru}): DC motor driven by the vehicle speed through an ideal angular velocity source; the measured torque gives the traction force.}
+\label{fig:modeldrive}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fig[\textwidth]{model_D4_full.png}
+\caption{Top level of the complete closed-loop Simulink model \texttt{D4\_full.slx}.}
+\label{fig:model}
+\end{figure}
+
+Block and signal names in the Simulink files are in Turkish. Table~\ref{tab:names} gives the translations of the names that appear in the models and scripts.
+
+\begin{table}[H]
+\centering
+\caption{Translation of Turkish block and signal names.}
+\label{tab:names}
+\footnotesize
+\begin{tabular}{llll}
+\toprule
+Name & Meaning & Name & Meaning \\
+\midrule
+\texttt{cekis\_motoru} & traction motor & \texttt{direnc} & driving resistance \\
+\texttt{hizalama} & self-aligning force & \texttt{hiz\_kurali} & speed rule \\
+\texttt{hiz\_sinirlayici} & target-speed rate limiter & \texttt{hiz\_hatasi} & speed error \\
+\texttt{hiz\_PI} & speed PI controller & \texttt{u\_gaz} & traction motor voltage \\
+\texttt{ileri\_besleme} & curvature feedforward & \texttt{dis\_PD} & outer-loop PD \\
+\texttt{ic\_PID} & inner-loop PID & \texttt{kappa\_yol / kappa\_ileri} & curvature here / ahead \\
+\texttt{s\_ileri} & look-ahead position & \texttt{eksi} & sign change ($-1$) \\
+\texttt{x\_ayir} & state demux & \texttt{filtre\_ey / filtre\_epsi} & measurement filters \\
+\texttt{gur\_ey, gur\_epsi, gur\_v} & noise sources & \texttt{ey\_sicrama} & sensor jump on $e_y$ \\
+\texttt{egim}, \texttt{v\_ruzgar} & road grade, headwind & \texttt{ff\_acik} & feedforward on/off \\
+\texttt{V\_komut} & voltage command & \texttt{yol} & road \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Controller Design}
+
+\subsection{Control architecture}
+
+Figure~\ref{fig:arch} shows the complete control structure. The steering control is a cascade: the outer loop is about ten times slower than the inner loop, so the inner loop can be designed first on the EPS model alone and then treated as almost ideal ($\delta \approx \delta_{ref}$) when the outer loop is designed.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex, node distance=0.6cm and 0.7cm, every node/.style={font=\small},
+  blk/.style={draw, rounded corners=2pt, minimum height=0.9cm, minimum width=1.6cm, align=center},
+  sum/.style={draw, circle, inner sep=1.5pt}]
+\node[blk] (rule) {speed\\rule};
+\node[blk, right=of rule] (rl) {rate\\limiter};
+\node[sum, right=of rl] (s1) {};
+\node[blk, right=of s1] (pi) {speed PI};
+\node[blk, right=of pi] (tm) {traction\\motor};
+\node[blk, right=1.1cm of tm, minimum height=3.2cm, yshift=-1.15cm] (veh) {vehicle\\(bicycle +\\longitudinal)};
+\node[blk, below=1.4cm of rule] (ff) {curvature\\feedforward};
+\node[blk, below=0.6cm of ff] (el) {$e_L = e_y$\\$+ L_a e_\psi$};
+\node[blk, right=of el] (pd) {outer PD};
+\node[sum, right=of pd] (s2) {};
+\node[sum, right=0.5cm of s2] (s3) {};
+\node[blk, right=0.5cm of s3] (pid) {inner\\2DOF PID};
+\node[blk, right=of pid] (eps) {EPS\\(Simscape)};
+\draw[->] ($(rule.west)+(-0.8,0)$) node[left]{$\kappa$} -- (rule);
+\draw[->] (rule) -- (rl); \draw[->] (rl) -- node[above]{$v_t$} (s1);
+\draw[->] (s1) -- (pi); \draw[->] (pi) -- node[above]{$u$} (tm);
+\draw[->] (tm) -- node[above]{$F_t$} (tm -| veh.west);
+\draw[->] (eps) -- node[above]{$\delta$} (eps -| veh.west);
+\draw[->] (el) -- node[above]{$-e_L$} (pd); \draw[->] (pd) -- (s2);
+\draw[->] (ff) -| (s2);
+\draw[->] (s2) -- node[above]{$\delta_{ref}$} (s3);
+\draw[->] (s3) -- (pid); \draw[->] (pid) -- node[above]{$V_{eps}$} (eps);
+\draw[->] (eps.south) -- ++(0,-0.4) -| node[pos=0.8, right]{$-$} (s3.south);
+\draw[->] ($(veh.east)+(0,0.8)$) -- ++(0.5,0) |- ($(s1.north)+(0,0.6)$) node[pos=0.95,above]{$V_x$} -- (s1.north);
+\node at ($(s1)+(-0.25,0.3)$) {$-$};
+\draw[->] ($(veh.east)+(0,-0.8)$) -- ++(0.5,0) |- ($(el.south)+(0,-0.5)$) node[pos=0.95,below]{$e_y, e_\psi$} -- (el.south);
+\draw[->] ($(ff.west)+(-0.8,0)$) node[left]{$\kappa$} -- (ff);
+\end{tikzpicture}
+\caption{Control architecture: speed loop (top) and cascade steering control with curvature feedforward (bottom).}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Inner loop: wheel-angle control}
+
+\paragraph{Controller structure.} The plant $G_{eps}(s)$ is type 0 with a slow, lightly damped mechanical pole pair. A PID controller gives zero steady-state error and two zeros that can pull the root locus to the left. To avoid a large voltage spike at a step of the reference, a two-degree-of-freedom PID is used with set-point weights $b = 1$ (proportional) and $c = 0$ (the derivative acts only on the measured angle):
+\begin{equation}
+V_{eps} = K_p(\delta_{ref} - \delta) + \frac{K_i}{s}(\delta_{ref} - \delta) - K_d\frac{N s}{s + N}\,\delta,
+\end{equation}
+with derivative filter $N = 100$~rad/s, output limits $\pm 12$~V and clamping anti-windup.
+
+\paragraph{Root-locus design.} The two PID zeros were placed at $s = -4$ and $s = -30$, i.e.\ $K_p = K_d(4 + 30)$ and $K_i = 120\,K_d$. With these zeros the root locus of the dominant branch passes through the region $\zeta \approx 0.7$ (Fig.~\ref{fig:c1}a). The gain $K_d$ was chosen from a table of candidates (Table~\ref{tab:kd}) that also contains the worst case of 16 combinations of $\pm 10\%$ changes of $K_t$, $R$, $J_{eq}$ and $K_s$. $K_d = 17$ is the fastest candidate whose worst case still settles well below 0.5~s with less than 10\% overshoot:
+\begin{equation}
+K_p = 578~\text{V/rad},\qquad K_i = 2040~\text{V/(rad\,s)},\qquad K_d = 17~\text{V\,s/rad}.
+\end{equation}
+The closed-loop poles are $-249.4$, $-55.1$, $-22.97 \pm 22.45j$ ($\zeta = 0.715$) and $-3.52$. Because the derivative acts only on the measurement, the reference-to-angle transfer function has the zero $-K_i/K_p = -3.53$, which almost cancels the slow pole at $-3.52$; this pole therefore adds only a very small slow tail.
+
+\begin{table}[H]
+\centering
+\caption{Inner-loop gain candidates ($1^\circ$ step; ``robust'' = worst of 16 cases with $\pm10\%$ $K_t$, $R$, $J_{eq}$, $K_s$).}
+\label{tab:kd}
+\begin{tabular}{cccccc|ccc}
+\toprule
+$K_d$ & $\zeta$ & $\omega_n$ (rad/s) & OS (\%) & $t_s$ (s) & $|V|_{max}$ (V) & rob.\ OS (\%) & rob.\ $t_s$ (s) & rob.\ $|V|_{max}$ \\
+\midrule
+14 & 0.701 & 27.3 & 1.96 & 0.135 & 8.40 & 6.8 & 0.631 & 8.41 \\
+15 & 0.706 & 28.8 & 2.42 & 0.190 & 9.00 & 7.4 & 0.573 & 9.01 \\
+16 & 0.711 & 30.4 & 2.78 & 0.192 & 9.59 & 8.0 & 0.516 & 9.61 \\
+\textbf{17} & 0.715 & 32.1 & 3.05 & 0.192 & 10.19 & 8.4 & 0.466 & 10.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a $1^\circ$ step the overshoot is 3.05\%, the settling time 0.192~s and the largest voltage 10.2~V, so all inner-loop specifications are met (Fig.~\ref{fig:c1}b). The closed-loop bandwidth is 28.7~rad/s (4.6~Hz) without a resonance peak; the loop has a gain margin of 22.0~dB and a phase margin of $60.5^\circ$ (Fig.~\ref{fig:c1bode}). The bandwidth sets the upper limit of the outer loop: to treat the inner loop as ideal, the outer crossover frequency should stay below $\omega_b/5 = 5.7$~rad/s.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering\fig[\textwidth]{C1_rlocus.png}\caption{Root locus with PID zeros at $-4$ and $-30$.}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\centering\fig[\textwidth]{C1_inner.png}\caption{$1^\circ$ step response and voltage.}\end{subfigure}
+\caption{Inner-loop design.}
+\label{fig:c1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\fig[0.65\textwidth]{C1_inner_bode.png}
+\caption{Inner loop: open-loop margins and closed-loop bandwidth.}
+\label{fig:c1bode}
+\end{figure}
+
+\subsection{Outer loop: lateral control}
+\label{sec:outer}
+
+\paragraph{Look-ahead error.} Because of the double integrator, feeding back $e_y$ alone gives poor phase: with ideal inner loop and proportional control tuned for a 5~rad/s crossover the phase margin is $-21.6^\circ$ and the closed loop is unstable. A driver does not look at the position of the car but at a point ahead of it. We use the look-ahead error at distance $L_a$,
+\begin{equation}
+e_L = e_y + L_a e_\psi ,
+\end{equation}
+which adds the heading error, i.e.\ a derivative-like term, and moves the open-loop zeros of $\delta \to e_L$ to the left. Table~\ref{tab:la} shows the effect of $L_a$ with a proportional controller. $L_a = 13$~m (0.65~s ahead at 20~m/s) gives a phase margin of $58.6^\circ$; larger values add little margin but make the response slower and more sensitive to measurement noise on $e_\psi$. Fig.~\ref{fig:c2} shows the root locus for $L_a = 0$ and $L_a = 13$~m together with the Bode and Nyquist plots.
+
+\begin{table}[H]
+\centering
+\caption{Effect of the look-ahead distance (P control, 5 rad/s crossover, ideal inner loop).}
+\label{tab:la}
+\begin{tabular}{cccc}
+\toprule
+$L_a$ (m) & zeros of $\delta \to e_L$ & phase margin & closed loop \\
+\midrule
+0 & $-5.83 \pm 9.44j$ & $-21.6^\circ$ & unstable \\
+5 & $-4.09 \pm 2.65j$ & $39.5^\circ$ & stable \\
+10 & $-2.45$, $-5.34$ & $54.6^\circ$ & stable \\
+\textbf{13} & $-1.73$, $-5.97$ & $58.6^\circ$ & stable \\
+15 & $-1.46$, $-6.19$ & $60.2^\circ$ & stable \\
+20 & $-1.06$, $-6.52$ & $63.1^\circ$ & stable \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering\fig[\textwidth]{C2_rlocus.png}\caption{Root locus, $L_a = 0$ and $13$ m.}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\centering\fig[\textwidth]{C2_outer_analysis.png}\caption{Bode and Nyquist, $L_a = 13$ m.}\end{subfigure}
+\caption{Outer-loop open-loop analysis.}
+\label{fig:c2}
+\end{figure}
+
+\paragraph{PD controller.} With the \emph{real} inner loop the proportional controller has only $42.5^\circ$ phase margin, because the inner loop adds phase lag near the crossover. A small derivative term recovers the margin (Table~\ref{tab:kdo}). The controller is
+\begin{equation}
+\delta_{ref,fb} = -\left(K_{p,o} + K_{d,o}\frac{N_o s}{s + N_o}\right) e_L, \qquad
+K_{p,o} = 0.09~\text{rad/m},\ K_{d,o} = 0.006~\text{rad\,s/m},\ N_o = 100~\text{rad/s}.
+\end{equation}
+An integral term was not used: the double integrator of the plant already removes the steady-state error for a constant reference, and in our tests an integrator pushed the settling time of the 0.5~m offset test above 2~s. The price is a steady error under a constant lateral force (Section~\ref{sec:dist}).
+
+\begin{table}[H]
+\centering
+\caption{Outer-loop margins with the real inner loop ($L_a = 13$~m, $K_{p,o} = 0.09$).}
+\label{tab:kdo}
+\begin{tabular}{cccc}
+\toprule
+$K_{d,o}$ & phase margin & gain margin & crossover (rad/s) \\
+\midrule
+0 & $42.5^\circ$ & 9.1 dB & 4.91 \\
+0.003 & $51.4^\circ$ & 12.5 dB & 5.02 \\
+\textbf{0.006} & $59.8^\circ$ & 13.1 dB & 5.29 \\
+0.009 & $67.3^\circ$ & 12.0 dB & 5.80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With $K_{d,o} = 0.006$ the margins are PM $= 59.8^\circ$ and GM $= 13.1$~dB (at 19.7~rad/s), and the crossover 5.29~rad/s is below the 5.7~rad/s limit. $K_{d,o} = 0.009$ would give more phase margin, but its crossover (5.80~rad/s) is above this limit. With an ideal inner loop the phase margin would be $77.2^\circ$; the difference is the price of the finite inner bandwidth. (MATLAB's \texttt{margin} reports an infinite or zero gain margin here because of the two poles at the origin; the margins were therefore computed with \texttt{allmargin} for $\omega > 0$.)
+
+\begin{figure}[H]
+\centering
+\fig[0.65\textwidth]{C2_outer_bode.png}
+\caption{Outer-loop Bode plot with the chosen PD controller.}
+\end{figure}
+
+\subsection{Cascade check}
+
+The two loops were connected in \texttt{C3\_cascade.slx}, once with the real inner loop and once with an ideal one ($\delta = \delta_{ref}$). For a 0.5~m initial offset at 20~m/s the real cascade settles in 1.68~s with 1.3\% overshoot; the ideal one settles in 1.62~s (Fig.~\ref{fig:c3}). The inner loop costs only 0.06~s, which confirms the time-scale separation. The EPS voltage reaches the 12~V limit briefly at the start, where the clamping anti-windup of the PID is active.
+
+\begin{figure}[H]
+\centering
+\fig[0.65\textwidth]{C3_cascade.png}
+\caption{Cascade steering control: real and ideal inner loop, 0.5 m initial offset.}
+\label{fig:c3}
+\end{figure}
+
+\subsection{Curvature feedforward}
+\label{sec:ff}
+
+In a curve the car needs a constant wheel angle. A feedback-only controller can produce it only from a non-zero error, so without feedforward the car runs 0.36~m off the lane centre in the $R = 150$~m curve. The feedforward computes the steady-state wheel angle of the bicycle model for the current curvature: with $\dot v_y = \dot r = 0$ and $r = V_x\kappa$, the first two rows of the state equation give $v_y$ and $\delta_{ss}$. Since the PD controller still sees a steady heading error $e_{\psi,ss} = -v_y/V_x$ through $e_L$, its contribution is compensated as well:
+\begin{equation}
+\delta_{ff} = \delta_{ss}(\kappa, V_x) + K_{p,o} L_a\, e_{\psi,ss}(\kappa, V_x).
+\end{equation}
+This is computed online in the MATLAB Function block \texttt{ileri\_besleme} with the current speed, so it is valid at every speed.
+
+\subsection{Speed control}
+
+The longitudinal dynamics around 20~m/s, including the traction motor, are of first order:
+\begin{equation}
+\frac{V_x(s)}{u(s)} = \frac{a}{M s + b}, \qquad M = m + J\left(\frac{G}{r_w}\right)^2,\quad a = \frac{G K_t}{r_w R},
+\end{equation}
+where $b$ collects the linearised drag, rolling resistance and motor back-EMF damping. A PI controller $C(s) = K_p + K_i/s$ was designed by pole--zero cancellation: placing the PI zero at the plant pole ($K_i/K_p = b/M$) and choosing $K_p = M\omega_c/a$ gives the loop $L(s) = \omega_c/s$ and a first-order closed loop with time constant $1/\omega_c$. The bandwidth $\omega_c = 0.45$~rad/s was chosen so that a 5~m/s speed step does not exceed the 600~A current limit. This gives $K_p = 29.59$~V/(m/s) and $K_i = 3.29$~V/m. The output is limited to $\pm 300$~V with clamping anti-windup. For a 20$\to$25~m/s step the settling time is 8.92~s with no overshoot and a peak current of 578~A; the Simscape model and the linear model give the same response (Fig.~\ref{fig:d1}).
+
+\begin{figure}[H]
+\centering
+\fig[0.6\textwidth]{D1_speed.png}
+\caption{Speed PI: 20$\to$25 m/s step, Simscape model and linear model.}
+\label{fig:d1}
+\end{figure}
+
+%======================================================================
+\section{Closed-Loop Results}
+
+All results in this and the following sections are obtained with the complete model \texttt{D4\_full.slx}: Simscape EPS and traction motor, nonlinear-speed vehicle, all controllers. Scenarios are set up with \texttt{Simulink.SimulationInput}, so the model file itself is not changed between tests.
+
+\subsection{Full scenario: curved road with automatic speed}
+
+Figure~\ref{fig:d4} shows the 750~m road driven with $v_{set} = 25$~m/s. The car starts to slow down about 75~m before the curve and drives through the curve at 17.33~m/s. The lateral acceleration reaches 2.19~m/s$^2$ at the curve entry, about 10\% above $a_{max}$ for a short time, because the speed loop needs some seconds to follow the target; inside the curve $a_y = a_{max}$. With the curvature feedforward the largest lateral deviation is 0.010~m; without it, 0.36~m. The wheel angle stays below $1.84^\circ$, the EPS voltage below 3.3~V and the traction current between $-442$ and $578$~A. The whole road is completed in 35.6~s.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering\fig[\textwidth]{D4_full.png}\caption{Signals against time.}\label{fig:d4}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\centering\fig[\textwidth]{E3_curve.png}\caption{Scenario 3: signals against distance.}\label{fig:e3}\end{subfigure}
+\caption{Curved road with curvature-based speed control.}
+\end{figure}
+
+\subsection{Scenario 1: initial lateral offset}
+
+The car starts 0.5~m left of the lane centre at a constant 20~m/s. The full model settles in 1.68~s with 1.4\% overshoot (Fig.~\ref{fig:e1}), the same as the simplified cascade model of Fig.~\ref{fig:c3}. The first steering action is to the right, as expected.
+
+\begin{figure}[H]
+\centering
+\fig[0.62\textwidth]{E1_offset.png}
+\caption{Scenario 1: 0.5 m initial offset, full model.}
+\label{fig:e1}
+\end{figure}
+
+\subsection{Scenario 2: lane change}
+
+A 3.5~m lane change over 60~m at 20~m/s is given to the controller as a fifth-order polynomial path, i.e.\ as an S-shaped road curvature with $\kappa_{max} = 0.0056$~1/m. With feedforward the largest deviation from the path is 0.042~m, the lateral acceleration peaks at 2.44~m/s$^2$ ($0.25\,g$, below the $0.3\,g$ limit) and the lateral position after 12~s is 3.500~m (Fig.~\ref{fig:e2}). Without feedforward the deviation grows to 0.28~m.
+
+\begin{figure}[H]
+\centering
+\fig[0.62\textwidth]{E2_lanechange.png}
+\caption{Scenario 2: 3.5 m lane change at 20 m/s.}
+\label{fig:e2}
+\end{figure}
+
+%======================================================================
+\section{Parameter Uncertainty ($\pm 10\%$)}
+
+Seven parameters were changed one at a time by $\pm 10\%$: the vehicle mass $m$, yaw inertia $I_z$, cornering stiffnesses $C_f$ and $C_r$, and the EPS motor resistance $R$, torque constant $K_t$ and the steering inertias $J$ ($J_m$, $J_c$ and $M_r$ changed together). Two combined worst cases were added. The controllers and the feedforward use the nominal values in all cases. Scenarios 1 and 3 were repeated for each of the 17 cases (Table~\ref{tab:unc}, Fig.~\ref{fig:e4}).
+
+\begin{table}[H]
+\centering
+\caption{Closed-loop results with $\pm 10\%$ parameter changes.}
+\label{tab:unc}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Scenario 1 (0.5 m offset)} & \multicolumn{2}{c}{Scenario 3 (curve)} \\
+Case & settling (s) & overshoot (\%) & max $|e_y|$ (m) & max $a_y$ (m/s$^2$) \\
+\midrule
+nominal & 1.68 & 1.4 & 0.010 & 2.19 \\
+$m$ $-10\%$ / $+10\%$ & 1.74 / \textbf{2.41} & 0.7 / 2.2 & 0.032 / 0.036 & 2.17 / 2.23 \\
+$I_z$ $-10\%$ / $+10\%$ & 1.68 / 1.67 & 1.4 / 1.3 & 0.010 / 0.011 & 2.19 / 2.20 \\
+$C_f$ $-10\%$ / $+10\%$ & \textbf{2.41} / 1.72 & 2.2 / 0.8 & 0.035 / 0.028 & 2.20 / 2.19 \\
+$C_r$ $-10\%$ / $+10\%$ & 1.66 / 1.69 & 1.5 / 1.3 & 0.012 / 0.010 & 2.20 / 2.19 \\
+$R$ $-10\%$ / $+10\%$ & 1.68 / 1.67 & 1.4 / 1.3 & 0.010 / 0.011 & 2.19 / 2.20 \\
+$K_t$ $-10\%$ / $+10\%$ & 1.67 / 1.68 & 1.4 / 1.4 & 0.011 / 0.010 & 2.20 / 2.19 \\
+$J$ $-10\%$ / $+10\%$ & 1.67 / 1.68 & 1.4 / 1.4 & 0.010 / 0.010 & 2.19 / 2.20 \\
+$m$ $+10\%$, $C_f$ $-10\%$ & \textbf{2.69} & 3.1 & 0.068 & 2.23 \\
+$m$ $-10\%$, $C_f$ $+10\%$ & 1.79 & 0.3 & 0.054 & 2.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\fig[0.75\textwidth]{E4_uncertainty.png}
+\caption{Scenario 1 and 3 responses for all 17 parameter cases (blue: nominal).}
+\label{fig:e4}
+\end{figure}
+
+\paragraph{Discussion.} The system stays stable in every case, the overshoot never exceeds 3.1\% and the deviation in the curve stays below 0.07~m. The EPS parameters have almost no effect: the inner loop is fast and has a large margin, so its small changes are hidden from the outer loop. The vehicle mass and the front cornering stiffness matter most. A heavier car or a softer front tyre makes the yaw response slower and less steering-sensitive (larger understeer gradient). The overshoot is still small, but it crosses the narrow $\pm 1$~cm band, so the settling time rises to 2.4~s, and to 2.7~s when both effects add up. These three cases do not meet the 2~s specification. In the curve the error grows mainly because the feedforward, which uses nominal parameters, no longer gives exactly the right steady wheel angle; the PD controller corrects the rest. If tighter robustness were needed, the feedforward could be adapted with an estimate of the understeer gradient, or a small outer integral could be added at the cost of a slower offset response.
+
+%======================================================================
+\section{Disturbances}
+\label{sec:dist}
+
+Disturbances were added to both loops on a straight road at 20~m/s (Fig.~\ref{fig:e5}, Table~\ref{tab:dist}): an input disturbance on the speed loop (5\% uphill grade, 5~m/s headwind), input disturbances on the steering loop (constant 1000~N side wind force, $3^\circ$ road bank) and an output disturbance (a 0.2~m jump of the $e_y$ measurement at $t = 1$~s).
+
+\begin{table}[H]
+\centering
+\caption{Disturbance responses.}
+\label{tab:dist}
+\begin{tabular}{lp{9cm}}
+\toprule
+Disturbance & Result \\
+\midrule
+5\% uphill grade & speed drops to 19.34 m/s at 4.1 s, back within 0.1 m/s after 23.7 s, $u_{drive} \le 177$ V \\
+5 m/s headwind & speed drops to 19.90 m/s, back within 0.1 m/s after 5.4 s \\
+1000 N side wind & $e_y$ peaks at 0.120 m, stays at 0.117 m, $|\delta| \le 0.36^\circ$ \\
+$3^\circ$ road bank & $e_y$ settles at $-0.076$ m \\
+0.2 m $e_y$ sensor jump & the car moves to $e_y = -0.20$ m within about 1.6 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\fig[0.7\textwidth]{E5_disturbance.png}
+\caption{Disturbance responses: speed loop (top) and steering loop (bottom).}
+\label{fig:e5}
+\end{figure}
+
+\paragraph{Discussion.} The speed loop rejects both disturbances completely thanks to the integral action; the grade needs about 24~s because the PI was deliberately kept slow to respect the current limit. In the steering loop a \emph{constant} lateral force leaves a steady deviation (0.12~m for 1000~N). The plant integrators are located after the disturbance input, so they do not remove it, and the outer PD has no integral. A steady wheel angle is needed to balance the force, and the PD can only produce it from a non-zero error. The deviation stays well inside the lane, but it shows the trade-off of not using an outer integral (Section~\ref{sec:outer}). The sensor jump is an output disturbance: the controller trusts the measurement and moves the real car by 0.2~m. A wrong measurement cannot be detected by feedback alone; this motivates sensor fusion or state estimation (e.g.\ a Kalman filter) in a real system.
+
+%======================================================================
+\section{Measurement Noise and Noise Attenuation}
+
+\subsection{Sensitivity functions}
+
+The noise and disturbance behaviour of the outer loop follows from the sensitivity $S = 1/(1+L)$ and the complementary sensitivity $T = L/(1+L)$ (Fig.~\ref{fig:e7}). $\|S\|_\infty = 1.49$ (3.5~dB at 12~rad/s) and $\|T\|_\infty = 1.24$ (1.9~dB at 2.2~rad/s); $\|S\|_\infty < 2$ is a common robustness rule and corresponds to a guaranteed distance of $1/\|S\|_\infty = 0.67$ of the Nyquist curve from the critical point. At low frequency $|S|$ falls with 40~dB/decade ($-57$~dB at 0.1~rad/s) because of the double integrator, so slow disturbances in the error are strongly attenuated. The bandwidth of $T$ is 11.2~rad/s; above it $|T|$ falls quickly ($-32$~dB at 50~rad/s), so fast measurement noise reaches the steering only weakly.
+
+\begin{figure}[H]
+\centering
+\fig[0.65\textwidth]{E7_ST.png}
+\caption{Sensitivity and complementary sensitivity of the outer loop.}
+\label{fig:e7}
+\end{figure}
+
+\subsection{Noise simulation and measurement filter}
+
+White noise with standard deviation 0.02~m on $e_y$ and 0.002~rad on $e_\psi$ (band-limited, 0.01~s sample time) was added to the measurements. The derivative action of the outer PD and the look-ahead gain amplify this noise: without filtering the EPS voltage jumps between the $\pm 12$~V limits (RMS 7.3~V), which would heat the motor and wear the steering. A first-order low-pass filter $1/(\tau_f s + 1)$ with $\tau_f = 0.04$~s (corner 25~rad/s, about five times the outer crossover) was added to both measurements. It reduces the voltage RMS to 2.1~V and the lateral error RMS from 10.2~mm to 1.7~mm (Fig.~\ref{fig:e6}, Table~\ref{tab:noise}). The filter adds phase lag: the phase margin drops from $59.8^\circ$ to $48.3^\circ$ and the gain margin from 13.1 to 9.1~dB, still above the specifications. A slower filter ($\tau_f = 0.08$~s) would reduce the phase margin to about $39^\circ$, below the limit, so 0.04~s is a reasonable compromise. Noise of 0.1~m/s on the speed measurement causes only 3.0~V RMS variation of the 146~V traction voltage and 3~mm/s speed variation.
+
+\begin{table}[H]
+\centering
+\caption{Measurement noise, RMS values after the first second.}
+\label{tab:noise}
+\begin{tabular}{lccc}
+\toprule
+& $e_y$ (mm) & $\delta$ (deg) & $V_{eps}$ (V) \\
+\midrule
+no filter & 10.2 & 0.126 & 7.32 (saturating) \\
+filter $\tau_f = 0.04$ s & 1.7 & 0.072 & 2.11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\fig[0.7\textwidth]{E6_noise.png}
+\caption{Measurement noise with and without the low-pass filter (top, middle) and speed sensor noise (bottom).}
+\label{fig:e6}
+\end{figure}
+
+%======================================================================
+\section{Conclusion}
+
+An autonomous electric vehicle with lane keeping and curvature-based speed control was modelled, analysed and controlled. The vehicle model is based on the literature, and both electric actuators are physical Simscape models whose responses agree with the derived transfer functions. The steering is controlled by a cascade of a two-degree-of-freedom PID for the wheel angle (designed with the root locus) and a look-ahead PD for the lateral error (designed with Bode and Nyquist margins), extended by a curvature feedforward. The speed is controlled by a PI controller that follows a target speed computed from the road curvature ahead.
+
+\begin{table}[H]
+\centering
+\caption{Specifications and results.}
+\begin{tabular}{lll}
+\toprule
+Specification & Required & Result \\
+\midrule
+Inner loop, $1^\circ$ step & OS $\le 10\%$, $t_s \le 0.5$ s & 3.05\%, 0.19 s \\
+Outer loop, 0.5 m offset & OS $\le 10\%$, $t_s \le 2$ s & 1.4\%, 1.68 s \\
+Outer loop margins & GM $\ge 6$ dB, PM $\ge 45^\circ$ & 13.1 dB, $59.8^\circ$ ($48.3^\circ$ with filter) \\
+Curve, R = 150 m & $|e_y| < 0.1$ m & 0.010 m \\
+Lane change 3.5 m & $a_y \le 0.3\,g$ & $0.25\,g$, $|e_y| = 0.042$ m \\
+Speed step & small overshoot, $i \le 600$ A & 0\%, 578 A \\
+$\pm 10\%$ parameters & stable, specs & stable; $t_s$ up to 2.69 s in 3 of 17 cases \\
+Robustness & $\|S\|_\infty < 2$ & 1.49 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The main observations are: (i) the look-ahead distance is what makes simple feedback of the lateral error possible at all; (ii) the curvature feedforward reduces the error in curves by a factor of about 35; (iii) slowing down before the curve keeps the lateral acceleration near the comfort limit; (iv) the missing outer integral is the main weakness, visible as a steady deviation under constant side forces and as a sensitivity to the vehicle mass and front tyre stiffness. Possible extensions are a state estimator (Kalman filter) for the lateral states, which would also help against sensor faults, and gain scheduling of the controllers over the speed range.
+
+%======================================================================
+\begin{thebibliography}{9}
+
+\bibitem{xu2024}
+J.~Xu, J.~Zhao, J.~Zheng, and H.~Liu, ``Intelligent vehicle trajectory tracking based on horizontal and vertical integrated control,'' \emph{World Electric Vehicle Journal}, vol.~15, no.~11, art.~513, 2024. doi:10.3390/wevj15110513
+
+\bibitem{han2017}
+G.~Han, W.~Fu, W.~Wang, and Z.~Wu, ``The lateral tracking control for the intelligent vehicle based on adaptive PID neural network,'' \emph{Sensors}, vol.~17, no.~6, art.~1244, 2017. doi:10.3390/s17061244
+
+\bibitem{yu2015}
+J.~Y.~Yu, W.~Kim, Y.~S.~Son, and C.~C.~Chung, ``Sliding mode control for an electric power steering system in an autonomous lane keeping system,'' \emph{Journal of Institute of Control, Robotics and Systems}, vol.~21, no.~2, pp.~95--101, 2015. doi:10.5302/J.ICROS.2015.14.9003
+
+\bibitem{arifin2024}
+B.~Arifin, A.~A.~Nugroho, E.~N.~Budisusila, and M.~Khosyi'in, ``System identification and control strategy on electric power steering DC motor,'' \emph{Journal of Robotics and Control (JRC)}, vol.~5, no.~3, pp.~655--666, 2024. doi:10.18196/jrc.v5i3.21614
+
+\bibitem{marouf2011}
+A.~Marouf, C.~Sentouh, M.~Djema\"i, and P.~Pudlo, ``Control of an electric power assisted steering system using reference model,'' in \emph{Proc. 50th IEEE Conference on Decision and Control and European Control Conference (CDC-ECC)}, Orlando, FL, USA, 2011, pp.~6684--6690.
+
+\bibitem{laws2005}
+S.~Laws, C.~Gadda, S.~Kohn, P.~Yih, J.~C.~Gerdes, and J.~C.~Milroy, ``Steer-by-wire suspension and steering design for controllability and observability,'' in \emph{Proc. 16th IFAC World Congress}, Prague, Czech Republic, 2005.
+
+\bibitem{mathworks}
+The MathWorks, Inc., ``Longitudinal Vehicle,'' Simscape Driveline documentation (R2024b), \url{https://www.mathworks.com/help/sdl/ref/longitudinalvehicle.html}, accessed Dec.~2026.
+
+\end{thebibliography}
+
+%======================================================================
+\section*{Declaration on the Use of Artificial Intelligence}
+\addcontentsline{toc}{section}{Declaration on the Use of Artificial Intelligence}
+
+The project members used artificial intelligence tools, Claude (Anthropic), Claude Opus 5.5, and ChatGPT Codex (OpenAI), GPT-6, to plan the project, collect and check parameter values from the cited papers, write and debug MATLAB scripts and Simulink build scripts, compute independent expected values for the tests, and draft and edit the text of this report. Every numerical result in this report was produced by the submitted MATLAB/Simulink files and checked against an independent calculation, and every cited source was read by the project members and is included in the submission package. The students take full responsibility for the originality, accuracy and integrity of the entire text and results, including all AI assisted language output.
+
+%======================================================================
+\appendix
+\section{Submitted Files}
+
+All files run in MATLAB R2024b with Simulink, Simscape and the Control System Toolbox. Run \texttt{proje\_baslat.m} once (it adds the folders to the path and loads all parameters), or run \texttt{tum\_sekiller.m}, which runs every test below in order, regenerates all figures of this report and prints a PASS/FAIL summary. Each script can also be run on its own.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+Report section & Script & Model \\
+\midrule
+Parameters & \texttt{00\_parametreler/*.m} & --- \\
+4.1 Vehicle TF, step, Bode & \texttt{A1\_tf.m}, \texttt{A1\_step.m}, \texttt{A1\_bode.m} & \texttt{A1\_bicycle.slx} \\
+4.2 EPS transfer function & \texttt{B1\_eps\_tf.m} & \texttt{B1\_eps.slx} \\
+5 Traction motor, full plant & \texttt{B2\_drive\_test.m}, \texttt{main\_test.m} & \texttt{B2\_drive.slx}, \texttt{main.slx} \\
+6.2 Inner loop & \texttt{C1\_inner.m}, \texttt{C1\_inner\_bode.m} & --- \\
+6.3 Outer loop & \texttt{C2\_outer\_analysis.m}, \texttt{C2\_outer.m} & --- \\
+6.4 Cascade & \texttt{C3\_cascade\_test.m} & \texttt{C3\_cascade.slx} \\
+6.6 Speed control, road & \texttt{D1\_speed\_test.m}, \texttt{D2\_road.m}, \texttt{D3\_speed\_rule\_test.m} & \texttt{D1\_speed.slx} \\
+7.1 Full scenario & \texttt{D4\_full\_test.m} & \texttt{D4\_full.slx} \\
+7.2--7.3, 8--10 Scenarios and tests & \texttt{E1\_offset.m} \ldots\ \texttt{E7\_ST.m} & \texttt{D4\_full.slx} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
