@@ -27,6 +27,7 @@ for ff = [1 0]
     in = in.setModelParameter('StopTime', '12');
     in = in.setVariable('yol', yolLC).setVariable('yolP', yolE).setVariable('ff_acik', ff);
     o = sim(in);
+    R = struct();
     R.ey = al(o.x_out, 3, t);  R.r = al(o.x_out, 2, t);  R.v = al(o.Vx_out, 1, t);  R.d = rad2deg(al(o.delta_out, 1, t));
     R.V = al(o.V_eps, 1, t);   R.s = cumtrapz(t, R.v);   R.Y = interp1(yolLC.s, y, R.s) + R.ey;   R.ay = R.v.*R.r;
     if ff, A1 = R; else, A0 = R; end
