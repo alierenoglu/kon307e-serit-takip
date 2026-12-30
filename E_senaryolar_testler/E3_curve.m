@@ -1,4 +1,4 @@
-%% E3_curve.m - Adım 27: Senaryo 3, virajlı yol + otomatik hız (Ali)
+%% E3_curve.m - Adım 27: Senaryo 3, virajlı yol + otomatik hız
 % Simülasyonu tekrar çalıştırmaz: D4_full_test.m'nin kaydettiği sonuçları (D4_full.mat) yol mesafesine göre çizer.
 % Yol: 200 m düz, 50 m geçiş, 150 m viraj (R = 150 m), 50 m geçiş, 300 m düz.
 % Beklenen (Python): s = 200 m'de v 19.06, s = 250 m'de 17.83 m/s; virajda a_y en fazla ~2.16 m/s^2 (s ~ 252 m);

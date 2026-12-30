@@ -1,4 +1,4 @@
-%% D4_full_test.m - Adım 24: tam senaryo (yol 750 m, R = 150 m viraj), ileri beslemeli ve beslemesiz (Ali)
+%% D4_full_test.m - Adım 24: tam senaryo (yol 750 m, R = 150 m viraj), ileri beslemeli ve beslemesiz
 % Beklenen değerler Python ön hesabından (Simscape EPS ve çekiş motoru yerine aynı denklemler).
 klasor = fileparts(mfilename('fullpath'));
 sonuc = struct();

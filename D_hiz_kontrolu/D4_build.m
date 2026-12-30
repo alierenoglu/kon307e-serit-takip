@@ -1,4 +1,4 @@
-%% D4_build.m - Adım 24: D4_full.slx'e hız ve direksiyon kontrolünü ekler (Ali)
+%% D4_build.m - Adım 24: D4_full.slx'e hız ve direksiyon kontrolünü ekler
 % Ön koşul: D4_full.slx'te yol blokları (s, kappa_yol, s_ileri, kappa_ileri, abs_simdi, abs_ileri, kappa_eff) elle kuruldu.
 % Bu script: hız kuralı + hız sınırlayıcı + hız PI (u_gaz Constant yerine) ve
 %            e_L + dış PD + eğrilik ileri beslemesi + iç 2DOF PID (V_komut Step yerine) ekler. Bir kez çalıştırılır.

@@ -1,4 +1,4 @@
-%% C1_inner_bode.m - Adım 17: iç halka kapalı çevrim Bode'u, bant genişliği, kararlılık payları (Ali)
+%% C1_inner_bode.m - Adım 17: iç halka kapalı çevrim Bode'u, bant genişliği, kararlılık payları
 % Kazançlar ctrl_steer_prm.m'den (adım 16). 2DOF PID: referans yolu Kp + Ki/s, ölçüm yolu Kp + Ki/s + Kd N s/(s+N).
 %   Kapalı çevrim  T(s) = delta/delta_ref = G (Kp + Ki/s) / (1 + G C_fb)
 %   Açık çevrim   L(s) = G C_fb  (kazanç ve faz payı buradan)

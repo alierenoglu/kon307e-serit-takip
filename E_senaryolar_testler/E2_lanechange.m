@@ -1,4 +1,4 @@
-%% E2_lanechange.m - Adım 26: Senaryo 2, 3.5 m şerit değiştirme, 20 m/s, tam model D4_full (Ali)
+%% E2_lanechange.m - Adım 26: Senaryo 2, 3.5 m şerit değiştirme, 20 m/s, tam model D4_full
 % Şerit değiştirme, aracın takip ettiği "yol" olarak verilir: hedef şerit ortası y(x) 5. dereceden polinom,
 %   y = W (10 xi^3 - 15 xi^4 + 6 xi^5),  xi = (x - x0)/L,  W = 3.5 m, x0 = 60 m, L = 60 m (20 m/s'de 3 s).
 % Bu yolun eğriliği kappa(s) modele yol profili olarak verilir (Simulink.SimulationInput, model değişmez).

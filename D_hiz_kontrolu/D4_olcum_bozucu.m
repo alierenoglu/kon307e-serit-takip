@@ -1,4 +1,4 @@
-%% D4_olcum_bozucu.m - D4_full'a bozucu ve ölçüm gürültüsü girişleri ekler (adım 29-30, Ali). Bir kez çalışır.
+%% D4_olcum_bozucu.m - D4_full'a bozucu ve ölçüm gürültüsü girişleri ekler (adım 29-30). Bir kez çalışır.
 % Varsayılan değerlerin hepsi 0 (ve filtre çok hızlı), yani eklenince diğer testlerin sonucu değişmez.
 %   egim      [-]    yol eğimi (0.05 = %5), çekişe karşı m g sin(atan(egim))         -> direnc bloğu
 %   v_ruzgar  [m/s]  karşıdan rüzgar, hava direncinde v yerine v + v_ruzgar         -> direnc bloğu

@@ -1,4 +1,4 @@
-%% E5_disturbance.m - Adım 29: bozucular, tam model D4_full, düz yol, 20 m/s (Ali)
+%% E5_disturbance.m - Adım 29: bozucular, tam model D4_full, düz yol, 20 m/s
 % 29a (hız döngüsü): %5 yokuş, 5 m/s karşı rüzgar. 29b (direksiyon): 1000 N yan rüzgar, 3° yanal yol eğimi, e_y ölçümünde 0.2 m sıçrama.
 % Bozucular t = 0'da başlar (araç dengede, 20 m/s, şerit ortasında); sıçrama t = 1 s'de.
 % Beklenen (Python): yokuş v_min 19.34 m/s (t ~ 4.1 s), 0.1 m/s içine dönüş ~23.7 s, u_gaz en fazla 177 V;

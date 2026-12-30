@@ -1,4 +1,4 @@
-%% C2_outer_analysis.m - Adım 18: dış halka açık çevrim analizi (Ali)
+%% C2_outer_analysis.m - Adım 18: dış halka açık çevrim analizi
 % Plant: delta_ref -> e_L, ideal iç halka (delta = delta_ref), Vx = 20 m/s.
 %   e_L = e_y + La*e_psi  (aracın La metre önündeki tahmini yanal sapma)
 % Kontrol: delta_ref = -K e_L (sadece P, sonra 19'da PD). Negatif geri besleme, açık çevrim L = K*P(s).

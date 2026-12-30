@@ -1,4 +1,4 @@
-%% C3_build.m - C3_cascade.slx modelini kurar (adım 20, Ali). Bir kez çalıştırılır.
+%% C3_build.m - C3_cascade.slx modelini kurar (adım 20). Bir kez çalıştırılır.
 % Gerçek kol : dış halka (e_L -> delta_ref) + iç halka (delta_ref -> V_eps, ±12 V) + EPS (Ks_sa) + araç
 % İdeal kol  : aynı dış halka, ama delta = delta_ref (iç halka mükemmel kabul edilir)
 % Araç: A1_bicycle_ss.m'deki durum uzayı, çıkış olarak sadece e_y ve e_psi (doğrudan geçiş yok).

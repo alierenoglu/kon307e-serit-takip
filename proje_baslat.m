@@ -7,7 +7,7 @@ klasorler = strsplit(genpath(kok), pathsep);
 klasorler = klasorler(~contains(klasorler, [filesep '.git']) & ~cellfun(@isempty, klasorler));
 addpath(strjoin(klasorler, pathsep));
 
-% 1) Ortak fiziksel parametreler (sahibi Ali), bu sırayla:
+% 1) Ortak fiziksel parametreler, bu sırayla:
 vehicle_prm;   % veh.*
 eps_prm;       % epsP.*  (veh'e ihtiyaç duyar)
 drive_prm;     % drv.*

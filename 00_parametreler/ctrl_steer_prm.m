@@ -1,4 +1,4 @@
-%% ctrl_steer_prm.m - Direksiyon kontrolcüsü kazançları (ctrlS.*), adım 16-19 (Ali)
+%% ctrl_steer_prm.m - Direksiyon kontrolcüsü kazançları (ctrlS.*), adım 16-19
 % proje_baslat bu dosyayı otomatik yükler. Kazançlar tasarım scriptlerinde bulunur,
 % buraya elle yazılır; script çalışınca buradaki değerlerle aynı mı diye kontrol eder.
 

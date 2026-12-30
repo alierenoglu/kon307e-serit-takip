@@ -57,5 +57,5 @@ epsP.Ks_rack = epsP.Kr*epsP.Rp^2/epsP.N^2;       % [N*m/rad] ~0.0113, SADECE ara
 if exist('veh','var')
     epsP.Ks_sa = (veh.tp+veh.tm)*veh.Cf/(veh.i_s^2*epsP.N^2);   % [N*m/rad] ~0.0723, iç halka tasarım modeli (adım 16)
 end
-% EPS transfer fonksiyonu (Burakhan, adım 13), Ks = Ks_rack veya Ks_sa:
+% EPS transfer fonksiyonu (adım 13), Ks = Ks_rack veya Ks_sa:
 %   delta(s)/V(s) = Kt*g / ( (L s + R)(Jeq s^2 + Beq s + Ks) + Kt^2 s )

@@ -1,4 +1,4 @@
-%% E4_uncertainty.m - Adım 28: ±%10 parametre belirsizliği, senaryo 1 ve 3, tam model D4_full (Ali)
+%% E4_uncertainty.m - Adım 28: ±%10 parametre belirsizliği, senaryo 1 ve 3, tam model D4_full
 % Değişen parametreler: veh.m, veh.Iz, veh.Cf, veh.Cr, epsP.R, epsP.Kt, J (epsP.Jm, epsP.Jc, epsP.Mr birlikte).
 % Kontrolcü kazançları ve eğrilik ileri beslemesi NOMİNAL değerlerle kalır (gerçekte aracın parametrelerini tam bilemeyiz).
 % Durumlar: nominal + her parametre tek tek ±%10 (14) + en kötü iki birleşim (m ve Cf, Python ön hesabından) = 17 koşu.

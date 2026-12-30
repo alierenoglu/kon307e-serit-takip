@@ -1,4 +1,4 @@
-%% C1_inner.m - Adım 16: iç halka (teker açısı) kontrolcüsü, root locus ile (Ali)
+%% C1_inner.m - Adım 16: iç halka (teker açısı) kontrolcüsü, root locus ile
 % Plant: EPS motoru + kolon + kremayer; lastiğin geri itmesi Ks_sa yayı olarak (araç sürerken).
 %   G(s) = delta(s)/V(s) = Kt*g / ( (L s + R)(Jeq s^2 + Beq s + Ks_sa) + Kt^2 s )
 % Kontrolcü: 2DOF PID (Simulink "PID Controller (2DOF)", b = 1, c = 0):

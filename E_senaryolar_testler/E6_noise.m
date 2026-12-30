@@ -1,4 +1,4 @@
-%% E6_noise.m - Adım 30: ölçüm gürültüsü ve alçak geçiren filtre, tam model D4_full, düz yol, 20 m/s (Ali)
+%% E6_noise.m - Adım 30: ölçüm gürültüsü ve alçak geçiren filtre, tam model D4_full, düz yol, 20 m/s
 % 30a: hız ölçümüne gürültü (std 0.1 m/s) -> u_gaz'a etkisi.
 % 30b: e_y (std 0.02 m) ve e_psi (std 0.002 rad) ölçümüne gürültü; filtresiz ve 1/(0.04 s + 1) filtreli.
 % Filtre kesimi 25 rad/s: dış halka kesim frekansının (5.3 rad/s) ~5 katı. Faz payı 59.8° -> 48.3° (>= 45°),

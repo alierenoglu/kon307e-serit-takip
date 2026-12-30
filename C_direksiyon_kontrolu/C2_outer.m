@@ -1,4 +1,4 @@
-%% C2_outer.m - Adım 19: dış halka PD tasarımı ve kararlılık payları (Ali)
+%% C2_outer.m - Adım 19: dış halka PD tasarımı ve kararlılık payları
 % delta_ref = C_o(s)*(-e_L),  C_o = Kp_o + Ki_o/s + Kd_o*N_o*s/(s+N_o),  e_L = e_y + La*e_psi
 % Açık çevrim: L = C_o * T_ic * P,  P: delta -> e_L (20 m/s),  T_ic: iç halka kapalı çevrimi (adım 16-17).
 % Ölçüt: kazanç payı >= 6 dB, faz payı >= 45°; zaman cevabı (0.5 m kayma: aşım <= %10, yerleşme <= 2 s)

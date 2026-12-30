@@ -1,4 +1,4 @@
-%% E1_offset.m - Adım 25: Senaryo 1, şeridin 0.5 m solunda başlama, sabit hız 20 m/s, tam model D4_full (Ali)
+%% E1_offset.m - Adım 25: Senaryo 1, şeridin 0.5 m solunda başlama, sabit hız 20 m/s, tam model D4_full
 % D4_full: Simscape EPS + Simscape çekiş motoru + araç + bütün kontrolcüler. Model değiştirilmez;
 % başlangıç koşulu ve süre Simulink.SimulationInput ile sadece bu koşu için verilir.
 % Beklenen (Python, aynı denklemler): yerleşme 1.67 s, aşım %1.35, e_y(1 s) 0.140 m, delta en az -2.12°, V_eps -12 V'ta doyuyor.

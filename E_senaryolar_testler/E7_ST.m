@@ -1,4 +1,4 @@
-%% E7_ST.m - Adım 31: dış halka duyarlılık S ve tümler duyarlılık T (Ali)
+%% E7_ST.m - Adım 31: dış halka duyarlılık S ve tümler duyarlılık T
 % L = C_o * T_ic * P (19. adımdaki PD + gerçek iç halka + araç, e_L çıkışı), S = 1/(1+L), T = L/(1+L).
 % S: bozucunun (yan rüzgar, yol eğimi gibi) çıkışa ne kadar geçtiği. T: ölçüm gürültüsünün çıkışa ne kadar geçtiği.
 % Beklenen (Python): ||S||inf = 1.49 (3.46 dB, 12.1 rad/s), ||T||inf = 1.24 (1.89 dB, 2.2 rad/s), T'nin bant genişliği 11.2 rad/s,
