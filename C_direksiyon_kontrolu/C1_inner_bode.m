@@ -31,13 +31,13 @@ w = logspace(-1, 3, 2000);
 figure('Position', [100 100 1000 560]);
 subplot(2,2,1); semilogx(w, mT, 'LineWidth', 1.5); grid on; hold on;
 yline(-3, 'r--'); xline(wb, 'r--'); ylabel('|T| (dB)'); ylim([-40 5]);
-title(sprintf('Kapalı çevrim \\delta/\\delta_{ref}, bant genişliği %.1f rad/s', wb));
-subplot(2,2,3); semilogx(w, pT, 'LineWidth', 1.5); grid on; ylabel('Faz (°)'); xlabel('\omega (rad/s)');
+title(sprintf('Closed loop \\delta/\\delta_{ref}, bandwidth %.1f rad/s', wb));
+subplot(2,2,3); semilogx(w, pT, 'LineWidth', 1.5); grid on; ylabel('Phase (°)'); xlabel('\omega (rad/s)');
 subplot(2,2,2); semilogx(w, mL, 'LineWidth', 1.5); grid on; hold on;
 yline(0, 'k:'); xline(Wcp, 'r--'); ylabel('|L| (dB)');
-title(sprintf('Açık çevrim L = G C_{fb}: GM %.1f dB, PM %.1f°', 20*log10(Gm), Pm));
+title(sprintf('Open loop L = G C_{fb}: GM %.1f dB, PM %.1f°', 20*log10(Gm), Pm));
 subplot(2,2,4); semilogx(w, pL, 'LineWidth', 1.5); grid on; hold on;
-yline(-180, 'k:'); xline(Wcg, 'r--'); ylabel('Faz (°)'); xlabel('\omega (rad/s)');
+yline(-180, 'k:'); xline(Wcg, 'r--'); ylabel('Phase (°)'); xlabel('\omega (rad/s)');
 for ax = findall(gcf, 'Type', 'axes')', ax.Toolbar.Visible = 'off'; end
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'C1_inner_bode.png'));
 save(fullfile(klasor, 'C1_inner_bode.mat'), 'T', 'L', 'wb', 'Gm', 'Pm', 'Wcg', 'Wcp');

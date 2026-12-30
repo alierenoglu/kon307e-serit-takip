@@ -48,9 +48,9 @@ for n = 1:2
     pk = pole(feedback(K*P(La_n), 1));
     hk = plot(real(pk), imag(pk), 'rs', 'MarkerSize', 9, 'MarkerFaceColor', 'r');
     xline(0, 'k-'); axis([-15 5 -15 15]);
-    xlabel('Reel eksen (1/s)'); ylabel('Sanal eksen (1/s)');
+    xlabel('Real axis (1/s)'); ylabel('Imaginary axis (1/s)');
     title(sprintf('Root locus, L_a = %g m', La_n));
-    legend([hl(1) hp(1) hz(1) hk(1)], {'kök yer eğrisi', 'kutup', 'sıfır', sprintf('K = %g', K)}, 'Location', 'southwest');
+    legend([hl(1) hp(1) hz(1) hk(1)], {'root locus', 'pole', 'zero', sprintf('K = %g', K)}, 'Location', 'southwest');
 end
 for ax = findall(gcf, 'Type', 'axes')', ax.Toolbar.Visible = 'off'; end
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'C2_rlocus.png'));
@@ -60,13 +60,13 @@ w = logspace(-1, 2, 3000);
 H = squeeze(freqresp(L, w));
 figure('Position', [150 150 1000 450]);
 subplot(2,2,1); semilogx(w, m, 'LineWidth', 1.5); grid on; hold on; yline(0, 'k:'); xline(Wcp, 'r--');
-ylabel('|L| (dB)'); title(sprintf('Bode, L_a = %g m, K = %g: faz payı %.1f°', La, K, Pm));
+ylabel('|L| (dB)'); title(sprintf('Bode, L_a = %g m, K = %g: phase margin %.1f°', La, K, Pm));
 subplot(2,2,3); semilogx(w, p, 'LineWidth', 1.5); grid on; hold on; yline(-180, 'k:'); xline(Wcp, 'r--');
-ylabel('Faz (°)'); xlabel('\omega (rad/s)');
+ylabel('Phase (°)'); xlabel('\omega (rad/s)');
 subplot(2,2,[2 4]); plot(real(H), imag(H), 'b-', real(H), -imag(H), 'b--', 'LineWidth', 1.2); hold on; grid on;
 plot(-1, 0, 'r+', 'MarkerSize', 12, 'LineWidth', 2); th = linspace(0, 2*pi, 200); plot(cos(th), sin(th), 'k:');
 axis equal; axis([-3 1 -2.5 2.5]); xlabel('Re L(j\omega)'); ylabel('Im L(j\omega)');
-title('Nyquist (yakın görünüm), -1 noktası kırmızı');
+title('Nyquist (zoomed), -1 point in red');
 for ax = findall(gcf, 'Type', 'axes')', ax.Toolbar.Visible = 'off'; end
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'C2_outer_analysis.png'));
 save(fullfile(klasor, 'C2_outer_analysis.mat'), 'La_list', 'pm_list', 'La', 'K', 'Gm_dB', 'Pm', 'Wcp');

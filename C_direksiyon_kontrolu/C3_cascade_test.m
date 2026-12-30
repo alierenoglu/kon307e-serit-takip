@@ -31,10 +31,10 @@ ok = ok && isaret;
 if ok, disp('PASS'), else, disp('FAIL'), end
 
 figure;
-subplot(3,1,1); plot(t, eyG, t, eyI, '--', 'LineWidth',1.5); grid on; ylabel('e_y (m)'); legend('gerçek iç halka','ideal iç halka');
-title('C3: iç + dış halka, 0.5 m kaymış başlangıç, 20 m/s');
-subplot(3,1,2); plot(t, dG, t, dI, '--', 'LineWidth',1.5); grid on; ylabel('\delta (derece)');
-subplot(3,1,3); plot(t, V, 'LineWidth',1.5); grid on; ylabel('V_{eps} (V)'); xlabel('Zaman (s)');
+subplot(3,1,1); plot(t, eyG, t, eyI, '--', 'LineWidth',1.5); grid on; ylabel('e_y (m)'); legend('real inner loop','ideal inner loop');
+title('Cascade steering control: 0.5 m initial offset, 20 m/s');
+subplot(3,1,2); plot(t, dG, t, dI, '--', 'LineWidth',1.5); grid on; ylabel('\delta (deg)');
+subplot(3,1,3); plot(t, V, 'LineWidth',1.5); grid on; ylabel('V_{eps} (V)'); xlabel('Time (s)');
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'C3_cascade.png'));
 save(fullfile(klasor, 'C3_cascade.mat'), 'out');
 

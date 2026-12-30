@@ -24,11 +24,11 @@ ok = max(abs(f.ey)) < 0.02 && abs(min(f.v) - 17.33) < 0.1 && max(abs(f.ay)) < 1.
 if ok, disp('PASS'), else, disp('FAIL'), end
 
 figure('Position', [100 60 900 800]);
-subplot(4,1,1); plot(t, f.v, t, f.vh, '--', 'LineWidth', 1.4); grid on; ylabel('v (m/s)'); legend('v', 'v_{hedef}', 'Location', 'southeast');
-title('Tam senaryo: 750 m yol, R = 150 m viraj, otomatik hız + şerit takibi');
-subplot(4,1,2); plot(t, f.ey, t, n.ey, '--', 'LineWidth', 1.4); grid on; ylabel('e_y (m)'); legend('ileri beslemeli', 'beslemesiz', 'Location', 'southwest');
+subplot(4,1,1); plot(t, f.v, t, f.vh, '--', 'LineWidth', 1.4); grid on; ylabel('v (m/s)'); legend('v', 'v_{target}', 'Location', 'southeast');
+title('Full scenario: 750 m road, R = 150 m curve, automatic speed + lane keeping');
+subplot(4,1,2); plot(t, f.ey, t, n.ey, '--', 'LineWidth', 1.4); grid on; ylabel('e_y (m)'); legend('with curvature feedforward', 'without feedforward', 'Location', 'southwest');
 subplot(4,1,3); plot(t, f.d, 'LineWidth', 1.4); grid on; ylabel('\delta (°)');
-subplot(4,1,4); plot(t, f.u, 'LineWidth', 1.4); grid on; ylabel('u_{gaz} (V)'); xlabel('Zaman (s)');
+subplot(4,1,4); plot(t, f.u, 'LineWidth', 1.4); grid on; ylabel('u_{drive} (V)'); xlabel('Time (s)');
 for ax = findall(gcf, 'Type', 'axes')', ax.Toolbar.Visible = 'off'; end
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'D4_full.png'));
 save(fullfile(klasor, 'D4_full.mat'), 'sonuc', 't');

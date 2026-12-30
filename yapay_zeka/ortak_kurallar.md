@@ -41,6 +41,7 @@ rapor/sekiller/, rapor/ai_kullanim.md
 6. Model scriptle kuruluyorsa portlar adıyla bulunur (`get_param(blok,'PortHandles')`, Simscape portları için dokümandaki sıra). Deneme-yanılmayla kablo bağlayıp sonucu tutanı seçmek yasak.
 7. Her test, simülasyondan bağımsız olarak hesaplanmış bir beklenen değerle ya da ölçütle kıyaslanır ve `PASS`/`FAIL` yazdırır. Beklenen değerler `gorev_detaylari.md`'de.
 8. Grafikler `rapor/sekiller/<dosya_adı>.png` (`exportgraphics`), sonuçlar scriptin yanında `<dosya_adı>.mat`.
+   **Ders İngilizce, rapor İngilizce yazılacak:** grafik başlığı, eksen adları ve lejant İngilizce olsun (örn. 'Time (s)', 'Speed (m/s)'). Kod yorumları ve Command Window çıktısı Türkçe kalabilir.
 9. Kaynak uydurma. Sadece `kaynaklar/README.md` içindeki kaynakları kullan (Xu 2024, Han 2017, Yu 2015, Arifin 2024, Marouf 2011, Laws 2005, Rill 2020, Rajamani, MathWorks).
 10. Kod sade ve Türkçe yorumlu olsun. Öğrenci sunumda her satırı ve her tasarım kararını açıklayabilmeli. Önce ne yapacağını 3-5 maddede anlat, sonra kodu ver.
 11. Her oturumun sonunda `rapor/ai_kullanim.md` için tek satırlık beyan ver: tarih, kim, araç ve model adı, ne için kullanıldı, sonuç nasıl doğrulandı.

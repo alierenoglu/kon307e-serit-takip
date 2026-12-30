@@ -65,18 +65,18 @@ hz = plot(real(zero(sekil*G)), imag(zero(sekil*G)), 'ko', 'MarkerSize', 8, 'Line
 cz = tan(acos(0.7)) * 80;
 hd = plot([0 -80], [0 cz], 'k--', [0 -80], [0 -cz], 'k--');
 hk = plot(real(pk), imag(pk), 'rs', 'MarkerSize', 10, 'MarkerFaceColor', 'r');
-axis([-80 5 -60 60]); xlabel('Reel eksen (1/s)'); ylabel('Sanal eksen (1/s)');
-title(sprintf('İç halka root locus (değişen: K_d), seçilen K_d = %g', Kd));
-legend([hl(1) hp(1) hz(1) hd(1) hk(1)], {'kök yer eğrisi', 'açık çevrim kutbu', 'açık çevrim sıfırı', ...
-       '\zeta = 0.7', 'seçilen kutuplar'}, 'Location', 'southwest');
+axis([-80 5 -60 60]); xlabel('Real axis (1/s)'); ylabel('Imaginary axis (1/s)');
+title(sprintf('Inner loop root locus (varying K_d), selected K_d = %g', Kd));
+legend([hl(1) hp(1) hz(1) hd(1) hk(1)], {'root locus', 'open-loop pole', 'open-loop zero', ...
+       '\zeta = 0.7', 'selected poles'}, 'Location', 'southwest');
 araccubugu_kapat(gcf);
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'C1_rlocus.png'));
 
 figure('Position', [820 100 700 520]);
 subplot(2,1,1); plot(t, rad2deg(y), 'LineWidth', 1.5); hold on; grid on;
-yline([0.98 1.02], 'k:'); ylabel('\delta (derece)');
-title(sprintf('İç halka, 1° basamak: aşım %.1f %%, yerleşme %.2f s', os, ts));
-subplot(2,1,2); plot(t, u, 'LineWidth', 1.5); grid on; ylabel('V_{eps} (V)'); xlabel('Zaman (s)');
+yline([0.98 1.02], 'k:'); ylabel('\delta (deg)');
+title(sprintf('Inner loop, 1° step: overshoot %.1f %%, settling time %.2f s', os, ts));
+subplot(2,1,2); plot(t, u, 'LineWidth', 1.5); grid on; ylabel('V_{eps} (V)'); xlabel('Time (s)');
 araccubugu_kapat(gcf);
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'C1_inner.png'));
 save(fullfile(klasor, 'C1_inner.mat'), 'G', 'Kp', 'Ki', 'Kd', 'Nf', 'pk', 't', 'y', 'u');

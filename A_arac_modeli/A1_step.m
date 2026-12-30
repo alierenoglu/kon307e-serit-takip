@@ -24,9 +24,9 @@ fprintf('a_y(10 s) = %.3f m/s^2,  Vx*r = %.3f m/s^2\n', y(end,5), veh.Vx0*y(end,
 % Grafik: v_y, r, a_y alt alta
 figure('Name', 'A1 basamak direksiyon testi');
 subplot(3,1,1); plot(t, y(:,1), 'LineWidth', 1.2); grid on;
-ylabel('v_y [m/s]'); title('1^\circ basamak direksiyon, V_x = 20 m/s');
+ylabel('v_y [m/s]'); title('1^\circ steering step, V_x = 20 m/s');
 subplot(3,1,2); plot(t, y(:,2), 'LineWidth', 1.2); hold on;
-yline(r_ss, '--r', 'r_{ss} formül'); grid on; ylabel('r [rad/s]');
+yline(r_ss, '--r', 'r_{ss} formula'); grid on; ylabel('r [rad/s]');
 subplot(3,1,3); plot(t, y(:,5), 'LineWidth', 1.2); grid on;
 ylabel('a_y [m/s^2]'); xlabel('t [s]');
 

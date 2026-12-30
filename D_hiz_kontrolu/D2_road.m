@@ -19,6 +19,6 @@ fprintf('Uzunluk %.1f m (750) | k_max %.6f (0.006667) | yon degisimi %.2f derece
 if abs(L_top-750)<1e-6 && abs(k_tepe-1/150)<1e-9 && abs(yon-76.39)<0.01, disp('PASS'), else, disp('FAIL'), end
 
 figure; plot(yol.s, yol.kappa, 'LineWidth',1.5); grid on;
-xlabel('Yol mesafesi s (m)'); ylabel('\kappa (1/m)'); title('Yol profili');
+xlabel('Distance along road s (m)'); ylabel('\kappa (1/m)'); title('Road curvature profile');
 exportgraphics(gcf, fullfile('rapor','sekiller','D2_road.png'));
 save(fullfile('D_hiz_kontrolu','yol_profili.mat'), 'yol');

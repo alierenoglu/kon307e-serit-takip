@@ -85,7 +85,7 @@ Ortak dosyalar (`README.md`, `CALISMA.md`, `proje_baslat.m`, `00_parametreler/ve
    ```
 5. Her script tek başına çalışır (Run'a basınca sonucu ve grafiği üretir).
 6. **Her test önceden hesaplanmış bir beklenen değerle kıyaslanır** ve sonunda `PASS`/`FAIL` yazdırır. Beklenen değer elle ya da formülle hesaplanır, simülasyonun kendisinden alınmaz.
-7. Grafikler `rapor/sekiller/<dosya_adı>.png`, sonuçlar scriptin yanında `<dosya_adı>.mat` olarak kaydedilir.
+7. Grafikler `rapor/sekiller/<dosya_adı>.png`, sonuçlar scriptin yanında `<dosya_adı>.mat` olarak kaydedilir. **Rapor İngilizce:** grafik başlıkları, eksen adları ve lejantlar İngilizce yazılır.
 8. Simscape blokları programla kurulursa portlar **adıyla** bulunur, deneme-yanılmayla kablo bağlanmaz.
 
 ## 5. Bloklar arası arayüz (sinyal adları ve birimleri)

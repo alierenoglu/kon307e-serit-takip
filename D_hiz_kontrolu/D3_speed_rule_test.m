@@ -15,7 +15,7 @@ if ok, disp('PASS'), else, disp('FAIL'), end
 
 figure;
 subplot(2,1,1); plot(s, yol.kappa, s, k_ileri, '--', 'LineWidth',1.5); grid on;
-ylabel('\kappa (1/m)'); legend('aracın olduğu yer','100 m önü'); title('Hız kuralı');
+ylabel('\kappa (1/m)'); legend('at vehicle','100 m ahead'); title('Curvature-based speed rule');
 subplot(2,1,2); plot(s, v_hedef, 'LineWidth',1.5); grid on; ylim([15 26]);
-ylabel('v_{hedef} (m/s)'); xlabel('Yol mesafesi s (m)');
+ylabel('v_{target} (m/s)'); xlabel('Distance along road s (m)');
 exportgraphics(gcf, fullfile('rapor','sekiller','D3_speed_rule.png'));

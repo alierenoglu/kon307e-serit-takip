@@ -44,10 +44,10 @@ w = logspace(-1, 2.5, 3000);
 [mi, pi_] = bode(L_ideal, w); [mr, pr] = bode(L_real, w);
 figure('Position', [100 100 900 560]);
 subplot(2,1,1); semilogx(w, 20*log10(squeeze(mi)), w, 20*log10(squeeze(mr)), 'LineWidth', 1.5); grid on; hold on;
-yline(0, 'k:'); xline(wb/5, 'r--', 'w_b/5'); ylabel('|L| (dB)'); legend('ideal iç halka', 'gerçek iç halka', 'Location', 'southwest');
-title(sprintf('Dış halka açık çevrim: PM %.1f° (ideal %.1f°), GM %.1f dB', pm_r, pm_i, gm_r));
+yline(0, 'k:'); xline(wb/5, 'r--', 'w_b/5'); ylabel('|L| (dB)'); legend('ideal inner loop', 'real inner loop', 'Location', 'southwest');
+title(sprintf('Outer loop open-loop: PM %.1f° (ideal %.1f°), GM %.1f dB', pm_r, pm_i, gm_r));
 subplot(2,1,2); semilogx(w, squeeze(pi_), w, squeeze(pr), 'LineWidth', 1.5); grid on; hold on;
-yline(-180, 'k:'); ylabel('Faz (°)'); xlabel('\omega (rad/s)');
+yline(-180, 'k:'); ylabel('Phase (°)'); xlabel('\omega (rad/s)');
 for ax = findall(gcf, 'Type', 'axes')', ax.Toolbar.Visible = 'off'; end
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'C2_outer_bode.png'));
 save(fullfile(klasor, 'C2_outer.mat'), 'pm_i', 'pm_r', 'gm_r', 'wc_r', 'wb');
