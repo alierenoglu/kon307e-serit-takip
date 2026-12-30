@@ -11,14 +11,16 @@ klasor = fileparts(mfilename('fullpath'));
 mdl = 'D4_full';  load_system(mdl);
 
 %% İleri besleme nominal araç parametrelerini kullansın (bir kez, modele eklenir)
+ifn = get_param(mdl, 'InitFcn');                       % eski sürümün bıraktığı ';' eksiğini düzelt
+if contains(ifn, 'end vehN'), set_param(mdl, 'InitFcn', strrep(ifn, 'end vehN', 'end; vehN')); save_system(mdl, [], 'OverwriteIfChangedOnDisk', true); end
 if getSimulinkBlockHandle([mdl '/p_ff']) < 0
     ph = get_param([mdl '/ileri_besleme'], 'PortHandles');  delete_line(get_param(ph.Inport(3), 'Line'));
     pos = get_param([mdl '/q_ff'], 'Position');
     add_block('simulink/Sources/Constant', [mdl '/p_ff'], 'Position', pos + [0 60 0 60], ...
               'Value', '[vehN.m vehN.Iz vehN.lf vehN.lr vehN.Cf vehN.Cr]');
     add_line(mdl, 'p_ff/1', 'ileri_besleme/3', 'autorouting', 'on');
-    set_param(mdl, 'InitFcn', [get_param(mdl, 'InitFcn') ' vehN = veh;']);
-    save_system(mdl);
+    set_param(mdl, 'InitFcn', [get_param(mdl, 'InitFcn') '; vehN = veh;']);
+    save_system(mdl, [], 'OverwriteIfChangedOnDisk', true);
     disp('D4_full: ileri besleme artık nominal araç parametrelerini (vehN) kullanıyor.');
 end
 vehN = veh;
