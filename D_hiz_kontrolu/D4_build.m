@@ -13,7 +13,7 @@ yeni = {'hiz_kurali','q_hiz','hiz_sinirlayici','hiz_hatasi','hiz_PI','v_hedef_ou
 for n = 1:numel(yeni)
     b = [mdl '/' yeni{n}];
     if getSimulinkBlockHandle(b) > 0
-        lh = get_param(b, 'LineHandles'); lh = [lh.Inport lh.Outport]; delete_line(lh(lh > 0));
+        lh = get_param(b, 'LineHandles'); lh = [lh.Inport lh.Outport]; for h = lh(lh > 0), delete_line(h); end
         delete_block(b);
     end
 end

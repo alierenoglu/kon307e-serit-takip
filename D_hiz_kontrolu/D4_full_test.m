@@ -33,5 +33,10 @@ exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'D4_full.png'));
 save(fullfile(klasor, 'D4_full.mat'), 'sonuc', 't');
 clear ff_acik
 
-function tt = tek(x), [tt, ~] = unique(x.Time); end
-function d = veri(x, k), [~, i] = unique(x.Time); D = squeeze(x.Data); if size(D,1) ~= numel(x.Time), D = D.'; end, d = D(i, k); end
+function [T, D] = tz(x)
+% To Workspace çıktısını (Timeseries ya da Structure With Time) zaman + veri matrisine çevirir.
+if isa(x, 'timeseries'), T = x.Time; D = squeeze(x.Data); else, T = x.time; D = squeeze(x.signals.values); end
+if size(D, 1) ~= numel(T), D = D.'; end
+end
+function tt = tek(x), [T, ~] = tz(x); tt = unique(T); end
+function d = veri(x, k), [T, D] = tz(x); [~, i] = unique(T); d = D(i, k); end
