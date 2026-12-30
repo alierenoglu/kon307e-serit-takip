@@ -14,6 +14,7 @@
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
+\usepackage{pdflscape}
 
 \graphicspath{{sekiller/}}  % copy of ../sekiller, made before each build
 \captionsetup{font=small,labelfont=bf}
@@ -297,12 +298,14 @@ The models are built step by step and each part is tested alone before it is con
 \label{fig:modeldrive}
 \end{figure}
 
-\begin{figure}[H]
+\begin{landscape}
+\begin{figure}[p]
 \centering
-\fig[\textwidth]{model_D4_full.png}
-\caption{Top level of the complete closed-loop Simulink model \texttt{D4\_full.slx}.}
+\fig[\linewidth]{model_D4_full.png}
+\caption{Top level of the complete closed-loop Simulink model \texttt{D4\_full.slx} (block names: Table~\ref{tab:names}).}
 \label{fig:model}
 \end{figure}
+\end{landscape}
 
 Block and signal names in the Simulink files are in Turkish. Table~\ref{tab:names} gives the translations of the names that appear in the models and scripts.
 
