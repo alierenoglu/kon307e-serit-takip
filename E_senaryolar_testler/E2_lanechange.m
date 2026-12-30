@@ -29,7 +29,8 @@ for ff = [1 0]
     o = sim(in);
     R = struct();
     R.ey = al(o.x_out, 3, t);  R.r = al(o.x_out, 2, t);  R.v = al(o.Vx_out, 1, t);  R.d = rad2deg(al(o.delta_out, 1, t));
-    R.V = al(o.V_eps, 1, t);   R.s = cumtrapz(t, R.v);   R.Y = interp1(yolLC.s, y, R.s) + R.ey;   R.ay = R.v.*R.r;
+    R.V = al(o.V_eps, 1, t);   R.s = cumtrapz(t, R.v);   R.Y = interp1(yolLC.s, y, R.s) + R.ey;   R.vy = al(o.x_out, 1, t);
+    R.ay = gradient(R.vy, t) + R.v.*R.r;   % gerçek yanal ivme: a_y = dv_y/dt + v r
     if ff, A1 = R; else, A0 = R; end
 end
 fprintf('İleri beslemeli: |e_y| en fazla %.4f m (t = %.2f s), a_y en fazla %.2f m/s^2 (%.2f g), |delta| %.2f°, |V_eps| %.2f V\n', ...
@@ -45,7 +46,7 @@ title('Scenario 2: 3.5 m lane change at 20 m/s (full model)');
 subplot(3,1,2); plot(A1.s, A1.ey, A0.s, A0.ey, '--', 'LineWidth', 1.4); grid on; ylabel('e_y (m)');
 legend('with curvature feedforward', 'without feedforward', 'Location', 'southwest');
 subplot(3,1,3); plot(A1.s, A1.ay/veh.g, 'LineWidth', 1.4); grid on; hold on; yline([-0.3 0.3], 'r--');
-ylabel('a_y \approx v r (g)'); xlabel('Distance (m)');
+ylabel('a_y = \dot{v}_y + v r (g)'); xlabel('Distance (m)');
 for ax = findall(gcf, 'Type', 'axes')', ax.Toolbar.Visible = 'off'; end
 exportgraphics(gcf, fullfile(klasor, '..', 'rapor', 'sekiller', 'E2_lanechange.png'));
 save(fullfile(klasor, 'E2_lanechange.mat'), 'A1', 'A0', 't', 'yolLC');
