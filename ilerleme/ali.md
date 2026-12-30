@@ -1,6 +1,6 @@
 # İlerleme: Ali
 
-Adımlar: 27, 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14-20, 22-25) (güncel liste `CALISMA.md` 3. bölümde)
+Adımlar: 28, 32, 34, 36, 37-38 (biten: 1, 3-12, 14-20, 22-25, 27) (güncel liste `CALISMA.md` 3. bölümde)
 
 Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 
@@ -13,6 +13,12 @@ Her oturumun sonunda **en üste** yeni bir giriş ekle. Şablon:
 ```
 
 ---
+
+## 30.12.2026 – Adım 27 bitti
+- Yapılan: `E_senaryolar_testler/E3_curve.m`, D4_full_test sonuçları yol mesafesine göre (κ, v ve v_hedef, a_y ≈ v·r, e_y ileri beslemeli/beslemesiz).
+- Test: v(200 m) beklenen 19.06 / çıkan 19.18, v(250 m) 17.83 / 17.87, viraj içinde en az 17.33 / 17.33 m/s; a_y en fazla 2.16 / 2.19 m/s² (s ≈ 252 m, viraj girişi); |e_y| 0.0101 / 0.0103 m (ileri beslemesiz 0.360 m) → PASS. Yol 35.6 s'de bitiyor.
+- Yorum: hız kuralı virajdan ~75 m önce yavaşlatmaya başlıyor; viraj girişinde hız döngüsünün gecikmesi yüzünden a_y kısa süre a_max'ın %10 üstüne çıkıyor; viraj içinde a_y = a_max.
+- Sıradaki: 28.
 
 ## 30.12.2026 – Adım 25 bitti
 - Yapılan: `E_senaryolar_testler/E1_offset.m`. Tam model (D4_full, Simscape EPS + çekiş + bütün kontrolcüler), 0.5 m sol kayma, sabit 20 m/s. Model değiştirilmeden `Simulink.SimulationInput` ile başlangıç koşulu, dış PD filtre başlangıcı, StopTime 4 s ve yolP.v_set = 20 verildi.
