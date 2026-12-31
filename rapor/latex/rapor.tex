@@ -112,7 +112,7 @@ Inner loop (wheel angle), $1^\circ$ step & overshoot $\le 10\%$, settling $\le 0
 Outer loop (lateral), $0.5$~m initial offset at 20~m/s & overshoot $\le 10\%$, settling $\le 2$~s & GM $\ge 6$~dB, PM $\ge 45^\circ$, $e_y \to 0$ on a straight road \\
 Curved road (R = 150~m) & --- & $|e_y| < 0.1$~m, $a_y \approx a_{max} = 2$~m/s$^2$ \\
 Lane change (3.5~m) & $a_y \le 0.3\,g$ & lane change completed, $|e_y| < 0.1$~m \\
-Speed loop & small overshoot & zero steady-state speed error, traction current $\le 600$~A \\
+Speed loop, 20$\to$25 m/s step & overshoot $\le 5\%$, settling $\le 10$~s & zero steady-state speed error, traction current $\le 600$~A \\
 Robustness & stable for $\pm 10\%$ parameter changes & $\|S\|_\infty < 2$ (6~dB) \\
 \bottomrule
 \end{tabular}
@@ -164,10 +164,12 @@ $C_f$, $C_r$ & front / rear axle cornering stiffness & 67\,656, 65\,000 N/rad & 
 $C_d$, $A$ & drag coefficient, frontal area & 0.31, 2.36 m$^2$ & \cite{mathworks} \\
 $f_r$ & rolling resistance coefficient & 0.0136 & \cite{mathworks} \\
 $r_w$, $\rho$ & wheel radius, air density & 0.3 m, 1.184 kg/m$^3$ & \cite{mathworks} \\
-$t_p$, $t_m$ & pneumatic / mechanical trail & 23 mm, 28 mm & \cite{laws2005} \\
+$t_p$, $t_m$ & pneumatic / mechanical trail & 23 mm, 28 mm & \cite{laws2005}$^{*}$ \\
 $i_s$ & steering ratio (wheel to steering wheel) & 16 & assumed (typical passenger car) \\
 \bottomrule
 \end{tabular}
+
+\vspace{2pt}{\footnotesize $^{*}$ Laws et al.\ give a typical pneumatic trail of 20--25~mm for passenger cars; 23~mm was chosen inside this range. The mechanical trail of 28~mm is their design value (typical range 15--50~mm).}
 \end{table}
 
 \subsection{Longitudinal dynamics}
@@ -688,7 +690,7 @@ Outer loop, 0.5 m offset & OS $\le 10\%$, $t_s \le 2$ s & 1.4\%, 1.68 s \\
 Outer loop margins & GM $\ge 6$ dB, PM $\ge 45^\circ$ & 13.1 dB, $59.8^\circ$ ($48.3^\circ$ with filter) \\
 Curve, R = 150 m & $|e_y| < 0.1$ m & 0.010 m \\
 Lane change 3.5 m & $a_y \le 0.3\,g$ & $0.25\,g$, $|e_y| = 0.042$ m \\
-Speed step & small overshoot, $i \le 600$ A & 0\%, 578 A \\
+Speed step 20$\to$25 m/s & OS $\le 5\%$, $t_s \le 10$ s, $i \le 600$ A & 0\%, 8.92 s, 578 A \\
 $\pm 10\%$ parameters & stable, specs & stable; $t_s$ up to 2.69 s in 3 of 17 cases \\
 Robustness & $\|S\|_\infty < 2$ & 1.49 \\
 \bottomrule

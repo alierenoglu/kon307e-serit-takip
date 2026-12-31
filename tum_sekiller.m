@@ -1,5 +1,5 @@
 %% tum_sekiller.m - Bütün testleri sırayla çalıştırır, rapordaki bütün şekilleri rapor/sekiller/ içine yeniden üretir.
-% Kullanım: MATLAB'da bu klasördeyken  tum_sekiller  yaz. Süre: ~10-15 dk (E4 en uzunu).
+% Kullanım: MATLAB'da bu klasördeyken  tum_sekiller  yaz. Süre: ~4 dk (E4 en uzunu).
 % Her script tek başına da çalışır. Sonunda her scriptin PASS/FAIL sonucu tablo olarak yazılır.
 cd(fileparts(mfilename('fullpath')));
 proje_baslat;

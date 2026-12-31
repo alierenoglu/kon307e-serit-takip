@@ -62,7 +62,8 @@ fprintf('\nÖzet: senaryo 1 yerleşme %.2f-%.2f s, aşım en fazla %.1f %% | sen
 fprintf('En kötü: senaryo 1 -> %s, senaryo 3 -> %s\n', etiket(k1), etiket(k3));
 fprintf('Ölçüt (yerleşme <= 2 s) sağlanmayan durumlar: %s\n', strjoin(etiket(S1(:,1) > 2), ', '));
 ok = all(S1(:,2) <= 10) && all(S3(:,1) < 0.1);
-if ok, disp('PASS (her durumda kararlı, aşım <= %10, virajda |e_y| < 0.1 m)'), else, disp('FAIL'), end
+if ok, disp('PASS: kararlılık, aşım <= %10 ve virajda |e_y| < 0.1 m (17/17 durum)'), else, disp('FAIL'), end
+fprintf('Yerleşme <= 2 s ölçütü: %d/17 durumda sağlanıyor (sağlanmayanlar yukarıda, raporda tartışıldı)\n', sum(S1(:,1) <= 2));
 
 figure('Position', [100 80 950 700]);
 subplot(2,1,1); plot(t1, EY1(:, 2:end), 'Color', [0.7 0.7 0.7]); hold on; plot(t1, EY1(:,1), 'b', 'LineWidth', 1.8);
